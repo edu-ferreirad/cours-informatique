@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI RACE : cartes à imprimer</title>
+<style>body{font:14px/1.45 system-ui,sans-serif;margin:14px;max-width:1000px}h1{margin:0}h2{margin:18px 0 6px;border-bottom:3px solid #ffcf4a}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k{border:2px dashed #888;border-radius:8px;padding:8px;break-inside:avoid}.k p{margin:4px 0}small{color:#444}.r{border:3px solid #ff4fa3;border-radius:12px;padding:10px;font-size:16px}@media print{.no{display:none}h2{break-before:page}h2.f1{break-before:auto}}</style></head><body>
+<h1>AI RACE : cartes à imprimer</h1>
+<p class="no">Cette page lit directement <b>ai-race.html</b> et <b>questions.js</b> (même dossier) : elle est toujours à jour avec le jeu. À ouvrir depuis ton site GitHub.
+Séance : <select id="se" onchange="draw()"><option value="0">1 (simple, recommandée)</option><option value="1">2 (complète)</option></select> <button onclick="print()">🖨️ Imprimer</button></p>
+<div id="o">Chargement…</div>
+<script>
+let D=null;
+function go(t){const js=t.split('<scr'+'ipt>')[1].split('</scr'+'ipt>')[0].replace('let SHOW=PROF;','var SHOW=PROF;');
+ const dm={getElementById:()=>({}),body:{style:{}}};
+ D=new Function('localStorage','document','location','addEventListener','setInterval','window','alert',js+';return{EV,DL,M,SM,TM,RU,N,HID,Q,SRC,COUL,PERSO,CORP,RLS}')({getItem(){return null},setItem(){}},dm,{search:''},()=>{},()=>0,window,()=>{});draw()}
+function draw(){const full=+document.getElementById('se').value,e=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),fx=t=>full?t:String(t).replace(/[⚡💧🪨]/gu,'💰'),
+ fold=o=>{const r=Object.assign({},o);if(!full)['e','w','m'].forEach(k=>{if(r[k]){r.c=(r.c||0)+r[k];delete r[k]}});return r},
+ R={c:'💰',e:'⚡',w:'💧',m:'🪨',t:'🧠',l:'🤝'},cs=o=>Object.keys(o).map(k=>o[k]+R[k]).join(' ')||'rien',
+ k=(h,b,f)=>`<div class="k"><b>${e(h)}</b><p>${e(b)}</p>${f?`<small>${e(f)}</small>`:''}</div>`,s=(t,a,c)=>`<h2 class="${c||''}">${t}</h2><div class="g">${a.join('')}</div>`,
+ src=id=>D.SRC[id]?' Source : '+D.SRC[id][0]+' '+D.SRC[id][1]:' Source à vérifier.',
+ nodes=D.N.filter(n=>full||!D.HID.includes(n.id));
+ let o=`<h2 class="f1">Règles en 1 minute</h2><div class="r"><p><b>But :</b> relier 5 maillons avant les autres : 1 extraction, 2 raffinage, 3 puces, 4 données et calcul, 5 marchés. Sans abîmer le monde !</p><p><b>À ton tour :</b> trace un lien sur la carte : <b>2 clics</b> (ton dernier site, puis le suivant). Coût : prix du site + distance (voir le tableau). Site d'un autre groupe : <b>péage</b> de 2💰. Pas assez d'argent ? Tu attends.</p><p><b>Qui commence ?</b> Le pré-test décide : le plus juste, puis le plus rapide, joue en premier.</p><p><b>Chaque année :</b> bilan d'exploitation : tes sites rapportent, chaque lien coûte 1💰 d'entretien, une chaîne complète rapporte +4💰.</p><p><b>Le monde :</b> les jauges (planète, gens, pays, emplois) sont partagées. Si l'une devient 😡, tout le monde perd 15 points.</p><p><b>À la fin :</b> économie + durabilité + réputation ${full?'+ missions':''}.</p></div>`;
+ const cost=(a,b)=>Math.max(1,Math.round(Math.hypot(a.x-b.x,a.y-b.y)/150)),SN=['Extraction','Raffinage','Puces','Données et calcul','Marchés'];
+ let tb='<table border="1" cellpadding="4" style="border-collapse:collapse;width:100%"><tr><th>De</th><th>Vers</th><th>Coût du lien</th></tr>';for(let q=1;q<5;q++)nodes.filter(n=>n.s===q-1).forEach(a=>nodes.filter(n=>n.s===q).forEach(b=>{tb+=`<tr><td>${e(a.n)}</td><td>${e(b.n)}</td><td>${cost(a,b)}💰</td></tr>`}));tb+='</table>';
+ const mp=`<svg viewBox="0 0 1000 420" width="100%" style="border:2px solid #444;border-radius:10px"><rect width="1000" height="420" fill="#fff"/><g fill="#e8e8f5" stroke="#999" stroke-width="2"><path d="M60,60L260,40L300,120L250,210L190,280L140,260L90,190Z"/><path d="M230,290L330,300L330,400L270,415L240,350Z"/><path d="M440,60L560,50L580,140L480,175L430,130Z"/><path d="M470,200L600,210L670,300L660,380L520,390L480,290Z"/><path d="M600,50L950,40L970,200L940,330L860,320L780,230L650,185Z"/></g>${nodes.map(n=>`<circle cx="${n.x}" cy="${n.y}" r="17" fill="#fff" stroke="#222" stroke-width="3"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle" font-size="14" font-weight="700">${n.s+1}</text><text x="${n.x}" y="${n.y+35}" text-anchor="middle" font-size="12">${e(n.n)}</text>`).join('')}</svg>`;
+ o+=`<h2>La carte à imprimer (jeu sur papier ou secours)</h2>${mp}<p>Chaque équipe trace sa ligne avec sa couleur, d'un maillon au suivant : 1 vers 2, 2 vers 3, 3 vers 4, 4 vers 5.</p><h2 class="f1">Coût de chaque lien (en plus du prix du site)</h2>${tb}`;
+ o+=`<h2>Feuille d'équipe</h2><p>Équipe : ____________________</p><table border="1" cellpadding="8" style="border-collapse:collapse;width:100%"><tr><th>Année</th><th>💰 début</th><th>Lien tracé</th><th>Coût</th><th>Péage payé ou reçu</th><th>Entretien et bonus</th><th>💰 fin</th></tr>${[1,2,3,4,5,6].map(i=>`<tr><td>${i}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</table>`;
+ o+=s('Les règles pas à pas (Mission 0)',D.RLS.map(x=>k(x[0],x[1].replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim(),'Question de contrôle : '+x[2][0]+' Réponse : '+x[2][1])));
+ o+=s('Les maillons de la carte',nodes.map(n=>k(n.n+' (maillon '+(n.s+1)+')','Coût : '+cs(fold(n.k))+'. Rapporte par an : '+cs(fold(n.p))+'. Dégâts : 🌍'+n.i[0]+' 😤'+n.i[1]+' ⚔️'+n.i[2]+' 💼'+n.i[3],n.f+src(n.id))));
+ o+=s('Dans les coulisses',Object.keys(D.COUL).filter(i=>full||!D.HID.includes(i)).map(i=>k((D.N.find(n=>n.id===i)||{n:i}).n,D.COUL[i])));
+ o+=s('Personnages du tribunal',D.PERSO.map(x=>k(x[0],x[1])));
+ o+=s('Événements mondiaux',D.EV.map(x=>k(x.t,fx(x.d),'Fait : '+x.f)));
+ o+=s('Dilemmes',D.DL.map(x=>k(x.t,x.q+' A : '+fx(x.A.n)+'  B : '+fx(x.B.n),'Fait : '+x.f)));
+ o+=s('Missions publiques',D.M.map(x=>k(x.t,x.d)));
+ if(full)o+=s('Missions secrètes (face cachée)',D.SM.map(x=>k(x.t,x.d)));
+ o+=s('Témoignages (fictifs)',Object.keys(D.TM).map(i=>k((D.N.find(n=>n.id===i)||{n:i}).n,D.TM[i])));
+ o+=s('Vrai ou faux ?',D.RU.map(x=>k('Vrai ou faux ?',x.t,'Réponse : '+x.e)));
+ o+=s('Quiz',D.Q.map(x=>k(x.q,x.o.map((a,i)=>'ABCD'[i]+'. '+a).join('   '),'Réponse : '+'ABCD'[x.a]+'. '+x.e)));
+ document.getElementById('o').innerHTML=o}
+fetch('ai-race.html').then(r=>r.text()).then(go).catch(()=>{document.getElementById('o').textContent="Impossible de lire ai-race.html : ouvre cette page depuis ton site GitHub, dans le même dossier que ai-race.html."});
+</script></body></html>
