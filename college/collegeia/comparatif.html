@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI RACE : comparer les parties</title>
+<style>body{font:15px system-ui,sans-serif;background:#0d1b2a;color:#eef2f7;padding:16px;max-width:1100px;margin:auto}h1{color:#ffcf4a}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #2a4260;padding:6px 8px;text-align:left}.k{background:#17304d;border-radius:8px;padding:10px;margin:10px 0}</style></head><body>
+<h1>AI RACE : comparer les parties</h1>
+<p>Dans le panneau enseignant, exporte chaque partie terminée (fichier .json), puis sélectionne ici les fichiers de plusieurs classes. Les parties non terminées sont ignorées.</p>
+<input type="file" id="f" accept=".json" multiple><div id="o"></div>
+<script>
+const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('f').onchange=async e=>{const P=[];
+ for(const x of e.target.files){try{const s=JSON.parse(await x.text());if(s.fin)P.push(Object.assign({f:x.name,fb:(s.co||[]).map(c=>c.fb).filter(Boolean)},s.fin))}catch(err){}}
+ const o=document.getElementById('o');if(!P.length){o.innerHTML='<p>Aucune partie terminée trouvée.</p>';return}
+ const cr=P.reduce((a,p)=>a+p.g.filter(v=>v>=12).length,0),wm=P.filter(p=>p.rk[0].mis>0).length,wf=P.filter(p=>p.rk[0].full).length,wr=P.filter(p=>p.rule!=='aucune').length;
+ o.innerHTML='<div class="k"><b>'+P.length+' parties.</b> Jauges en crise à la fin : '+cr+'. Gagnants ayant réussi leur mission : '+wm+'/'+P.length+'. Gagnants avec chaîne complète : '+wf+'/'+P.length+'. Parties avec une règle adoptée au sommet : '+wr+'/'+P.length+'.</div>'+
+ (function(){const F=P.flatMap(p=>p.fb||[]);if(!F.length)return'';const m=k=>{const v=F.map(f=>f[k]).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'-'};return'<div class="k"><b>Avis des équipes ('+F.length+')</b> : clarté '+m('cl')+'/3 (3 = clair), durée '+m('du')+'/3 (1 = trop long, 3 = trop court), plaisir '+m('fu')+'/3.<br>'+F.filter(f=>f.tx).map(f=>'« '+E(f.tx)+' »').join('<br>')+'</div>'})()+'<table><tr><th>Fichier</th><th>Scénario</th><th>Mode</th><th>Années</th><th>Gagnant</th><th>Score</th><th>Mission du gagnant</th><th>Règle du sommet</th><th>Jauges 🌍 😤 ⚔️</th><th>Écart 1er-dernier</th></tr>'+
+ P.map(p=>'<tr><td>'+E(p.f)+'</td><td>'+E(p.sc)+'</td><td>'+p.Y+'</td><td>'+E(p.rk[0].n)+'</td><td>'+p.rk[0].tot+'</td><td>'+E(p.rk[0].m)+(p.rk[0].mis>0?' ✔':' ✘')+'</td><td>'+E(p.rule)+'</td><td>'+p.g.join(' / ')+'</td><td>'+(p.rk[0].tot-p.rk[p.rk.length-1].tot)+'</td></tr>').join('')+'</table>'};
+</script></body></html>
