@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes jeux - 9ème</title>
+<style>
+body{background:#050914;color:#00ffff;font-family:Arial,sans-serif;text-align:center;margin:0;padding:25px 10px 50px}
+h1,h3,p{color:#fff;text-shadow:0 0 10px #00bfff}
+.w{max-width:900px;margin:0 auto}
+.b,button{background:#007bff;color:#fff;border:0;border-radius:5px;padding:10px 16px;font-size:1em;cursor:pointer;text-decoration:none;display:inline-block;margin:3px}
+button:hover,.b:hover{background:#0a8fff}
+#menu button{background:rgba(0,68,255,.25);border:1px solid #0ff;color:#0ff}
+#menu button.on{background:#0ff;color:#050914}
+.card{background:rgba(5,15,35,.9);border:1px solid #0ff;box-shadow:0 0 15px rgba(0,255,255,.2);border-radius:8px;margin:20px auto;padding:18px;min-height:260px}
+.m{color:#9fdfff;margin-bottom:8px}
+.o{display:block;width:100%;max-width:560px;margin:6px auto;background:rgba(0,68,255,.25);border:1px solid #0ff;color:#0ff}
+.o.g,.k.g{background:#138a55!important;color:#fff!important;border-color:#4f9!important}
+.o.r,.k.r{background:#8a1330!important;color:#fff!important;border-color:#f57!important}
+.s{color:#9fdfff;font-size:.9em}.s a{color:#0ff}
+.k{width:36px;padding:8px 0;background:rgba(0,68,255,.25);border:1px solid #0ff;color:#0ff}
+.L{display:inline-block;width:28px;height:40px;line-height:40px;margin:3px;border-bottom:3px solid #0ff;color:#fff;font:bold 1.5em Arial}
+.mc{display:inline-block;width:110px;height:70px;margin:5px;border:1px solid #0ff;background:#0a2a6a;color:#fff;font-size:.95em}
+.mc.v{background:#050914;color:#0ff}.mc.f{background:#138a55}
+#gr{display:inline-grid;gap:2px}
+#gr button{width:27px;height:27px;padding:0;margin:0;font:bold 14px Arial;background:#0a2a6a;color:#fff;border-radius:3px}
+#gr button.a{background:#c80}#gr button.f{background:#138a55}
+.t{text-decoration:line-through;color:#4f9}
+.tl{position:relative;height:50px;margin:25px 10px;border-bottom:4px solid #0ff;cursor:crosshair;background:rgba(0,255,255,.07)}
+.tl i{position:absolute;bottom:-22px;font-size:11px;color:#9fdfff;font-style:normal}
+.tl b{position:absolute;top:0;width:3px;height:50px}
+.tr{text-align:left;margin:6px auto;max-width:520px}.tr div{transition:margin .5s}
+svg{max-width:100%}
+.t0{background:#26352f!important;border-color:#e8dcc0!important;font-family:"Comic Sans MS",cursive}.t0 .L{color:#f4f0e6;border-color:#f4f0e6}.t0 .k{background:#26352f;color:#f4f0e6;border:2px solid #f4f0e6}.t0 .m{color:#e8dcc0}
+.t1{background:radial-gradient(circle,#3b3bd6,#05051a)!important}.t1 .o{background:#3a2fc0;border:2px solid #fff;color:#fff;border-radius:18px}
+input{font-size:1.1em;padding:8px;border-radius:5px;border:1px solid #0ff;background:#050914;color:#fff}
+.o{transition:transform .15s}.o:hover:not(:disabled){transform:scale(1.03)}.o.g{animation:pop .45s}.o.r{animation:shk .4s}.k.g{animation:pop .45s}.mc{transition:transform .2s,background .2s}.mc:hover{transform:translateY(-3px)}.card{animation:fi .4s}
+@keyframes pop{50%{transform:scale(1.1)}}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+@keyframes gal{0%,100%{transform:translateY(0) scaleX(-1) rotate(-5deg)}50%{transform:translateY(-9px) scaleX(-1) rotate(5deg)}}
+@keyframes fall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(320px) rotate(360deg);opacity:0}}
+@keyframes drop{from{transform:translateY(-30px)}to{transform:translateY(330px)}}
+.lane{position:relative;height:52px;margin:3px 0;background:linear-gradient(#2f7a2f,#245524);border-radius:4px;overflow:hidden}
+.lane .nm{position:absolute;left:6px;top:2px;font-size:11px;color:#fff;opacity:.8}
+.lane .fl{position:absolute;right:0;top:0;bottom:0;width:14px;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/14px 14px}
+.hr{position:absolute;top:8px;font-size:34px;transform:scaleX(-1);transition:left 1.1s ease-out}.hr.run{animation:gal .25s infinite}
+.cf{position:absolute;top:0;font-size:24px;animation:fall 2.2s ease-in forwards;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🎮 Mes jeux</h1>
+<p><a class="b" href="jeux.html">⬅ Retour à l’espace jeux</a></p>
+<div id="menu"></div>
+<div class="card" id="st"></div>
+<p class="s">En cas de problème, la collection d’origine est ici : <a href="https://learningapps.org/watch?v=pde90hqct25" target="_blank">LearningApps – Jeux informatique</a></p>
+</div>
+<script src="jeux-extra.js"></script>
+<script>
+(function(){
+var $=function(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+var sh=function(a){return a.map(function(x){return[Math.random(),x]}).sort(function(p,q){return p[0]-q[0]}).map(function(p){return p[1]})};
+var nm=function(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase()};
+var st=document.getElementById("st"),kd=null;
+document.addEventListener("keydown",function(e){if(kd&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.length==1)kd(e.key)});
+
+/* ---- moteur de QCM : la bonne réponse est toujours a[0] ---- */
+function qcm(el,qs,mk){var o=mk(),i=0,s=0;if(o.shuf)qs=sh(qs);
+(function n(){el.innerHTML="";
+if((o.stop&&o.stop(i,s))||i>=qs.length){el.append($("h3","",o.end(i,s)));var r=$("button","","Rejouer");r.onclick=function(){qcm(el,qs,mk)};el.append(r);return}
+el.append($("div","m",o.head(i,s)));var q=qs[i];el.append($("h3","",q.q));
+sh(q.a.map(function(t,k){return[t,k]})).forEach(function(p){var b=$("button","o",p[0]);if(p[1]==0)b.dataset.c=1;
+b.onclick=function(){var ok=p[1]==0;el.querySelectorAll(".o").forEach(function(x){x.disabled=true;if(!ok&&x.dataset.c)x.classList.add("g")});b.classList.add(ok?"g":"r");
+setTimeout(function(){if(o.res)o.res(ok);i++;if(ok)s++;n()},900)};el.append(b)})})()}
+
+/* ---- choix du nombre de joueurs ---- */
+function choix(el,t,fn){el.innerHTML="";el.append($("h3","",t));el.append($("p","m","Combien de joueurs ?"));[1,2].forEach(function(n){var b=$("button","",n+" joueur"+(n>1?"s":""));b.onclick=function(){fn(n)};el.append(b)})}
+
+/* ---- données ---- */
+var BONUS=[
+{q:"Qu’est-ce que l’informatique ?",a:["Science de l’information automatique","C’est un nouveau langage","C’est pour apprendre tout ce qui est en lien avec les ordinateurs","Science de l’information mathématique"]},
+{q:"Qu’est-ce qu’internet ?",a:["C’est réseau international où tout le monde peut se connecter.","C’est une plateforme où l’on peut tout chercher.","C’est la connexion qui permet à l’ordinateur de fonctionner.","C’est un endroit où on peut parler et jouer avec d’autres gens."]},
+{q:"Qu’est-ce qu’un OS ?",a:["C’est le système d’exploitation qui traduit pour les humains.","C’est ce qu’on met à jour sur notre iPhone.","C’est les applications.","C’est ce qui permet d’avoir la connexion."]},
+{q:"Que signifie « RAM » ?",a:["La mémoire vive de l’ordinateur","Un câble réseau","Un type de virus","Le disque qui garde tout"]},
+{q:"Qu’est-ce qu’un ordinateur ?",a:["C’est un appareil a qui on donne un ordre, le fait et rend le travail fait.","C’est l’appareil qui est devant moi.","C’est un smartphone en plus grand.","Je sais pas."]},
+{q:"Qu’est-ce qu’un algorithme ?",a:["Une suite d’instructions pour résoudre un problème","Un virus informatique","Un type d’écran","Un langage que seuls les robots parlent"]}];
+var PAL=["500","1 000","5 000","25 000","250 000","1 000 000"];
+var COURSE=[
+{q:"Je suis un appareil avec un écran, un clavier et une souris. On m’utilise pour surfer sur Internet et jouer à des jeux vidéo. Qui suis-je ?",a:["Un ordinateur","Un smartphone","Une imprimante","Une tablette"]},
+{q:"Comment s’appelle le programme que tu utilises pour ouvrir un site web, comme Google ou YouTube ?",a:["Un navigateur","Un virus","Un fichier","Un logiciel de dessin"]},
+{q:"Si tu veux protéger ton ordinateur contre des logiciels dangereux, que dois-tu installer ?",a:["Un antivirus","Un jeu vidéo","Un dossier","Une clé USB"]},
+{q:"Quand tu envoies un message par Internet, quel mot utilise-t-on souvent pour dire « message électronique » ?",a:["Email (ou courriel)","Clavier","Mot de passe","Réseau"]},
+{q:"Quelle partie de l’ordinateur sert à taper du texte ?",a:["Le clavier","La souris","L’écran","Le haut-parleur"]},
+{q:"Que signifie Wi-Fi sur ton téléphone ?",a:["Une connexion à Internet sans fil","Un jeu vidéo","Un câble","Une batterie"]},
+{q:"Où ranges-tu plusieurs fichiers ensemble ?",a:["Dans un dossier","Dans un virus","Dans un écran","Dans un clavier"]},
+{q:"Que fais-tu quand tu télécharges un fichier ?",a:["Tu le copies depuis Internet sur ton appareil","Tu l’effaces","Tu l’imprimes","Tu l’envoies dans l’espace"]}];
+var VF=[["Un octet contient 8 bits",1],["Le Wi-Fi est un câble",0],["Un navigateur sert à visiter des sites web",1],["Un antivirus protège contre des logiciels dangereux",1],["La RAM garde tes fichiers pour toujours",0],["HTML est un langage pour créer des pages web",1],["Un mot de passe comme 1234 est solide",0],["Linux est un système d’exploitation",1],["Un pixel est un point d’une image",1],["Un « like » est un virus",0]].map(function(x){return{q:x[0],a:x[1]?["Vrai","Faux"]:["Faux","Vrai"]}});
+
+/* ---- 1. Pendu ---- */
+function pendu(el){
+var M=["Clavier","Souris","écran","Clé USB","Imprimante","Scanner","Webcam","Microphone","Casque audio","Haut-parleur","Enceinte","Manette","Joystick","Tablette graphique","Disque dur","Carte SD","Écran tactile","Projecteur","Lecteur DVD","Imprimante 3D","Stylet","Pavé tactile","Lecteur de cartes","Carte son","Carte graphique","Disque SSD","Clavier numérique"];
+var P=['<path d="M20 190h90M45 190V15h80v23"/>','<circle cx="125" cy="55" r="17"/>','<path d="M125 72v53"/>','<path d="M125 85l-25 23"/>','<path d="M125 85l25 23"/>','<path d="M125 125l-22 33"/>','<path d="M125 125l22 33"/>'];
+var ord=sh(M),i=0,sc=0,w,wn,t,er,fin;
+function go(){if(i>=ord.length){el.innerHTML="<h3>Terminé ! Score : "+sc+" / "+ord.length+"</h3>";var r=$("button","","Rejouer");r.onclick=function(){ord=sh(M);i=sc=0;go()};el.append(r);kd=null;return}
+w=ord[i];wn=nm(w);t={};er=0;fin=0;draw()}
+function done(){for(var k=0;k<wn.length;k++)if(/[A-Z]/.test(wn[k])&&!t[wn[k]])return 0;return 1}
+function draw(rev){el.innerHTML="";el.append($("div","m","Pendu informatique : Périphériques — mot "+(i+1)+" / "+ord.length+" — score "+sc));
+el.append($("div","m","Trouvez les mots"));
+el.append($("div","",'<svg width="170" height="190" viewBox="0 0 190 200" fill="none" stroke="#0ff" stroke-width="4" stroke-linecap="round">'+P.slice(0,er).join("")+"</svg>"));
+var d=$("div","");for(var k=0;k<wn.length;k++){var c=/[A-Z]/.test(wn[k]);d.append($("span","L",c?(t[wn[k]]||rev?w[k].toUpperCase():"&nbsp;"):w[k]==" "?"&nbsp;":w[k]))}
+el.append(d);el.append($("div","m","Erreurs : "+er+" / 7"));
+["AZERTYUIOP","QSDFGHJKLM","WXCVBN"].forEach(function(r){var x=$("div","");r.split("").forEach(function(l){var b=$("button","k",l);if(t[l]||t["-"+l]){b.disabled=true;b.className="k "+(t[l]?"g":"r")}
+if(fin)b.disabled=true;b.onclick=function(){play(l)};x.append(b)});el.append(x)});
+if(fin){el.append($("h3","",fin==1?"Bravo !":"Perdu ! Le mot était : "+w));var n=$("button","",i+1>=ord.length?"Voir le score":"Mot suivant");n.onclick=function(){i++;go()};el.append(n)}}
+function play(l){if(fin||t[l]||t["-"+l])return;if(wn.indexOf(l)>=0){t[l]=1;if(done()){fin=1;sc++}}else{t["-"+l]=1;if(++er>=7)fin=2}draw(fin==2)}
+kd=function(k){var l=nm(k);if(/^[A-Z]$/.test(l))play(l)};go()}
+
+/* ---- 2. Question pour un bonus ---- */
+function bonus(el){qcm(el,BONUS,function(){var lost=0;return{head:function(i){return"Question pour "+PAL[i]+" points"},res:function(ok){if(!ok)lost=1},stop:function(i){return lost},end:function(i,s){return lost?"Dommage ! Tu repars avec "+(s?PAL[s-1]:"0")+" points.":"Bravo ! Tu gagnes 1 000 000 de points !"}}})}
+
+/* ---- 3. Mémoire (1 ou 2 joueurs) ---- */
+function memoire(el){choix(el,"🧠 Mémoire",function(n){var P=sh([["Carte mère","🟩 Relie tous les composants","carte-mere.png"],["Disque dur","💽 Garde tes fichiers","disque-dur.png"],["RAM","🧠 Mémoire de travail rapide","ram.png"],["Processeur","⚙️ Le cerveau qui calcule","processeur.png"],["Carte graphique","🎮 Crée l’image de l’écran","carte-graphique.png"],["Clavier","⌨️ Pour taper du texte"],["Souris","🖱️ Pour pointer et cliquer"],["Imprimante","🖨️ Met sur papier"]]).slice(0,6),C=[];
+P.forEach(function(p,k){C.push([k,p[0]],[k,p[1],p[2]])});C=sh(C);var o=[],ok=0,mv=0,lock=0,pl=0,sc=[0,0];el.innerHTML="";el.append($("div","m","Retrouve chaque composant et son rôle"));var inf=$("div","m","");
+function upd(){inf.textContent=n==2?"Au tour du joueur "+(pl+1)+" — J1 : "+sc[0]+" | J2 : "+sc[1]:"Coups : "+mv}upd();el.append(inf);
+C.forEach(function(c){var b=$("button","mc","?");b.onclick=function(){if(lock||b.classList.contains("f")||o.indexOf(b)>=0)return;b.textContent="";if(c[2]){var im=new Image();im.src="images/"+c[2];im.style.cssText="max-width:100px;max-height:60px";im.onerror=function(){b.textContent=c[1]};b.append(im)}else b.textContent=c[1];b.classList.add("v");o.push(b);b._k=c[0];
+if(o.length==2){mv++;if(o[0]._k==o[1]._k){o.forEach(function(x){x.className="mc f"});o=[];sc[pl]++;if(++ok==P.length){inf.textContent=n==2?(sc[0]==sc[1]?"Égalité !":"Bravo joueur "+(sc[0]>sc[1]?1:2)+" ! ("+sc[0]+" – "+sc[1]+")"):"Bravo ! Terminé en "+mv+" coups.";return}upd()}
+else{lock=1;setTimeout(function(){o.forEach(function(x){x.className="mc";x.textContent="?"});o=[];lock=0;pl=(pl+1)%n;upd()},900)}}};el.append(b)})})}
+
+/* ---- 4. Mots mêlés ---- */
+function mots(el){var W=["Ordinateur","Clavier","Souris","Écran","Logiciel","Application","Internet","Site web","Email","Fichier","Dossier","Télécharger","Wi-Fi","Tablette","Smartphone","Robot"],N=14,g=[],pl=[];
+for(var y=0;y<N;y++){g[y]=[];for(var x=0;x<N;x++)g[y][x]=""}
+var D=[[1,0],[0,1],[1,1],[1,-1]];
+sh(W).sort(function(a,b){return nm(b).replace(/[^A-Z]/g,"").length-nm(a).replace(/[^A-Z]/g,"").length}).forEach(function(w){var s=nm(w).replace(/[^A-Z]/g,"");
+for(var tr=0;tr<300;tr++){var d=D[Math.floor(Math.random()*4)],x=Math.floor(Math.random()*N),y=Math.floor(Math.random()*N),ex=x+d[0]*(s.length-1),ey=y+d[1]*(s.length-1);if(ex<0||ex>=N||ey<0||ey>=N)continue;var ok=1;
+for(var k=0;k<s.length;k++){var c=g[y+d[1]*k][x+d[0]*k];if(c&&c!=s[k])ok=0}if(!ok)continue;for(k=0;k<s.length;k++)g[y+d[1]*k][x+d[0]*k]=s[k];pl.push({w:w,x:x,y:y,ex:ex,ey:ey});break}});
+var A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";el.innerHTML="";el.append($("div","m","Trouve les mots dans la grille : clique sur la première, puis sur la dernière lettre."));
+var gr=$("div","");gr.id="gr";gr.style.gridTemplateColumns="repeat("+N+",27px)";var cells=[],sel=null;
+var lst=$("p","s","");var tags={};pl.forEach(function(p){});W.forEach(function(w){tags[w]=$("span","",w);lst.append(tags[w],document.createTextNode("  "))});
+for(y=0;y<N;y++)for(x=0;x<N;x++)(function(x,y){var b=$("button","",g[y][x]||A[Math.floor(Math.random()*26)]);cells.push(b);
+b.onclick=function(){if(!sel){sel=[x,y];b.classList.add("a");return}
+cells.forEach(function(c){c.classList.remove("a")});var s=sel;sel=null;
+pl.forEach(function(p){if((p.x==s[0]&&p.y==s[1]&&p.ex==x&&p.ey==y)||(p.ex==s[0]&&p.ey==s[1]&&p.x==x&&p.y==y)){var L=Math.max(Math.abs(p.ex-p.x),Math.abs(p.ey-p.y));for(var k=0;k<=L;k++)cells[(p.y+Math.sign(p.ey-p.y)*k)*N+p.x+Math.sign(p.ex-p.x)*k].classList.add("f");tags[p.w].className="t"}});
+if(el.querySelectorAll(".t").length==W.length)lst.after($("h3","","Bravo, tous les mots sont trouvés !"))};gr.append(b)})(x,y);
+el.append(gr,lst)}
+
+/* ---- 5. Course animée (1 ou 2 joueurs) ---- */
+function course(el){choix(el,"🏇 Course",function(n){
+var F=6,Q=sh(COURSE).slice(0,8),qi=0,pos=n==2?[0,0]:[0,0,0],names=n==2?["Joueur 1","Joueur 2"]:["Toi","Rapido","Étoile"],cur=0,busy=1,done=0;
+el.innerHTML="";var tr=$("div",""),hs=[];tr.style.position="relative";
+names.forEach(function(t){var ln=$("div","lane");ln.append($("span","nm",t),$("div","fl"));var h=$("span","hr","🐎");h.style.left="2%";hs.push(h);ln.append(h);tr.append(ln)});
+var info=$("h3",""),box=$("div","");el.append(tr,info,box);
+function move(k){pos[k]++;hs[k].classList.add("run");hs[k].style.left=(2+pos[k]/F*78)+"%";setTimeout(function(){hs[k].classList.remove("run")},1100)}
+function ask(){if(done)return;var q=Q[qi++%Q.length];box.innerHTML="";info.textContent=(n==2?"Joueur "+(cur+1)+" : ":"")+q.q;
+sh(q.a.map(function(t,k){return[t,k]})).forEach(function(p){var b=$("button","o",p[0]);if(p[1]==0)b.dataset.c=1;
+b.onclick=function(){if(busy)return;busy=1;var ok=p[1]==0;box.querySelectorAll(".o").forEach(function(x){x.disabled=true;if(!ok&&x.dataset.c)x.classList.add("g")});b.classList.add(ok?"g":"r");
+setTimeout(function(){if(ok)move(cur);if(n==1)for(var k=1;k<3;k++)if(Math.random()<.45)move(k);
+setTimeout(function(){var w=pos.findIndex(function(v){return v>=F});if(w>=0){fin(w);return}if(n==2)cur=1-cur;busy=0;ask()},1300)},400)};box.append(b)});busy=0}
+function fin(w){done=1;box.innerHTML="";info.textContent=n==2?"🏆 "+names[w]+" gagne la course !":w==0?"🏆 Tu gagnes la course !":names[w]+" a gagné… Rejoue !";
+for(var k=0;k<24;k++){var c=$("span","cf",["🎉","⭐","🎊"][k%3]);c.style.left=Math.random()*92+"%";c.style.animationDelay=Math.random()*.8+"s";tr.append(c)}
+var r=$("button","","Rejouer");r.onclick=function(){course(el)};box.append(r)}
+info.textContent="À vos marques…";setTimeout(function(){info.textContent="Prêts ?"},900);setTimeout(function(){info.textContent="Partez ! 🏁"},1700);setTimeout(ask,2400)})}
+
+/* ---- 6. Monte ton PC : glisser-déposer sur la carte mère ---- */
+function interieur(el){var Z={cpu:["Processeur","⚙️",240,68,215,160,"processeur.png"],ram:["RAM","🧩",169,246,296,77,"ram.png"],gpu:["Carte graphique","🎮",140,4,40,185,"carte-graphique.png"],hdd:["Disque dur","💽",25,296,70,28,"disque-dur.png"]},ks=sh(Object.keys(Z)),i=0,er=0;
+el.innerHTML="";el.append($("div","m","Monte ton PC : fais glisser chaque composant sur son emplacement de la carte mère"));
+var bd=$("div","");bd.style.cssText="position:relative;width:100%;max-width:480px;aspect-ratio:480/324;margin:8px auto;background:#0b5d3b url(images/carte-mere.png) center/100% 100% no-repeat;border:2px solid #0ff;border-radius:8px;box-shadow:0 0 18px rgba(0,255,255,.3);transition:box-shadow .5s";
+var zs={};Object.keys(Z).forEach(function(k){var z=Z[k],d=$("div","","<small style='font-size:10px'>"+z[0]+"</small>");d.style.cssText="position:absolute;left:"+z[2]/4.8+"%;top:"+z[3]/3.24+"%;width:"+z[4]/4.8+"%;height:"+z[5]/3.24+"%;background:rgba(0,0,0,.18);border:2px dashed #fc0;border-radius:4px;box-sizing:border-box;color:#fc0;overflow:hidden;font-size:24px;transition:background .3s";zs[k]=d;bd.append(d)});
+var msg=$("h3",""),tray=$("div","");tray.style.minHeight="110px";el.append(bd,msg,tray);
+function nxt(){tray.innerHTML="";if(i>=ks.length){msg.textContent="🎉 PC monté ! Erreurs : "+er;bd.style.boxShadow="0 0 45px #4f9";var r=$("button","","Rejouer");r.onclick=function(){interieur(el)};tray.append(r);return}
+var k=ks[i],z=Z[k];msg.textContent="Où va : "+z[0]+" ?";var chip=$("div",""),im=new Image();
+chip.style.cssText="display:inline-block;width:90px;height:90px;line-height:90px;font-size:50px;cursor:grab;touch-action:none;user-select:none;background:rgba(255,255,255,.92);border-radius:10px;position:relative;z-index:5";
+im.src="images/"+z[6];im.style.cssText="max-width:80px;max-height:80px;vertical-align:middle;pointer-events:none";im.draggable=false;im.onerror=function(){im.remove();chip.textContent=z[1]};chip.append(im);
+chip.addEventListener("pointerdown",function(e){e.preventDefault();var sx=e.clientX,sy=e.clientY;chip.style.transition="none";
+function mv(ev){chip.style.transform="translate("+(ev.clientX-sx)+"px,"+(ev.clientY-sy)+"px)"}
+function up(ev){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);var hit=null;
+Object.keys(zs).forEach(function(q){var r=zs[q].getBoundingClientRect();if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)hit=q});
+if(hit==k){zs[k].style.background="rgba(19,138,85,.55)";zs[k].style.borderStyle="solid";zs[k].innerHTML="";var pi=new Image();pi.src="images/"+z[6];pi.style.cssText="width:100%;height:100%;object-fit:contain";pi.onerror=function(){pi.remove();zs[k].textContent=z[1]};zs[k].append(pi);i++;msg.textContent="✔ Bien placé !";setTimeout(nxt,700)}
+else{if(hit){er++;zs[hit].style.background="#8a1330";setTimeout(function(){zs[hit].style.background=""},500)}chip.style.transition="transform .3s";chip.style.transform="";msg.textContent=hit?"✘ Pas ici, réessaie !":"Dépose-le sur la carte mère"}}
+document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)});tray.append(chip)}
+nxt()}
+
+/* ---- 7. Histoire de l'informatique ---- */
+function histoire(el){var H=[["Invention de la Pascaline","Blaise Pascal invente une des premières machines à calculer mécaniques.",1642],["Invention du métier à tisser programmable","Joseph-Marie Jacquard utilise des cartes perforées, une idée importante pour les premiers ordinateurs.",1801],["La machine de Turing","Alan Turing imagine un modèle d’ordinateur théorique, base de l’informatique moderne.",1936],["Naissance du premier ordinateur électronique","L’ENIAC est le premier ordinateur électronique fonctionnel.",1946],["Invention du transistor","Il remplace les tubes à vide : ordinateurs plus petits, plus fiables, plus rapides.",1947],["Création du microprocesseur","Intel invente le Intel 4004, le « cerveau » miniature des ordinateurs.",1971],["Premier ordinateur personnel (PC)","IBM lance son premier PC, accessible à beaucoup de personnes.",1981],["Création du World Wide Web","Tim Berners-Lee invente le Web, qui permet de naviguer sur Internet grâce aux pages web.",1989],["Sortie du premier iPhone","Apple lance le premier smartphone, qui change la manière d’utiliser Internet.",2007],["Essor de l’IA et du cloud computing","L’IA aide les ordinateurs à apprendre ; le cloud stocke des données sur Internet.",2010]],o=sh(H),i=0,sc=0,MIN=1500,MAX=2050,TOL=20;
+(function n(){el.innerHTML="";if(i>=o.length){el.append($("h3","","Terminé ! Score : "+sc+" / "+o.length));var r=$("button","","Rejouer");r.onclick=function(){histoire(el)};el.append(r);return}
+var h=o[i];el.append($("div","m","Replace cette étape dans la frise du temps (à "+TOL+" ans près) — "+(i+1)+" / "+o.length));el.append($("h3","",h[0]));el.append($("p","",h[1]));
+var tl=$("div","tl");for(var y=MIN;y<=MAX;y+=50)tl.append($("i","",y));tl.querySelectorAll("i").forEach(function(e,k){e.style.left=(k*50/(MAX-MIN)*100)+"%"});
+tl.onclick=function(e){var r=tl.getBoundingClientRect(),y=Math.round(MIN+(e.clientX-r.left)/r.width*(MAX-MIN)),ok=Math.abs(y-h[2])<=TOL;tl.onclick=null;if(ok)sc++;
+[[y,ok?"#4f9":"#f57"],[h[2],"#fc0"]].forEach(function(m){var b=$("b");b.style.left=(m[0]-MIN)/(MAX-MIN)*100+"%";b.style.background=m[1];tl.append(b)});
+el.append($("p","m",(ok?"Bien joué ! ":"Pas tout à fait. ")+"Réponse : "+h[2]+" (ton clic : "+y+")"));var b=$("button","","Suivant");b.onclick=function(){i++;n()};el.append(b)};el.append(tl)})()}
+
+/* ---- 8. Puzzle par groupes ---- */
+function puzzle(el){var G={"Périphériques":["Clavier","Souris","Écran","Micro","Haut-parleur","Beamer"],"Moteurs de recherche":["Google","Ecosia","Bing","DuckDuckGo"],"IA":["Copilot","ChatGPT","DeepSeek","Apertus"],"Navigateur internet":["Safari","Edge","Firefox","Chrome"],"OS":["Windows","macOS","Linux","iOS","Android"]},T=[];
+for(var g in G)G[g].forEach(function(t){T.push([t,g])});T=sh(T);var i=0,msg=$("div","m","");el.innerHTML="";
+el.append($("div","m","Range chaque terme dans le bon groupe pour dévoiler l’image."));
+var box=$("div","");box.style.cssText="position:relative;width:330px;max-width:100%;margin:8px auto";
+box.innerHTML='<svg viewBox="0 0 240 160" width="100%"><rect width="240" height="160" fill="#1a3a8a"/><circle cx="40" cy="30" r="3" fill="#fff"/><circle cx="200" cy="25" r="2" fill="#fff"/><circle cx="215" cy="90" r="3" fill="#fff"/><rect x="60" y="35" width="120" height="80" rx="8" fill="#ddd"/><rect x="68" y="43" width="104" height="64" rx="4" fill="#0ff"/><circle cx="100" cy="70" r="6" fill="#123"/><circle cx="140" cy="70" r="6" fill="#123"/><path d="M95 88q25 18 50 0" stroke="#123" stroke-width="4" fill="none"/><rect x="40" y="118" width="160" height="14" rx="6" fill="#bbb"/></svg>';
+var tg=$("div","");tg.style.cssText="position:absolute;inset:0;display:grid;grid-template:repeat(4,1fr)/repeat(6,1fr)";var tiles=[];for(var k=0;k<24;k++){var d=$("div");d.style.cssText="background:#0044ff;border:1px solid #050914;transition:opacity .5s";tiles.push(d);tg.append(d)}
+box.append(tg);el.append(box,msg);var cur=$("h3","","");el.append(cur);var bs=$("div","");
+function nx(){if(i>=T.length){tiles.forEach(function(t){t.style.opacity=0});cur.textContent="Bravo, image dévoilée !";bs.innerHTML="";return}cur.textContent="Où va : « "+T[i][0]+" » ?"}
+Object.keys(G).forEach(function(g){var b=$("button","",g);b.onclick=function(){if(i>=T.length)return;if(T[i][1]==g){tiles[i].style.opacity=0;i++;msg.textContent="Correct !";nx()}else msg.textContent="Non, essaie encore."};bs.append(b)});el.append(bs);nx()}
+
+/* ---- 9. Vrai ou faux (inventé) ---- */
+function vf(el){qcm(el,VF,function(){return{shuf:1,head:function(i,s){return"Vrai ou faux ? — "+(i+1)+" / "+VF.length+" — score "+s},end:function(i,s){return"Score : "+s+" / "+VF.length}}})}
+
+/* ---- 10. Binaire (inventé) ---- */
+function binaire(el){var r=0,sc=0,R=6;(function n(){el.innerHTML="";if(r>=R){el.append($("h3","","Terminé ! Tu as réussi "+r+" nombres en binaire."));var b=$("button","","Rejouer");b.onclick=function(){binaire(el)};el.append(b);return}
+var T=1+Math.floor(Math.random()*31),bits=[0,0,0,0,0],V=[16,8,4,2,1],tot=function(){return bits.reduce(function(s,b,k){return s+b*V[k]},0)};
+el.append($("div","m","Allume les bits (1) pour fabriquer le nombre — "+(r+1)+" / "+R));el.append($("h3","","Nombre à écrire : "+T));var row=$("div",""),inf=$("div","m","Valeur actuelle : 0");
+V.forEach(function(v,k){var b=$("button","k","0");b.style.cssText="width:60px;height:60px;font-size:1.6em";b.title=v;b.onclick=function(){bits[k]^=1;b.textContent=bits[k];b.classList.toggle("g",!!bits[k]);inf.textContent="Valeur actuelle : "+tot();if(tot()==T){inf.textContent="Bravo ! "+T;setTimeout(function(){r++;n()},900)}};var c=$("div","m",v);c.style.cssText="display:inline-block;margin:4px";c.append($("br"),b);row.append(c)});
+el.append(row,inf)})()}
+
+var G=[["🔤 Pendu",pendu],["💰 Question pour un bonus",bonus],["🧠 Mémoire",memoire],["🔎 Mots mêlés",mots],["🏇 Course",course],["🖥️ Intérieur d’un ordinateur",interieur],["📜 Histoire de l’informatique",histoire],["🧩 Puzzle par groupes",puzzle],["✅ Vrai ou faux",vf],["🔢 Binaire",binaire]];
+var H={$:$,sh:sh,nm:nm,qcm:qcm,choix:choix,kd:function(f){kd=f}};(window.MJX||[]).forEach(function(f){G.push(f(H))});
+var menu=document.getElementById("menu");
+G.forEach(function(g,k){var b=$("button","",g[0]);b.onclick=function(){kd=null;menu.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");st.className="card t"+k;st.innerHTML="";g[1](st)};menu.append(b);if(k==0)b.click()})
+})();
+</script>
+</body>
+</html>
