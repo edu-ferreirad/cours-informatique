@@ -51,6 +51,12 @@ body[data-s="3"] #decor{animation:jit .25s infinite}
 .r{background:#d8eee4;color:#0e3b2c;border-radius:6px;padding:.8rem 1rem;margin:1rem 0;text-align:left}
 .r.ko{background:#fdf0cf;color:#6b4a00}
 .r h3{margin:0 0 .4rem;font-size:1.05rem}.r p{margin:.25rem 0}
+.bk{color:#fff;padding:.6rem 1rem;text-decoration:underline}#intro .bk{margin-top:1.5rem}
+#opt{margin-top:1.2rem;font-size:.9rem;max-width:34em}#opt label{display:block;margin:.4rem 0}#opt select{font:inherit}#lk input,#lk button{font:inherit;padding:.3rem .6rem}#pm{color:#fca5a5}
+body.big{font-size:22px}body.big .card{font-size:1.1rem}body.big #q{font-size:1.5rem}body.big #ans button{font-size:1.2rem}
+.bt input{font:inherit;padding:.5rem;border-radius:6px;border:none;max-width:12em}.pn{display:none}
+@media print{body{background:#fff;color:#000}#end{background:#fff!important}#end h1,#end h2,#end p{color:#000}.bt,.bk{display:none}.r{background:#fff!important;color:#000!important;border:1px solid #999;page-break-inside:avoid}.pn{display:block;font-weight:700}}
+@media (max-width:760px){#decor{height:auto!important;max-height:none!important;display:flex;flex-direction:column;gap:6px;padding:10px}.it{position:static!important;width:auto!important;text-align:left}.it:not(.card){font-size:34px!important;align-self:flex-start}.dc{display:none}}
 .bt{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}.bt button{background:#fff;color:var(--teal);border:none;border-radius:6px;padding:.6rem 1.4rem;font-weight:700}
 </style>
 </head>
@@ -59,11 +65,20 @@ body[data-s="3"] #decor{animation:jit .25s infinite}
 <section id="intro" class="scr on" aria-live="polite">
   <pre id="tw"></pre>
   <button id="go" hidden>Commencer _</button>
+  <a class="bk" href="index.html">⬅ Retour à la page des jeux</a>
+  <details id="opt"><summary>⚙️ Options (enseignant)</summary>
+    <div id="lk"><label>Mot de passe : <input type="password" id="pw" autocomplete="off"></label> <button id="un">Déverrouiller</button> <span id="pm"></span></div>
+    <div id="op" hidden>
+    <label><input type="checkbox" id="o-nt"> Sans chronomètre ni diversions</label>
+    <label>Niveaux : <select id="o-lv"><option value="prog">Progressif (par défaut)</option><option value="easy">Faciles et moyens seulement</option><option value="hard">Difficiles seulement</option></select></label>
+    <label><input type="checkbox" id="o-big"> Texte agrandi (projection)</label>
+    </div>
+  </details>
 </section>
 
 <section id="game" class="scr">
   <div class="bar">
-    <span id="lv"></span><span id="sc">0</span><span id="ttl"></span><span id="time">6:00</span>
+    <span id="lv"></span><span id="sc">0</span><span id="ttl"></span><span id="time">8:00</span>
     <button id="mute" aria-label="Couper ou remettre la musique">♪</button>
     <div id="pbw"><div id="pb"></div></div>
   </div>
@@ -79,121 +94,209 @@ body[data-s="3"] #decor{animation:jit .25s infinite}
 <script>
 const R=(w,f,sky,y=70)=>`linear-gradient(90deg,transparent 48%,rgba(60,40,30,.75) 48% 52%,transparent 52%) 86% 12%/15% 36% no-repeat,linear-gradient(${sky}) 86% 12%/15% 36% no-repeat,linear-gradient(transparent ${y-2}%,rgba(0,0,0,.3) ${y-2}% ${y}%,${f} ${y}%),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 38px),radial-gradient(ellipse at 30% 0,rgba(255,255,255,.4),transparent 65%),${w}`;
 const S=[
-{t:"L’appel",g:1,k:["Autorité","Urgence"],rg:1,tc:"Autorité + urgence : il se fait passer pour un expert et te presse d’agir.",bg:R("#d8c3a0","#8a5a34","#9ad4ff,#e6f6ff"),d:[["🖼️",8,8,46],["📚",74,6,42],["🗄️",90,50,58]],
+{t:"L’appel",lv:1,g:1,k:["Autorité","Urgence"],rg:1,tc:"Autorité + urgence : il se fait passer pour un expert et te presse d’agir.",bg:R("#d8c3a0","#8a5a34","#9ad4ff,#e6f6ff"),d:[["🖼️",8,8,46],["📚",74,6,42],["🗄️",90,50,58]],
  q:"Tu décroches et tu entends cette voix. Que fais-tu ?",v:"Bonjour, je suis l’informaticien du service. Votre ordinateur est infecté par un virus. Pour le réparer, donnez-moi votre mot de passe et installez ce logiciel. Faites vite, c’est urgent.",
  i:[{e:"📞",e2:"📵",x:10,y:52,s:62,a:"ring",c:"Le téléphone sonne depuis une minute… Rien ne t’oblige à rester en ligne : tu peux raccrocher."},
     {h:"📌 <b>Règle affichée au mur</b><br>Le support informatique ne demande <b>jamais</b> ton mot de passe.",x:36,y:10,w:36,c:"Un vrai support ne demande jamais ton mot de passe, ni par téléphone ni par message."},
     {e:"🖥️",x:68,y:52,s:58,c:"Ton ordinateur est allumé. Un « technicien » voudrait y entrer à distance… méfiance."},
     {e:"🪴",x:85,y:12,s:44,c:"Une plante verte. Rien de suspect."}],
- a:["Je donne le mot de passe pour aller plus vite.","J’installe seulement le logiciel.","Je raccroche et je préviens l’informaticien ou un adulte.","Je donne le mot de passe et j’installe le logiciel."],ok:2,
+ a:["Je raccroche et je préviens l’informaticien du service.", "Je donne mon mot de passe, mais je n’installe rien du tout.", "Je lui demande son nom, puis je lui donne mon mot de passe.", "J’installe le logiciel, mais je garde mon mot de passe."],ok:0,
  adv:"Ne donne jamais ton mot de passe et n’installe rien à la demande d’un inconnu. Raccroche, puis rappelle toi-même le numéro officiel."},
-{t:"L’appel du directeur",g:1,k:["Autorité","Urgence","Secret"],rg:1,tc:"Autorité + urgence + secret : un chef, tout de suite, et pas un mot à personne.",bg:R("#cfd9e6","#6b7a8f","#b7dcff,#f2f9ff"),d:[["🏛️",8,8,44],["🗄️",34,52,56],["🪴",90,54,50]],
+{t:"L’appel du directeur",lv:2,g:1,k:["Autorité","Urgence","Secret"],rg:1,tc:"Autorité + urgence + secret : un chef, tout de suite, et pas un mot à personne.",bg:R("#cfd9e6","#6b7a8f","#b7dcff,#f2f9ff"),d:[["🏛️",8,8,44],["🗄️",34,52,56],["🪴",90,54,50]],
  q:"Tu reçois cet appel du soi-disant directeur. Que fais-tu ?",v:"Bonjour, ici le directeur. Je suis en déplacement et je n’ai pas le temps de vous expliquer. C’est urgent et confidentiel : achetez trois cartes cadeau de cent francs et envoyez-moi les codes tout de suite. N’en parlez à personne.",
  i:[{h:"📞 <b>Appel entrant</b><br>« Directeur » · +44 20 0000 0000<br>Numéro inconnu, appel de l’étranger",x:5,y:6,w:46,c:"Le numéro n’est pas celui de l’école et l’appel vient de l’étranger : c’est l’arnaque au faux directeur."},
     {h:"📋 <b>Annuaire de l’école</b><br>Direction : direction@ecole.ch<br>Tél. 022 000 00 00",x:61,y:50,w:34,c:"Voici les vrais contacts de la direction : tu peux la joindre par un canal sûr."},
     {e:"💳",x:16,y:62,s:50,c:"Les cartes cadeau : les escrocs les adorent, car les codes sont presque intraçables."},
     {e:"🗑️",x:46,y:70,s:44,c:"Une poubelle. Rien d’utile."}],
- a:["Je fais vite, c’est urgent.","Je lui demande des précisions.","Je raccroche, puis je contacte la direction avec le numéro de l’annuaire.","J’en parle à mes camarades pour acheter les cartes ensemble."],ok:2,
+ a:["Je raccroche, puis j’appelle la direction avec l’annuaire.", "Je lui dis que je rappelle et j’achète une seule carte cadeau.", "Je lui demande de m’envoyer un e-mail officiel avant d’agir.", "Je préviens un camarade et nous achetons les cartes à deux."],ok:0,
  adv:"Urgence + secret + argent = piège. Raccroche et vérifie par un autre canal, avec des coordonnées que tu connais déjà."},
-{t:"Le colis",k:["Urgence"],rg:2,tc:"Urgence + petite somme : 1,99 CHF paraît anodin, mais c’est ta carte qu’on vise.",bg:R("#bcd9f2","#8d949b","#8fd0ff,#dff3ff",74),d:[["🏢",36,26,76],["🌳",90,50,58],["🚚",70,72,46]],
+{t:"Le colis",lv:1,k:["Urgence"],rg:2,tc:"Urgence + petite somme : 1,99 CHF paraît anodin, mais c’est ta carte qu’on vise.",bg:R("#bcd9f2","#8d949b","#8fd0ff,#dff3ff",74),d:[["🏢",36,26,76],["🌳",90,50,58],["🚚",70,72,46]],
  q:"Tu reçois ce SMS. Que fais-tu ?",
  i:[{h:"💬 <b>La Poste</b><br>Votre colis est bloqué. Réglez 1,99 CHF : <u>post-ch-livraison.top/suivi</u>",x:6,y:8,w:50,c:"Le lien n’est pas celui du site officiel et on te demande de payer pour un colis inconnu."},
     {h:"🛒 <b>Mes commandes</b><br>Aucune livraison en cours",x:58,y:48,w:36,c:"Tu n’attends aucun colis : le SMS est très probablement un faux."},
     {e:"📱",x:18,y:60,s:56,a:"ring",c:"Ton téléphone vibre : ce SMS veut que tu réagisses vite, sans réfléchir."},
     {e:"📦",x:78,y:10,s:46,c:"Un carton vide. Rien à voir."}],
- a:["Je clique pour voir ce qui se passe.","Je paie 1,99 CHF, c’est presque rien.","Je réponds au SMS pour demander des détails.","Je ne clique pas, je le supprime et je le signale ; en cas de doute, j’ouvre l’application officielle."],ok:3,
+ a:["Je supprime et signale le SMS, puis je vérifie dans l’appli.", "Je clique sur le lien, mais je ne saisis aucune donnée perso.", "Je paie les 1,99 CHF, c’est trop petit pour être grave.", "Je réponds STOP au SMS pour qu’on arrête de m’écrire."],ok:0,
  adv:"Ne clique pas sur un lien reçu par SMS. Même 1,99 CHF suffit à voler les données de ta carte."},
-{t:"Le concours",g:1,k:["Gain"],rg:2,tc:"Appât du gain : tu gagnes sans avoir joué, mais on te prend ton code.",bg:R("#e8cfe4","#7a5a88","#2b2d5e,#6a6fb8"),d:[["🛏️",30,52,62],["🧸",90,56,44],["🖼️",40,6,40]],
+{t:"Le concours",lv:1,g:1,k:["Gain"],rg:2,tc:"Appât du gain : tu gagnes sans avoir joué, mais on te prend ton code.",bg:R("#e8cfe4","#7a5a88","#2b2d5e,#6a6fb8"),d:[["🛏️",30,52,62],["🧸",90,56,44],["🖼️",40,6,40]],
  q:"Un compte te dit : « Tu as gagné ! Envoie-moi le code reçu par SMS pour valider. » Que fais-tu ?",vp:1.2,v:"Félicitations, vous avez gagné un iPhone ! Pour le recevoir, dépêchez-vous : il vous suffit de me donner le code reçu par SMS.",
  i:[{h:"🎁 <b>@giveaway_iphone_off</b> (3 abonnés)<br>Bravo, tu as gagné un iPhone ! Envoie-moi le code reçu par SMS.",x:5,y:7,w:54,c:"Un compte créé il y a 2 jours, 3 abonnés : un faux compte. Et personne ne gagne un concours auquel il n’a pas joué."},
     {h:"📩 <b>SMS</b><br>Ton code de vérification est 482 913. Ne le partage avec personne.",x:52,y:54,w:42,c:"Le message le dit lui-même : ce code ouvre ton compte. Le donner, c’est donner la clé."},
     {e:"🎰",x:14,y:62,s:50,c:"Un jeu de hasard, comme ce « concours ». Rien n’est jamais gratuit."}],
- a:["Je lui envoie le code pour recevoir mon prix.","Je lui envoie seulement les 3 premiers chiffres.","Je lui demande plus de détails.","Je ne partage jamais le code, je bloque et je signale le compte."],ok:3,
+ a:["Je ne donne jamais le code ; je bloque et je signale.", "Je lui demande une preuve du concours avant de donner le code.", "Je lui donne le code : après tout, c’est lui qui l’a demandé.", "Je donne seulement la moitié du code pour tester l’offre."],ok:0,
  adv:"Un code de vérification ne se donne à personne, jamais. Celui qui le demande veut entrer dans ton compte."},
-{t:"Le Wi-Fi du café",k:["Facilité"],tc:"Facilité + gratuité : le réseau gratuit est le plus tentant, donc le plus risqué.",bg:R("#e2c9a8","#6e4a2e","#ffd9a0,#fff0d0"),d:[["🪑",34,56,52],["🥐",90,52,40],["🕰️",66,6,40]],
+{t:"Le Wi-Fi du café",lv:2,k:["Facilité"],tc:"Facilité + gratuité : le réseau gratuit est le plus tentant, donc le plus risqué.",bg:R("#e2c9a8","#6e4a2e","#ffd9a0,#fff0d0"),d:[["🪑",34,56,52],["🥐",90,52,40],["🕰️",66,6,40]],
  q:"Tu veux consulter ta messagerie et ton compte bancaire. Que fais-tu ?",
  i:[{h:"☕ <b>Café Bellevue</b><br>Wi-Fi des clients : <b>CafeBellevue_Clients</b><br>Mot de passe sur le ticket de caisse",x:5,y:7,w:50,c:"Le café indique lui-même quel est son vrai réseau."},
     {h:"📶 <b>Réseaux disponibles</b><br>🔒 CafeBellevue_Clients<br>🔓 Free_Cafe_WiFi_Gratuit",x:56,y:46,w:40,c:"Un réseau ouvert au nom trop alléchant, absent de l’affiche : peut-être un faux point d’accès."},
     {e:"🧾",x:14,y:62,s:48,c:"Le ticket de caisse avec le mot de passe du vrai réseau."},
     {e:"☕",x:40,y:70,s:44,c:"Un café. Rien de suspect."}],
- a:["Je me connecte à Free_Cafe_WiFi_Gratuit, c’est plus simple.","Je donne le mot de passe de ma messagerie pour obtenir le Wi-Fi.","Je me connecte au réseau annoncé par le café ; pour les comptes sensibles, j’utilise plutôt mes données mobiles.","Je désactive mon antivirus pour aller plus vite."],ok:2,
+ a:["Je prends le réseau du café ; pour la banque, le mobile.", "Je prends le réseau gratuit ouvert, puis je me déconnecte vite.", "Je prends le réseau du café et j’ouvre quand même ma banque.", "Je prends le réseau ouvert, avec mon antivirus activé."],ok:0,
  adv:"Un réseau ouvert peut être un piège. Choisis celui annoncé par le lieu et évite les comptes sensibles sur un Wi-Fi public."},
-{t:"L’ami piraté",g:1,k:["Confiance","Urgence"],rg:2,tc:"Fausse confiance : on se sert d’un ami pour te faire baisser la garde.",bg:R("#cfd4f3","#5a63a8","#101a4a,#3c4a9a"),d:[["🛋️",36,54,62],["🎸",90,52,50],["🖼️",42,6,40]],
+{t:"L’ami piraté",lv:2,g:1,k:["Confiance","Urgence"],rg:2,tc:"Fausse confiance : on se sert d’un ami pour te faire baisser la garde.",bg:R("#cfd4f3","#5a63a8","#101a4a,#3c4a9a"),d:[["🛋️",36,54,62],["🎸",90,52,50],["🖼️",42,6,40]],
  q:"Léo t’envoie un message vocal. Que fais-tu ?",vp:1.15,v:"Salut, c’est Léo ! J’ai un gros problème, j’ai perdu mon compte. Tu peux m’envoyer le code que tu viens de recevoir ? C’est urgent, s’il te plaît !",
  i:[{h:"💬 <b>Léo</b> : salut c’est moi, j’ai perdu mon compte 😭 envoie-moi le code que tu viens de recevoir stp. Sinon 50 CHF par Twint, urgent, je te rends demain",x:5,y:7,w:56,c:"Message pressant qui réclame un code ou de l’argent : le compte de Léo a sans doute été piraté."},
     {h:"👥 <b>Répertoire</b><br>Léo : tu as son vrai numéro",x:62,y:54,w:33,c:"Tu peux appeler Léo directement pour vérifier."},
     {e:"🤳",x:16,y:62,s:52,c:"Sa photo de profil a changé aujourd’hui… étrange."}],
- a:["Je lui envoie le code, c’est un ami.","Je l’appelle ou je lui parle en vrai avant tout ; je ne partage ni code ni argent.","Je lui envoie 50 CHF puis je vérifie.","Je transfère le message à d’autres amis."],ok:1,
+ a:["Je l’appelle ou le vois en vrai ; ni code ni argent.", "Je lui demande une photo de lui avant d’envoyer quoi que ce soit.", "Je lui envoie 20 CHF au lieu de 50, par prudence.", "Je lui réponds que j’enverrai le code après le cours."],ok:0,
  adv:"Les pirates se font passer pour tes amis. Vérifie par un autre moyen (appel, en vrai) avant d’envoyer un code ou de l’argent."},
-{t:"L’alerte virus",k:["Peur","Urgence"],rg:2,tc:"Peur + urgence : on t’affole pour que tu appelles sans réfléchir.",bg:R("#243746","#10202c","#0a1a2a,#1f3b57"),d:[["🖥️",38,40,70],["⌨️",46,66,40],["🪴",90,54,46]],
+{t:"L’alerte virus",lv:1,k:["Peur","Urgence"],rg:2,tc:"Peur + urgence : on t’affole pour que tu appelles sans réfléchir.",bg:R("#243746","#10202c","#0a1a2a,#1f3b57"),d:[["🖥️",38,40,70],["⌨️",46,66,40],["🪴",90,54,46]],
  q:"Pendant que tu surfes, cette fenêtre apparaît et une voix se met à parler. Que fais-tu ?",vp:.6,v:"Attention. Attention. Votre ordinateur est infecté. N’éteignez pas votre machine. Appelez immédiatement le support au zéro huit cent.",
  i:[{h:"⚠️ <b>ALERTE : 7 virus détectés !</b><br>N’éteignez pas votre PC. Appelez le <b>0800 000 000</b> immédiatement.",x:5,y:8,w:50,c:"Une vraie protection n’affiche pas de numéro à appeler ni de compte à rebours qui t’affole : fausse alerte."},
     {h:"🛡️ <b>Mon antivirus</b><br>Dernière analyse : aujourd’hui, aucune menace",x:58,y:50,w:36,c:"Ton vrai antivirus ne signale rien : la fenêtre vient d’un site, pas de ton ordinateur."},
     {e:"🖱️",x:18,y:62,s:48,c:"Tu peux simplement fermer l’onglet ou le navigateur."}],
- a:["Je ferme l’onglet sans rien cliquer ; si j’hésite, j’en parle à un adulte.","Je rappelle le numéro tout de suite.","Je clique sur « Nettoyer maintenant ».","Je donne mes codes bancaires au conseiller."],ok:0,
+ a:["Je ferme l’onglet sans rien cliquer ; si j’hésite, j’en parle.", "J’appelle le numéro, mais je ne donne aucune information perso.", "Je clique sur « Nettoyer maintenant » : c’est un antivirus.", "J’éteins l’ordinateur de force et je rappelle plus tard."],ok:0,
  adv:"Une fenêtre qui t’affole avec un numéro à appeler est une arnaque. Ferme-la et n’appelle jamais ce numéro."},
-{t:"Le job d’été",g:1,k:["Gain"],tc:"Appât du gain : un salaire trop beau pour être vrai, que tu dois payer d’avance.",bg:R("#f0e2b8","#a37b45","#bde6ff,#ffffff"),d:[["🍳",10,50,50],["🪟",50,8,40],["🥖",90,54,42]],
+{t:"Le job d’été",lv:2,g:1,k:["Gain"],tc:"Appât du gain : un salaire trop beau pour être vrai, que tu dois payer d’avance.",bg:R("#f0e2b8","#a37b45","#bde6ff,#ffffff"),d:[["🍳",10,50,50],["🪟",50,8,40],["🥖",90,54,42]],
  q:"Tu cherches un job d’été et tu trouves cette annonce. Que fais-tu ?",
  i:[{h:"💼 <b>Job d’été facile !</b><br>Gagne 300 CHF par jour depuis ton téléphone. Envoie une photo de ta carte d’identité et avance 50 CHF de frais.",x:5,y:7,w:52,c:"Trop beau pour être vrai : on te demande de l’argent et ta pièce d’identité avant de travailler."},
     {h:"📰 <b>Info jeunesse</b><br>Un vrai employeur ne te fait jamais payer pour être embauché.",x:58,y:50,w:36,c:"Règle d’or : un vrai employeur ne te demande pas d’argent."},
     {e:"💸",x:16,y:62,s:50,c:"Si c’est toi qui paies pour être payé, c’est une arnaque."}],
- a:["J’envoie ma carte d’identité et les 50 CHF.","J’envoie seulement ma carte d’identité.","Je ne réponds pas, je signale l’annonce et je cherche sur des sites officiels ou avec mes parents.","Je demande à un ami de payer à ma place."],ok:2,
+ a:["Je ne réponds pas, je signale l’annonce, je cherche ailleurs.", "J’envoie ma pièce d’identité, mais je ne paie pas les 50 CHF.", "Je paie les 50 CHF, mais je n’envoie pas ma pièce d’identité.", "Je demande un contrat écrit avant de payer les 50 CHF."],ok:0,
  adv:"Un vrai employeur ne te demande jamais d’argent. Ne donne pas ta pièce d’identité à un inconnu."},
-{t:"La clé trouvée",k:["Curiosité"],tc:"Curiosité : l’étiquette alléchante te donne envie de l’ouvrir.",bg:R("#a9d4ff","#7aa86a","#cfe9ff,#ffffff",76),d:[["🏫",12,22,80],["🌳",90,46,64],["🚲",72,70,44]],
+{t:"La clé trouvée",lv:1,k:["Curiosité"],tc:"Curiosité : l’étiquette alléchante te donne envie de l’ouvrir.",bg:R("#a9d4ff","#7aa86a","#cfe9ff,#ffffff",76),d:[["🏫",12,22,80],["🌳",90,46,64],["🚲",72,70,44]],
  q:"Dans la cour, tu trouves une clé USB étiquetée « Salaires profs ». Que fais-tu ?",
  i:[{e:"💾",x:40,y:60,s:56,c:"Une clé abandonnée, avec une étiquette alléchante pour te donner envie de l’ouvrir : c’est l’appât classique."},
     {h:"🪧 <b>Affiche de l’école</b><br>Clé USB trouvée ? Ne la branche pas : remets-la au service informatique.",x:5,y:6,w:40,c:"La consigne de l’école est claire."},
     {e:"👀",x:76,y:20,s:40,c:"Quelqu’un a peut-être laissé cette clé exprès pour que tu la branches."}],
- a:["Je la branche pour trouver son propriétaire.","Je la branche sur un ordinateur de l’école, c’est plus sûr.","Je regarde les fichiers sur mon téléphone.","Je ne la branche nulle part et je la remets au service informatique."],ok:3,
+ a:["Je ne la branche pas et je la remets à l’informaticien.", "Je la branche sur un vieil ordinateur sans rien d’important.", "Je la branche seulement après avoir lancé l’antivirus.", "Je regarde les fichiers depuis mon téléphone, pas un PC."],ok:0,
  adv:"Une clé inconnue peut contenir un virus. Ne la branche jamais : remets-la à l’informaticien."},
-{t:"L’inconnu du jeu",g:1,k:["Confiance","Secret"],rg:2,tc:"Flatterie + secret : on te flatte pour t’isoler et t’obtenir des photos.",bg:R("#2a1f4d","#14102a","#2f0a5a,#7a2fd6"),d:[["🎮",30,54,54],["🕹️",60,56,46],["🌌",44,6,40]],
+{t:"L’inconnu du jeu",lv:2,g:1,k:["Confiance","Secret"],rg:2,tc:"Flatterie + secret : on te flatte pour t’isoler et t’obtenir des photos.",bg:R("#2a1f4d","#14102a","#2f0a5a,#7a2fd6"),d:[["🎮",30,54,54],["🕹️",60,56,46],["🌌",44,6,40]],
  q:"Un joueur rencontré en ligne te parle dans le chat vocal. Que fais-tu ?",vp:1.05,v:"Hé, t’es vraiment fort ! On passe sur une autre appli ? Envoie-moi une photo de toi, ce sera notre petit secret.",
  i:[{h:"🎮 <b>xX_Alex_Xx</b> : t’es trop fort ! on passe sur une autre appli ? envoie-moi une photo de toi et ton adresse, c’est notre secret 😉",x:5,y:7,w:56,c:"Il veut t’isoler sur une autre appli, te demande des photos, ton adresse et le secret : ce sont les signes d’une personne dangereuse."},
     {h:"👤 <b>Profil</b><br>Alex, 15 ans · compte créé hier · 0 ami en commun",x:60,y:52,w:35,c:"Un profil tout neuf, sans ami en commun : tu ne sais pas qui est derrière."},
     {e:"🎧",x:14,y:62,s:50,c:"Tu peux couper la discussion à tout moment."}],
- a:["Je lui envoie une photo, il a l’air sympa.","Je ne réponds plus, je le bloque et j’en parle à un adulte de confiance.","Je lui donne mon adresse pour qu’on se rencontre.","Je réponds que je veux bien passer sur l’autre appli."],ok:1,
+ a:["Je ne réponds plus, je le bloque et j’en parle à un adulte.", "Je passe sur l’autre appli, mais sans lui envoyer de photo.", "Je lui donne mon prénom et ma ville, mais pas d’adresse.", "Je lui demande son âge et son nom pour vérifier qui c’est."],ok:0,
  adv:"Un inconnu qui veut un secret, des photos ou ton adresse est dangereux. Bloque, signale et parle à un adulte de confiance : tu n’as rien fait de mal."},
-{t:"Ton nouveau compte",k:["Facilité"],tc:"Paresse : le mot de passe facile est le premier réflexe… et la première faille.",bg:R("#e3efe0","#9a8b6a","#cbefff,#ffffff"),d:[["🖥️",36,40,70],["☕",70,60,40],["🪴",90,52,48]],
+{t:"Ton nouveau compte",lv:1,k:["Facilité"],tc:"Paresse : le mot de passe facile est le premier réflexe… et la première faille.",bg:R("#e3efe0","#9a8b6a","#cbefff,#ffffff"),d:[["🖥️",36,40,70],["☕",70,60,40],["🪴",90,52,48]],
  q:"Tu crées un compte. Quel mot de passe choisis-tu ?",
  i:[{h:"🔐 <b>Créer un mot de passe</b><br>Suggestions : 123456 · azerty · MonNom2010",x:5,y:8,w:46,c:"Ces mots de passe se devinent en quelques secondes."},
     {h:"📋 <b>Conseil affiché</b><br>Une phrase longue et unique par compte : « Mon chat dort 12 heures sur le canapé ! »",x:52,y:46,w:44,c:"Plus un mot de passe est long, plus il est solide, et il doit être différent pour chaque compte."},
     {e:"🗝️",x:14,y:62,s:50,c:"Le même mot de passe partout : une seule clé ouvre toutes tes portes."}],
- a:["123456, c’est facile à retenir.","Une longue phrase unique, différente pour chaque compte.","Mon prénom et mon année de naissance.","Le même que ma messagerie, pour ne pas l’oublier."],ok:1,
+ a:["Une longue phrase unique, différente pour chaque compte.", "Un mot de passe court mais avec chiffres et symboles.", "Mon mot de passe habituel, avec un chiffre ajouté à la fin.", "Un seul mot de passe très solide, pour tous mes comptes."],ok:0,
  adv:"Choisis une longue phrase, unique pour chaque compte, et active la double authentification quand c’est possible."},
-{t:"La triche gratuite",k:["Gain"],tc:"Envie de gagner vite : on t’offre un raccourci en échange de ta sécurité.",bg:R("#1f2d3d","#0e1722","#00152a,#0b3a63"),d:[["🖥️",36,40,70],["🎧",62,58,44],["👾",90,50,46]],
+{t:"La triche gratuite",lv:1,k:["Gain"],tc:"Envie de gagner vite : on t’offre un raccourci en échange de ta sécurité.",bg:R("#1f2d3d","#0e1722","#00152a,#0b3a63"),d:[["🖥️",36,40,70],["🎧",62,58,44],["👾",90,50,46]],
  q:"Tu veux des ressources illimitées dans ton jeu préféré. Que fais-tu ?",
  i:[{h:"🕹️ <b>TRICHE-GRATUITE.xyz</b><br>Ressources illimitées ! Télécharge <u>hack_installer.exe</u> et désactive ton antivirus.",x:5,y:8,w:52,c:"Un fichier .exe sur un site inconnu qui te demande de couper ton antivirus : un virus presque certain."},
     {h:"🛡️ <b>Antivirus</b><br>Fichier bloqué : menace détectée",x:58,y:50,w:36,c:"Ton antivirus te protège : le désactiver, c’est ouvrir la porte."},
     {e:"🎮",x:14,y:62,s:50,c:"Les jeux ont des moyens officiels de progresser."}],
  a:["Je télécharge et je désactive l’antivirus.","Je télécharge sur le téléphone de mes parents.","Je renonce à ce site et je joue normalement.","Je partage le lien à mes amis."],ok:2,
  adv:"Les « hacks » et triches gratuits cachent souvent des virus ou volent ton compte. Ne désactive jamais ton antivirus."},
-{t:"Le mail de streaming",g:1,k:["Peur","Urgence"],rg:2,tc:"Peur + urgence : on menace de suspendre ton abonnement pour que tu saisisses ta carte sans vérifier.",bg:R("#2b2b3a","#14141c","#101018,#2a2a44"),d:[["📺",36,40,64],["🍿",72,60,40],["🛋️",8,54,56]],
+{t:"Le mail de streaming",lv:2,g:1,k:["Peur","Urgence"],rg:2,tc:"Peur + urgence : on menace de suspendre ton abonnement pour que tu saisisses ta carte sans vérifier.",bg:R("#2b2b3a","#14141c","#101018,#2a2a44"),d:[["📺",36,40,64],["🍿",72,60,40],["🛋️",8,54,56]],
  q:"Tu reçois cet e-mail. Que fais-tu ?",
  i:[{h:"✉️ <b>De :</b> support@streamfllx-service.com<br><b>Objet :</b> Paiement refusé, compte suspendu sous 24 h<br>Mets à jour ta carte ici : <u>streamfllx-service.com/carte</u>",x:5,y:7,w:56,c:"Le nom du service est mal orthographié (streamfllx) et la menace de suspension sert à te presser."},
     {h:"📱 <b>Mon appli officielle</b><br>Abonnement actif · aucun paiement en échec",x:58,y:50,w:36,c:"Dans l’application officielle, tout va bien : l’e-mail est un faux."},
     {e:"💳",x:14,y:62,s:50,c:"Ta carte : c’est elle que l’escroc veut."}],
- a:["Je clique et je saisis ma carte, je ne veux pas perdre mon compte.","J’ouvre l’application officielle (ou je tape moi-même l’adresse du site) sans cliquer sur l’e-mail.","Je réponds à l’e-mail pour demander pourquoi.","Je transfère l’e-mail à mes amis."],ok:1,
+ a:["J’ouvre l’appli officielle moi-même, sans cliquer sur l’e-mail.", "Je clique sur le lien, mais je vérifie bien l’adresse après.", "Je réponds à l’e-mail pour demander pourquoi mon paiement échoue.", "Je mets à jour ma carte vite, pour garder mon compte actif."],ok:0,
  adv:"Ne clique jamais sur un lien d’alerte. Va toi-même sur le site ou l’appli officielle pour vérifier."},
-{t:"Le QR code",k:["Gain","Curiosité"],tc:"Curiosité + gain : un QR code te promet un cadeau, mais tu ne vois pas où il mène.",bg:R("#bcd9f2","#8d949b","#8fd0ff,#dff3ff",74),d:[["🚏",40,34,72],["🌳",90,48,58],["🚌",68,68,50]],
+{t:"Le QR code",lv:2,k:["Gain","Curiosité"],tc:"Curiosité + gain : un QR code te promet un cadeau, mais tu ne vois pas où il mène.",bg:R("#bcd9f2","#8d949b","#8fd0ff,#dff3ff",74),d:[["🚏",40,34,72],["🌳",90,48,58],["🚌",68,68,50]],
  q:"À l’arrêt de bus, tu vois cette affiche avec un QR code. Que fais-tu ?",
  i:[{h:"🎟️ <b>Gagne un abonnement gratuit !</b><br>Scanne le QR code et saisis tes identifiants",x:5,y:7,w:46,c:"Un cadeau trop beau pour être vrai, et on te demande tes identifiants."},
     {h:"🧷 <b>Autocollant collé par-dessus</b><br>Le QR code recouvre l’ancienne affiche",x:52,y:44,w:44,c:"Un autocollant collé sur l’affiche d’origine : un escroc l’a ajouté."},
     {e:"📷",x:16,y:60,s:50,c:"Scanner un QR code revient à cliquer sur un lien inconnu."}],
- a:["Je scanne et je saisis mes identifiants, c’est gratuit.","Je scanne seulement, sans rien saisir.","Je ne scanne pas ; si l’offre m’intéresse, je vais sur le site officiel du transporteur.","Je scanne avec le téléphone d’un ami."],ok:2,
+ a:["Je ne scanne pas ; je vais sur le site officiel du transporteur.", "Je scanne avec mon téléphone, mais je ne saisis aucun identifiant.", "Je scanne avec le téléphone d’un ami, qui a un bon antivirus.", "Je scanne et je saisis seulement mon adresse e-mail."],ok:0,
  adv:"Un QR code est un lien caché. Ne scanne pas un code collé n’importe où et ne saisis jamais tes identifiants après l’avoir scanné."},
-{t:"L’acheteur",g:1,k:["Confiance","Urgence"],rg:2,tc:"Fausse confiance + urgence : un acheteur trop gentil te presse de passer par son « lien sécurisé ».",bg:R("#f0e2b8","#a37b45","#bde6ff,#ffffff"),d:[["🛒",10,52,50],["📦",44,58,44],["🪟",60,8,40]],
+{t:"L’acheteur",lv:2,g:1,k:["Confiance","Urgence"],rg:2,tc:"Fausse confiance + urgence : un acheteur trop gentil te presse de passer par son « lien sécurisé ».",bg:R("#f0e2b8","#a37b45","#bde6ff,#ffffff"),d:[["🛒",10,52,50],["📦",44,58,44],["🪟",60,8,40]],
  q:"Tu vends ta console d’occasion en ligne. Un acheteur t’écrit. Que fais-tu ?",
  i:[{h:"💬 <b>Acheteur</b> : je la prends à 100 CHF sans la voir ! Pour recevoir ton argent, clique sur mon lien de paiement sécurisé et entre ta carte. Vite, j’en ai d’autres à acheter",x:5,y:7,w:58,c:"Pour recevoir de l’argent, personne n’a besoin de ta carte ni de ton code. Et il te presse."},
     {h:"📋 <b>Conseils de la plateforme</b><br>Pour être payé, on ne te demande jamais ta carte ni un code.",x:56,y:52,w:39,c:"La plateforme le dit : jamais de carte ni de code pour recevoir un paiement."},
     {e:"🎮",x:16,y:62,s:50,c:"Ton objet : prends ton temps, rien ne presse."}],
- a:["J’entre ma carte pour recevoir l’argent.","Je clique sur son lien, mais je ne saisis rien.","Je lui donne mon code reçu par SMS pour accélérer.","Je refuse : ni carte ni code, et je vends en main propre ou via le paiement de la plateforme."],ok:3,
- adv:"Pour recevoir de l’argent, on ne donne ni carte ni code. Utilise le paiement de la plateforme ou la remise en main propre."}
+ a:["Je refuse ses liens : paiement plateforme ou main propre.", "Je clique sur son lien, mais je ne saisis pas ma carte.", "Je lui donne mon code reçu par SMS, c’est juste pour l’argent.", "Je lui demande d’abord de m’envoyer un petit acompte."],ok:0,
+ adv:"Pour recevoir de l’argent, on ne donne ni carte ni code. Utilise le paiement de la plateforme ou la remise en main propre."},
+{t:"Le conseiller bancaire",lv:3,rg:1,k:["Autorité","Peur","Urgence"],tc:"Autorité + peur + usurpation : le numéro affiché est le bon, mais c’est un faux conseiller.",bg:R("#d9dde6","#7d8696","#a9c8ff,#eef5ff"),d:[["🏦",84,6,40],["🗄️",90,60,44]],
+ q:"Ton téléphone affiche le numéro de ta banque et une voix te parle. Que fais-tu ?",vp:.85,v:"Bonjour, ici le service fraude de votre banque. Quelqu’un essaie de vider votre compte en ce moment. Pour annuler le virement, donnez-moi le code que vous venez de recevoir par SMS.",
+ i:[{h:"📞 <b>Appel entrant</b><br>« Ma Banque » · 022 000 11 22<br>(c’est bien le numéro de ta banque)",x:3,y:3,w:44,c:"Le numéro affiché est le vrai… mais les escrocs peuvent l’imiter : ça ne prouve rien."},
+    {h:"📩 <b>SMS de la banque</b><br>Code : 731 905. Pour valider le paiement de 890 CHF. Ne le communiquez jamais.",x:51,y:3,w:44,c:"Ce code ne sert pas à annuler un virement : il sert à valider un paiement de 890 CHF."},
+    {h:"💳 <b>Ma carte</b><br>Au dos : service client 0800 000 000",x:3,y:50,w:44,c:"Le numéro à rappeler est au dos de ta carte, jamais celui qui t’appelle."},
+    {h:"📱 <b>Appli bancaire</b><br>Aucune alerte de fraude",x:51,y:50,w:44,c:"L’appli ne signale aucune fraude : l’urgence est inventée."}],
+ a:["Je raccroche et je rappelle le numéro au dos de ma carte.", "Je donne le code : le numéro affiché est celui de ma banque.", "Je lui demande mon solde pour vérifier qu’il est bien de la banque.", "Je lui demande de m’envoyer un e-mail de confirmation et j’attends."],ok:0,
+ adv:"Un numéro affiché peut être falsifié. Raccroche et rappelle toi-même le numéro officiel. Un code reçu par SMS ne se donne jamais, même à « ta banque »."},
+{t:"Le devoir piégé",lv:3,rg:2,k:["Autorité","Curiosité"],tc:"Autorité + détail crédible : le message imite un prof, mais le fichier est piégé.",bg:R("#e3d8c3","#8a6d4a","#bfe3ff,#ffffff"),d:[["📚",88,6,40],["🖍️",90,62,36]],
+ q:"Tu reçois cet e-mail d’un enseignant juste avant un cours. Que fais-tu ?",
+ i:[{h:"✉️ <b>De :</b> M. Bernard<br><b>Objet :</b> Devoir corrigé, ouvre vite<br>Pièce jointe : <u>devoir_corrige.pdf.exe</u>",x:3,y:3,w:46,c:"Le fichier se termine par .exe : c’est un programme, pas un PDF."},
+    {h:"🏫 <b>Détails de l’expéditeur</b><br>Adresse réelle : prof@ecole-ge-mail.com",x:52,y:3,w:43,c:"Le nom affiché est celui du prof, mais l’adresse réelle n’est pas celle de l’école."},
+    {h:"📅 <b>Agenda de la classe</b><br>Pas de devoir rendu cette semaine",x:3,y:50,w:46,c:"Aucun devoir n’est prévu : le prétexte est inventé."},
+    {h:"🪧 <b>Consigne du prof</b><br>Les corrections sont déposées sur la plateforme de l’école",x:52,y:50,w:43,c:"Ton prof t’a dit où il dépose les corrections : pas par e-mail."}],
+ a:["Je ne l’ouvre pas et je vérifie sur la plateforme de l’école.", "J’ouvre la pièce jointe sur mon téléphone, moins risqué qu’un PC.", "J’ouvre le fichier après l’avoir analysé avec mon antivirus.", "Je réponds au prof pour demander si ce fichier est bien de lui."],ok:0,
+ adv:"Même un e-mail qui semble venir d’un prof peut être faux. Vérifie l’adresse réelle et le type de fichier, puis préviens la personne par un autre canal."},
+{t:"Les billets de concert",lv:3,k:["Gain","Urgence","Confiance"],tc:"Rareté + urgence : un billet « introuvable » à prix cassé, payable par virement entre « amis ».",bg:R("#2a1f4d","#14102a","#2f0a5a,#7a2fd6"),d:[["🎤",88,6,40],["🎶",90,62,36]],
+ q:"Le concert de ton artiste préféré est complet. Tu trouves ces billets. Que fais-tu ?",
+ i:[{h:"🎫 <b>Billets VIP, plus que 2 !</b><br>120 CHF au lieu de 300. Paiement par virement « entre amis » uniquement",x:3,y:3,w:46,c:"Prix cassé, pénurie annoncée et paiement sans protection : tout est fait pour te presser."},
+    {h:"🌐 <b>Adresse du site</b><br>tick3tmaster-concerts.top",x:52,y:3,w:43,c:"Le nom imite celui de la billetterie officielle, mais l’adresse est différente."},
+    {h:"📋 <b>Site officiel du concert</b><br>Complet. Revente officielle uniquement via la plateforme agréée",x:3,y:50,w:46,c:"Le site officiel confirme que seule la revente officielle est fiable."},
+    {h:"⭐ <b>Avis du vendeur</b><br>5 avis, tous écrits le même jour",x:52,y:50,w:43,c:"Des avis tous publiés le même jour sont probablement faux."}],
+ a:["Je passe par la revente officielle, quitte à renoncer.", "Je demande une photo du billet avant de payer le vendeur.", "Je paie la moitié maintenant et la moitié à la réception.", "Je paie par virement, mais je garde la preuve du paiement."],ok:0,
+ adv:"Un paiement « entre amis » n’offre aucune protection. Achète seulement sur la billetterie ou la revente officielles, même si tu risques de rater le concert."},
+{t:"Le vocal de maman",lv:4,rg:2,k:["Confiance","Urgence","Peur"],tc:"Fausse confiance + IA : la voix peut être imitée, et le « nouveau numéro » sert à couper le contact avec le vrai proche.",bg:R("#f0e2b8","#a37b45","#bde6ff,#ffffff"),d:[["🏠",88,6,40],["🧸",90,62,36]],
+ q:"Tu reçois ce message vocal d’un numéro inconnu. Que fais-tu ?",vp:1.2,v:"Salut mon grand, c’est maman. J’ai cassé mon téléphone, je t’écris avec un nouveau numéro. J’ai un gros souci, j’ai besoin que tu me fasses un virement tout de suite. Ne dis rien à papa.",
+ i:[{h:"💬 <b>Nouveau numéro</b> +41 79 000 00 00<br>« Maman : sauvegarde ce numéro, et ne dis rien à papa »",x:3,y:3,w:46,c:"Le « nouveau numéro » et le secret sont les classiques pour te couper du vrai proche."},
+    {h:"📞 <b>Mon répertoire</b><br>Maman : 079 111 22 33 (ancien numéro)",x:52,y:3,w:43,c:"Tu as son vrai numéro : tu peux l’appeler pour vérifier."},
+    {h:"📝 <b>Contrat de famille</b><br>Mot de code en cas de doute : « Tournesol »",x:3,y:50,w:46,c:"Ta famille a un mot de code : on le demande à quiconque prétend être un proche."},
+    {h:"🎙️ <b>Message vocal</b><br>Voix très proche, un peu robotique sur certains mots",x:52,y:50,w:43,c:"Une IA peut imiter une voix à partir de quelques secondes d’enregistrement : elle ne prouve rien."}],
+ a:["J’appelle maman sur son ancien numéro ; sinon, mot de code.", "Je réponds au message pour demander ce qui s’est passé.", "Je lui demande une photo d’elle pour prouver que c’est elle.", "Je vire un petit montant maintenant et je vérifie ensuite."],ok:0,
+ adv:"Les voix et les photos peuvent être imitées par l’IA. Rappelle ton proche sur son numéro habituel et utilise un mot de code familial avant d’envoyer quoi que ce soit."},
+{t:"Le faux support",lv:4,k:["Peur","Autorité","Urgence"],tc:"Peur + fausse autorité : on t’accuse d’une infraction pour te voler ton accès.",bg:R("#243746","#10202c","#0a1a2a,#1f3b57"),d:[["📱",88,6,40],["💬",90,62,36]],
+ q:"Tu reçois ce message d’« assistance » sur ton réseau social. Que fais-tu ?",
+ i:[{h:"🛡️ <b>@Assistance_Droits_Auteur</b> ✔️<br>Ta vidéo enfreint les droits d’auteur. Compte supprimé dans 24 h. Contester : <u>support-social-appeal.xyz</u>",x:3,y:3,w:48,c:"La coche se copie, le lien n’est pas celui du réseau, et les 24 h servent à te presser."},
+    {h:"⚙️ <b>Paramètres › Sécurité</b><br>Aucun message officiel de la plateforme",x:54,y:3,w:41,c:"Les vraies notifications sont dans l’appli : il n’y en a aucune."},
+    {h:"🔐 <b>Page d’aide officielle</b><br>« Nous ne demandons jamais votre mot de passe par message »",x:3,y:50,w:46,c:"La plateforme le dit elle-même : jamais de mot de passe par message."},
+    {h:"📹 <b>Ma dernière vidéo</b><br>Aucune musique ni extrait protégé",x:52,y:50,w:43,c:"Tu n’as rien utilisé de protégé : l’accusation est inventée."}],
+ a:["Je ne clique pas, je vérifie dans l’appli et je signale.", "Je réponds que je n’ai rien fait de mal et je demande un contrôle.", "Je change mon mot de passe via le lien pour sécuriser mon compte.", "Je clique sur le lien, mais je ne saisis pas mon mot de passe."],ok:0,
+ adv:"Un message qui menace de supprimer ton compte est une arnaque. Vérifie seulement dans l’application officielle et ne te connecte jamais depuis un lien reçu."},
+{t:"Le vrai message",lv:4,k:["Confiance"],tc:"Piège inverse : tout refuser n’est pas la solution. Une vraie alerte existe, mais il faut la vérifier par le bon canal.",bg:R("#e3efe0","#9a8b6a","#cbefff,#ffffff"),d:[["🔔",88,6,40],["🖥️",90,62,40]],
+ q:"Tu reçois cette alerte. Cette fois, c’est peut-être vrai. Que fais-tu ?",
+ i:[{h:"🔔 <b>Notification de l’appli</b><br>Connexion inhabituelle depuis un nouvel appareil. Ouvre l’application pour vérifier.",x:3,y:3,w:46,c:"Cette notification vient de ton appli installée : aucun lien, aucune demande de code."},
+    {h:"📱 <b>Historique de connexions</b><br>Aujourd’hui 14:02 : nouvel appareil, ville inconnue",x:52,y:3,w:43,c:"En ouvrant l’appli, on voit une vraie connexion inconnue : l’alerte est fondée."},
+    {h:"🔐 <b>Paramètres › Sécurité</b><br>Changer le mot de passe · Déconnecter tous les appareils",x:3,y:50,w:46,c:"L’appli te donne les bons outils : changer le mot de passe et tout déconnecter."},
+    {h:"✉️ <b>E-mail reçu en même temps</b><br>Sécurisez votre compte : lien-securite.xyz",x:52,y:50,w:43,c:"Ce mail est un faux : il profite de la vraie alerte pour te faire cliquer."}],
+ a:["J’ouvre l’appli moi-même et je change le mot de passe.", "J’ignore tout : de toute façon, c’est sûrement une arnaque.", "Je clique sur le lien de l’e-mail pour sécuriser mon compte vite.", "Je réponds à l’e-mail pour demander plus d’informations."],ok:0,
+ adv:"Tout n’est pas une arnaque : une vraie alerte existe. Passe toujours par l’appli officielle ouverte par toi-même, jamais par un lien reçu."},
+{t:"Le faux policier",lv:3,rg:1,k:["Autorité","Peur","Urgence"],tc:"Autorité + peur : on te menace d’une sanction pour te faire payer sur-le-champ.",bg:R("#d9dde6","#7d8696","#a9c8ff,#eef5ff"),d:[["🚓",88,6,40],["🗄️",90,62,40]],
+ q:"Un homme se présente comme policier au téléphone. Que fais-tu ?",vp:.8,v:"Bonjour, ici la police cantonale. Votre compte a été utilisé pour une fraude. Pour éviter une arrestation, vous devez payer une caution par carte cadeau, aujourd’hui même.",
+ i:[{h:"📞 <b>Appel entrant</b><br>Numéro masqué · « Police cantonale »",x:3,y:3,w:44,c:"La police ne t’appelle pas en numéro masqué pour réclamer de l’argent."},
+    {h:"🪪 <b>Fiche de prévention</b><br>La police ne réclame jamais d’argent, de cartes cadeau ni de codes par téléphone.",x:51,y:3,w:44,c:"Règle officielle : jamais d’argent ni de carte cadeau par téléphone."},
+    {h:"📱 <b>Mon courrier</b><br>Aucune plainte, aucune convocation reçue",x:3,y:50,w:44,c:"Aucune convocation officielle : l’accusation est inventée."},
+    {h:"☎️ <b>Numéro d’urgence</b><br>117 : police secours, joignable à tout moment",x:51,y:50,w:44,c:"Tu peux vérifier toi-même en appelant le 117."}],
+ a:["Je raccroche et j’appelle moi-même le 117 pour vérifier.","Je paie une petite caution pour éviter toute histoire.","Je lui demande son numéro de matricule et je le note.","Je lui explique que je n’ai rien fait et je le laisse parler."],ok:0,
+ adv:"La police ne demande jamais d’argent, de carte cadeau ni de code par téléphone. Raccroche et rappelle toi-même le 117 ou ton poste de police."},
+{t:"L’amende du train",lv:3,rg:2,k:["Peur","Urgence"],tc:"Peur + urgence : une fausse amende te presse de payer en ligne.",bg:R("#bcd9f2","#8d949b","#8fd0ff,#dff3ff",74),d:[["🚆",86,8,42],["🚏",90,62,40]],
+ q:"Tu reçois ce SMS après un voyage en train. Que fais-tu ?",
+ i:[{h:"💬 <b>Contrôle des transports</b><br>Billet non valable. Amende de 90 CHF à régler sous 48 h : <u>amende-paiement-train.top</u>",x:3,y:3,w:48,c:"Le lien n’est pas celui des transports (.top) et le délai de 48 h sert à te presser."},
+    {h:"🎫 <b>Mon billet</b><br>Abonnement valable, scanné au contrôle",x:54,y:3,w:41,c:"Tu avais un billet valable, contrôlé : l’amende est inventée."},
+    {h:"✉️ <b>Info clients</b><br>Les amendes officielles arrivent par courrier postal",x:3,y:50,w:44,c:"Une vraie amende arrive par courrier, pas par SMS avec un lien."},
+    {h:"📱 <b>Appli officielle</b><br>Aucune amende en attente",x:51,y:50,w:44,c:"L’appli officielle ne montre aucune amende."}],
+ a:["Je ne clique pas et je vérifie dans l’appli officielle.","Je paie l’amende par précaution : 90 CHF, c’est mieux que pire.","Je clique pour contester l’amende en ligne.","Je réponds au SMS pour demander la preuve du contrôle."],ok:0,
+ adv:"Une amende ne se paie pas via un lien reçu par SMS. Vérifie dans l’application officielle ou attends un courrier."},
+{t:"Le Twint par erreur",lv:3,rg:2,k:["Confiance","Urgence"],tc:"Fausse erreur : on t’envoie de l’argent « par erreur » pour te faire rembourser ailleurs.",bg:R("#f0e2b8","#a37b45","#bde6ff,#ffffff"),d:[["💸",88,8,40],["🪙",90,62,36]],
+ q:"Tu reçois 150 CHF sur Twint, puis ce message. Que fais-tu ?",
+ i:[{h:"💬 <b>Inconnu</b> : désolé, erreur ! Rends-moi vite les 150 CHF sur ce nouveau numéro, c’est urgent",x:3,y:3,w:48,c:"Il te demande de rembourser sur un autre numéro : c’est le piège classique."},
+    {h:"💸 <b>Mon Twint</b><br>+150 CHF · paiement en attente de confirmation",x:54,y:3,w:41,c:"Le paiement n’est même pas confirmé : n’envoie rien avant d’avoir vérifié."},
+    {h:"📋 <b>Conseil de la banque</b><br>Argent reçu par erreur ? Signale-le : elle le renverra à l’expéditeur",x:3,y:50,w:44,c:"Ta banque sait renvoyer l’argent à l’expéditeur : ce n’est pas à toi de le faire."},
+    {h:"👤 <b>Profil</b><br>Le nom de l’expéditeur ne correspond pas au numéro qui réclame l’argent",x:51,y:50,w:44,c:"Le nom ne correspond pas au numéro qui réclame : il y a un loup."}],
+ a:["Je ne rembourse pas, je signale à ma banque et à l’appli.","Je rembourse sur le numéro indiqué, par honnêteté.","Je rembourse seulement 100 CHF et je garde un petit geste.","Je garde l’argent : c’est une chance qui tombe bien."],ok:0,
+ adv:"N’envoie jamais d’argent vers un autre numéro, et ne le garde pas non plus. Signale l’erreur à ta banque : c’est elle qui le renvoie."},
+{t:"L’influenceur crypto",lv:4,k:["Gain","Confiance","Urgence"],tc:"Gain + fausse célébrité : un influenceur promet de doubler ton argent, avec de faux témoignages.",bg:R("#2a1f4d","#14102a","#2f0a5a,#7a2fd6"),d:[["🪙",88,8,40],["📈",90,62,40]],
+ q:"Un influenceur que tu suis annonce un « placement sûr ». Que fais-tu ?",
+ i:[{h:"📣 <b>@CryptoKing_Officiel</b><br>Double ton argent en 48 h, garanti ! Dépose 200 CHF, il reste 10 places",x:3,y:3,w:48,c:"Aucun placement ne double ton argent en 48 h, et « garanti » est le mot préféré des escrocs."},
+    {h:"⭐ <b>Commentaires</b><br>« Merci, j’ai gagné 800 CHF ! » (comptes créés cette semaine)",x:54,y:3,w:41,c:"Les témoignages viennent de comptes créés cette semaine : ce sont de faux comptes."},
+    {h:"✔️ <b>Vrai compte de l’influenceur</b><br>« On m’a volé mon identité, ne tombez pas dans le piège »",x:3,y:50,w:44,c:"Le vrai influenceur prévient lui-même que son identité est usurpée."},
+    {h:"🏛️ <b>Liste d’alerte du régulateur</b><br>Cette plateforme y figure comme site frauduleux",x:51,y:50,w:44,c:"Les plateformes de placement se vérifient auprès du régulateur : celle-ci est signalée."}],
+ a:["Je ne dépose rien et je signale le compte usurpé.","Je dépose 20 CHF seulement pour tester la plateforme.","Je demande à l’influenceur en message privé si c’est vrai.","Je dépose 200 CHF : il reste 10 places, c’est maintenant."],ok:0,
+ adv:"Un gain garanti est toujours un mensonge. Vérifie sur le vrai compte et sur les listes officielles, et ne dépose jamais d’argent « pour tester »."},
+{t:"La vidéo truquée",lv:4,rg:2,k:["Confiance","Urgence","Peur"],tc:"Fausse confiance + IA : un appel vidéo imite un proche, image et voix truquées.",bg:R("#cfd4f3","#5a63a8","#101a4a,#3c4a9a"),d:[["🎥",88,8,40],["🛋️",90,62,40]],
+ q:"Léa, ton amie, t’appelle en vidéo et te demande de l’argent. Que fais-tu ?",vp:1.15,v:"Salut, c’est Léa ! Ma carte est bloquée à l’étranger, j’ai besoin de cent francs tout de suite, je te rends ça lundi. Ne dis rien à mes parents.",
+ i:[{h:"🎥 <b>Appel vidéo</b><br>Image un peu floue, le visage bouge mal quand elle tourne la tête",x:3,y:3,w:44,c:"Les visages truqués par IA bougent mal quand on tourne la tête ou qu’on passe la main devant."},
+    {h:"📅 <b>Calendrier partagé</b><br>Léa : vacances en Suisse jusqu’à dimanche",x:51,y:3,w:44,c:"Léa devrait être en Suisse, pas à l’étranger : le scénario est faux."},
+    {h:"📞 <b>Mon répertoire</b><br>Léa : 078 222 33 44 (son vrai numéro)",x:3,y:50,w:44,c:"Tu as son vrai numéro : appelle-la directement."},
+    {h:"🪙 <b>La demande</b><br>Étranger, urgence, argent, et « ne dis rien à mes parents »",x:51,y:50,w:44,c:"Urgence, argent et secret : trois signaux d’alerte réunis."}],
+ a:["Je raccroche, puis je l’appelle sur son vrai numéro.","Je lui pose une question perso et j’envoie l’argent si elle répond.","Je lui envoie 20 CHF pour la dépanner, c’est bien elle.","Je lui demande de rappeler avec un autre numéro."],ok:0,
+ adv:"Une vidéo en direct peut être truquée par IA. Raccroche et rappelle ton amie sur son numéro habituel avant d’envoyer le moindre franc."}
 ];
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let i,score,left,tm,mt,step=0,stress=0,log,ac,muted=false,lock=false;
 
 /* Introduction écrite en direct, mot par mot */
-const L=["> connexion détectée_","Je vois que tu es connecté à Internet.","Tu es donc vulnérable aux cyberattaques.","Ton objectif : que rien ne t’atteigne.","Sauras-tu résister ? Fais deux faux pas… et je prends le contrôle.","Observe bien le décor : chaque détail compte.","Écoute la musique : elle t’avertit du danger.","Ici, comme dans la vraie vie, on va te presser, te distraire, te faire peur… ou te faire rêver.","Règle d’or : les réponses se cachent dans le décor. Clique sur les objets pour trouver des indices, comme dans un escape game.","Ton objectif : sortir sans encombre.","Tu as six minutes, 45 secondes par scène… et droit à un seul faux pas."];
+const L=["> connexion détectée_","Je vois que tu es connecté à Internet.","Tu es donc vulnérable aux cyberattaques.","Ton objectif : que rien ne t’atteigne.","Sauras-tu résister ? Fais deux faux pas… et je prends le contrôle.","Observe bien le décor : chaque détail compte.","Écoute la musique : elle t’avertit du danger.","Ici, comme dans la vraie vie, on va te presser, te distraire, te faire peur… ou te faire rêver.","Règle d’or : les réponses se cachent dans le décor. Clique sur les objets pour trouver des indices, comme dans un escape game.","Ton objectif : sortir sans encombre.","Plus tu avances, plus les pièges sont difficiles : les indices deviennent vitaux.","Tu as huit minutes et droit à un seul faux pas."];
 let skip=false;
 function fin(){$("tw").textContent=L.join("\n");$("go").hidden=false}
 async function intro(){let out="";for(const l of L){for(const w of l.split(" ")){if(skip)return fin();out+=w+" ";$("tw").textContent=out+"▌";await sleep(120+Math.random()*260)}out+="\n";await sleep(420)}fin()}
@@ -201,6 +304,11 @@ $("intro").onclick=()=>{skip=true};
 $("go").onclick=e=>{e.stopPropagation();start()};
 intro();
 
+/* Mode enseignant protégé : seul un condensat (PBKDF2-SHA256) du mot de passe est stocké. Pour le changer : generer-mot-de-passe.html */
+const PS="53055aa13531af67",PH="41d529d4eee783beb6afce474ff5a6e69d7a246d332f77bab2674ad6f6b51b9c";
+async function dig(pw){const e=new TextEncoder(),k=await crypto.subtle.importKey("raw",e.encode(pw),"PBKDF2",false,["deriveBits"]),b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:e.encode(PS),iterations:150000},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("un").onclick=async()=>{try{if(await dig($("pw").value)===PH){tOK=true;$("lk").hidden=true;$("op").hidden=false}else{$("pm").textContent="Mot de passe incorrect.";$("pw").value=""}}catch(e){$("pm").textContent="Indisponible : ouvre le jeu depuis une page https."}};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("un").click()};
 /* Musique générée : plus la tension monte, plus le tempo accélère */
 const A=[220,261.6,329.6,261.6,246.9,293.7,349.2,293.7],B=[55,55,65.4,49];
 function tone(f,d,t,ty,v){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
@@ -219,7 +327,8 @@ function divert(){if(lock)return;const b=document.createElement("button");b.clas
  b.onclick=()=>{b.remove();score-=3;stress=Math.min(3,stress+1);document.body.dataset.s=stress;tempo();draw();divHit++;$("clue").textContent="🪤 Diversion ! −3 points : on t’occupe pour que tu ne réfléchisses pas."};
  $("decor").appendChild(b);setTimeout(()=>b.remove(),7000)}
 /* Voix : le texte s’écrit mot par mot et se dit à voix haute */
-let vt,vd,dv,dv2,fc=0,qt=45,paused=false,divN=0,divHit=0,fp=0,aid=false,att=0;
+const LV=["","Facile","Moyen","Difficile","Très difficile"],M=[0,1,1,1.5,2];
+let vt,vd,dv,dv2,dv3,mx=0,opt={nt:false,lv:"prog"},tOK=false,fc=0,qt=45,qm=45,paused=false,divN=0,divHit=0,fp=0,aid=false,att=0;
 function stopVoice(){clearInterval(vt);clearTimeout(vd);if(window.speechSynthesis)speechSynthesis.cancel()}
 function talk(txt,pt){stopVoice();const V=$("voice"),w=txt.split(" ");let n=0;
  V.innerHTML="🗣️ « <span id=\"vs\"></span> » <button id=\"vb\">🔊 Réécouter</button>";$("vb").onclick=()=>talk(txt,pt);
@@ -229,14 +338,15 @@ function talk(txt,pt){stopVoice();const V=$("voice"),w=txt.split(" ");let n=0;
 let P=S;
 function start(nd){
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
- if(nd!==false)P=[S[0]].concat(S.slice(1).sort(()=>Math.random()-.5).slice(0,7));paused=false;divN=0;divHit=0;fp=0;aid=att>=3;document.body.classList.toggle("aid",aid);i=0;score=0;left=360;stress=0;log=[];lock=false;document.body.dataset.s=0;
+ opt=tOK?{nt:$("o-nt").checked,lv:$("o-lv").value}:{nt:false,lv:"prog"};document.body.classList.toggle("big",tOK&&$("o-big").checked);
+ if(nd==="miss")P=log.filter(r=>!r.ok).map(r=>r.sc);else if(nd!==false){const pk=(l,n)=>S.filter(s=>s.lv===l&&s!==S[0]).sort(()=>Math.random()-.5).slice(0,n);P=opt.lv==="easy"?[S[0]].concat(pk(1,3),pk(2,4)):opt.lv==="hard"?pk(3,3).concat(pk(4,2)):[S[0]].concat(pk(1,2),pk(2,2),pk(3,2),pk(4,1))}paused=false;divN=0;divHit=0;fp=0;aid=att>=3;document.body.classList.toggle("aid",aid);i=0;score=0;left=480;stress=0;log=[];lock=false;document.body.dataset.s=0;
  show("game");draw();scene();tempo();clearInterval(tm);
- tm=setInterval(()=>{if(paused)return;left--;qt--;draw();if(left<=0)end(!aid);else if(qt<=0&&!lock)answer(-1,null)},1000)}
+ tm=setInterval(()=>{if(paused||opt.nt)return;left--;qt--;draw();if(left<=0)end(!aid);else if(qt<=0&&!lock)answer(-1,null)},1000)}
 function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
-function draw(){const m=Math.floor(left/60),s=left%60;$("time").textContent=m+":"+String(s).padStart(2,"0");$("time").classList.toggle("low",left<30);$("sc").textContent=Math.max(0,score);$("lv").textContent=aid?"∞":"🛡️".repeat(Math.max(0,2-fp))+"💥".repeat(Math.min(2,fp));const q=Math.max(0,qt)/45*100;$("pb").style.width=q+"%";$("pb").style.background=q<30?"#f87171":q<60?"#facc15":"#4ade80"}
+function draw(){const m=Math.floor(left/60),s=left%60;$("time").textContent=opt.nt?"∞":m+":"+String(s).padStart(2,"0");$("time").classList.toggle("low",left<30);$("sc").textContent=Math.max(0,score);$("lv").textContent=aid?"∞":"🛡️".repeat(Math.max(0,2-fp))+"💥".repeat(Math.min(2,fp));const q=Math.max(0,qt)/qm*100;$("pb").style.width=q+"%";$("pb").style.background=q<30?"#f87171":q<60?"#facc15":"#4ade80"}
 function scene(){
- const s=P[i];lock=false;qt=45;fc=0;clearTimeout(dv);clearTimeout(dv2);$("ttl").textContent="Scène "+(i+1)+"/"+P.length+" : "+s.t;
- const d=$("decor");d.style.background=s.bg;d.innerHTML="";
+ const s=P[i];lock=false;qm=[0,45,50,70,90][s.lv];qt=qm;fc=0;clearTimeout(dv);clearTimeout(dv2);clearTimeout(dv3);$("ttl").textContent="Scène "+(i+1)+"/"+P.length+" · "+LV[s.lv]+" : "+s.t;
+ const d=$("decor");d.style.background=s.bg;d.style.height=s.lv>=3?"62vh":"";d.style.maxHeight=s.lv>=3?"540px":"";d.innerHTML="";
  (s.d||[]).forEach(([e,x,y,z])=>{const p=document.createElement("span");p.className="dc";p.style.cssText="left:"+x+"%;top:"+y+"%;font-size:"+z+"px";p.textContent=e;d.appendChild(p)});
  s.i.forEach(o=>{const b=document.createElement("button");
   b.className="it"+(o.h?" card":"")+(o.a?" "+o.a:"");b.style.left=o.x+"%";b.style.top=o.y+"%";
@@ -244,31 +354,36 @@ function scene(){
   b.onclick=()=>{if(o.h&&!b.classList.contains("seen"))fc++;b.classList.add("seen");if(o.e2){b.textContent=o.e2;b.classList.remove("ring")}$("clue").textContent="🔎 "+o.c};
   d.appendChild(b)});
  $("clue").textContent="🔎 Clique sur les objets du décor pour trouver des indices.";
- $("q").textContent=s.q;stopVoice();const V=$("voice");if(s.v){V.style.display="block";vd=setTimeout(()=>talk(s.v,s.vp),s.rg==1?1300:200)}else V.style.display="none";if(s.rg)sfx(s.rg==1?"ring":"ding");dv=setTimeout(divert,3000+Math.random()*4000);dv2=setTimeout(divert,14000+Math.random()*8000);const a=$("ans");a.className="";a.innerHTML="";
- s.a.forEach((t,k)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>answer(k,b);a.appendChild(b)})}
+ $("q").textContent=s.q;stopVoice();const V=$("voice");if(s.v){V.style.display="block";vd=setTimeout(()=>talk(s.v,s.vp),s.rg==1?1300:200)}else V.style.display="none";if(s.rg)sfx(s.rg==1?"ring":"ding");if(!opt.nt){const h3=s.lv>=3,r=Math.random;dv=setTimeout(divert,(h3?2000:3000)+r()*3000);dv2=setTimeout(divert,(h3?9000:14000)+r()*7000);if(h3)dv3=setTimeout(divert,22000+r()*10000)}const a=$("ans");a.className="";a.innerHTML="";
+ [0,1,2,3].sort(()=>Math.random()-.5).forEach(k=>{const b=document.createElement("button");b.dataset.k=k;b.textContent=s.a[k];b.onclick=()=>answer(k,b);a.appendChild(b)})}
 function answer(k,btn){
  if(lock)return;lock=true;const s=P[i],ok=k===s.ok;
- if(ok)score+=10+Math.min(2,fc);else{score-=s.g?10:5;fp++}const dead=fp>=2&&!aid;stress=ok?Math.max(0,stress-1):Math.min(3,stress+1);
- log.push({q:s.q,u:k<0?"Pas de réponse : le temps a manqué, tu as cédé à la pression.":s.a[k],b:s.a[s.ok],ok,adv:s.adv,tc:s.tc,k:s.k,fc,nt:s.i.filter(o=>o.h).length});
- stopVoice();clearTimeout(dv);clearTimeout(dv2);document.querySelectorAll(".dv").forEach(x=>x.remove());sfx(ok?"ok":"ko");document.body.dataset.s=stress;tempo();draw();
- if(btn)btn.classList.add("picked");$("ans").children[s.ok].classList.add("right");
+ if(ok)score+=Math.round((10+Math.min(2,fc))*M[s.lv]);else{score-=s.g?10:5;if(s.lv<3)fp++}const dead=fp>=2&&!aid;stress=ok?Math.max(0,stress-1):Math.min(3,stress+1);
+ log.push({q:s.q,u:k<0?"Pas de réponse : le temps a manqué, tu as cédé à la pression.":s.a[k],b:s.a[s.ok],ok,adv:s.adv,tc:s.tc,k:s.k,lv:s.lv,sc:s,fc,nt:s.i.filter(o=>o.h).length});
+ stopVoice();clearTimeout(dv);clearTimeout(dv2);clearTimeout(dv3);document.querySelectorAll(".dv").forEach(x=>x.remove());sfx(ok?"ok":"ko");document.body.dataset.s=stress;tempo();draw();
+ if(btn)btn.classList.add("picked");[...$("ans").children].find(b=>+b.dataset.k===s.ok).classList.add("right");
  $("ans").className=ok?"good":"bad";
  [...$("ans").children].forEach(b=>b.disabled=true);
- $("clue").textContent=ok?"✅ Bien joué !":(k<0?"⏱️ Trop lent !":"⚠️ Piège !")+" Faux pas "+fp+"/2"+(aid?"":dead?" : je prends le contrôle !":fp==1?" : encore un et je prends le contrôle.":"");
+ $("clue").textContent=ok?"✅ Bien joué !":(k<0?"⏱️ Trop lent !":"⚠️ Piège !")+(s.lv>=3?" Scène expert : pas de faux pas.":" Faux pas "+fp+"/2"+(aid?"":dead?" : je prends le contrôle !":fp==1?" : encore un et je prends le contrôle.":""));
  setTimeout(()=>{i++;i<P.length&&!dead?scene():end(dead)},1300)}
+function resText(){const n=($("nm").value||"").trim()||"(sans nom)",d=new Date().toLocaleDateString("fr-CH");
+ return "Escape game cyber · "+n+" · "+d+"\nScore : "+Math.max(0,score)+" sur "+mx+"\n"+log.map((r,k)=>(r.ok?"✔":"✖")+" "+(k+1)+". ["+LV[r.lv]+"] "+r.q+" (indices "+r.fc+"/"+r.nt+")").join("\n")}
 function prof(){const f={};log.filter(r=>!r.ok).forEach(r=>(r.k||[]).forEach(t=>f[t]=(f[t]||0)+1));
  const e=Object.entries(f).sort((a,b)=>b[1]-a[1]);
  return '<div class="r'+(e.length?' ko':'')+'"><h3>Ta faille principale</h3><p>'+(e.length?e.map(([t,n])=>t+' ('+n+')').join(' · ')+'. Ce sont les leviers que les escrocs utiliseront en priorité avec toi.':'Aucune : tu n’es tombé dans aucun piège. Bravo !')+'</p></div><div class="r"><h3>Les 6 signaux d’alerte</h3><p>1. On te presse. 2. On te demande le secret. 3. On veut un code, un mot de passe ou de l’argent. 4. C’est un inconnu, ou quelqu’un qui se fait passer pour un proche. 5. C’est trop beau pour être vrai. 6. On te fait peur.</p></div>'}
 function end(lose){
- stopVoice();clearInterval(tm);clearInterval(mt);clearTimeout(dv);clearTimeout(dv2);const max=P.length*12,sc=Math.max(0,score);if(lose)att++;
- let h='<h1>Ton score : '+sc+' sur '+max+'</h1><h1>'+(lose?"Tu as été piraté !":fp===0?"Bravo ! Tu as échappé au cybercriminel, sans aucun faux pas.":"Tu as échappé au cybercriminel, de justesse.")+'</h1>';
+ stopVoice();clearInterval(tm);clearInterval(mt);clearTimeout(dv);clearTimeout(dv2);clearTimeout(dv3);const max=P.reduce((a,s)=>a+12*M[s.lv],0),sc=Math.max(0,score);mx=max;if(lose)att++;
+ let h='<p id="pn" class="pn"></p><h1>Ton score : '+sc+' sur '+max+'</h1><h1>'+(lose?"Tu as été piraté !":fp===0?"Bravo ! Tu as échappé au cybercriminel, sans aucun faux pas.":"Tu as échappé au cybercriminel, de justesse.")+'</h1>';
  if(lose)h+='<p>Tentative '+att+'. '+(att>=3?"Au prochain essai, le jeu t’aide : les objets cliquables clignotent et personne n’est éliminé.":"Ce n’est pas fini : recommence avec les mêmes scènes. Tu connais déjà certains pièges !")+'</p>';
- const bt='<div class="bt"><button data-m="same">Réessayer les mêmes scènes</button><button data-m="new">Nouvelles situations (tout recommencer)</button></div>';h+=bt;
+ const ex=log.filter(r=>r.lv>=3);if(ex.length)h+='<p>'+(ex.every(r=>r.ok)?'🏅 Badge Expert : tu as résisté aux arnaques difficiles !':'Scènes expert réussies : '+ex.filter(r=>r.ok).length+'/'+ex.length)+'</p>';
+ const bt='<div class="bt"><button data-m="same">Réessayer les mêmes scènes</button>'+(log.some(r=>!r.ok)?'<button data-m="miss">Rejouer mes pièges</button>':'')+'<button data-m="new">Nouvelles situations (tout recommencer)</button><a class="bk" href="index.html">⬅ Retour à la page des jeux</a></div>';const tl='<div class="bt"><input id="nm" placeholder="Ton prénom" maxlength="30"><button id="cp">📋 Copier mon résultat</button><button id="pr">🖨️ Imprimer / PDF</button></div>';h+=bt+tl;
  if(left<=0&&log.length<P.length)h+='<p>Le temps est écoulé.</p>';
  h+=(divN?'<p>Diversions : tu es tombé dans '+divHit+' piège(s) sur '+divN+'.</p>':'')+'<div class="r"><h3>Les 3 réflexes pour sortir sans encombre</h3><p><b>1. STOP</b> : on te presse ? C’est le signe d’un piège. Respire et ne réagis pas.</p><p><b>2. VÉRIFIE</b> : contacte la personne ou l’organisme par un canal que tu connais déjà.</p><p><b>3. PARLE</b> : demande à un adulte de confiance. Tu n’as rien à cacher.</p></div>'+prof()+'<h2>Résultats</h2>';
- log.forEach((r,n)=>{h+='<div class="r'+(r.ok?"":" ko")+'"><h3>'+(n+1)+". "+r.q+'</h3><p>Ta réponse : '+r.u+'</p><p>Meilleure réponse : '+r.b+'</p><p>Indices trouvés : '+r.fc+'/'+r.nt+'</p><p><b>Le piège :</b> '+r.tc+'</p><p><b>Conseil :</b> '+r.adv+'</p></div>'});
+ log.forEach((r,n)=>{h+='<div class="r'+(r.ok?"":" ko")+'"><h3>'+(n+1)+". ["+LV[r.lv]+"] "+r.q+'</h3><p>Ta réponse : '+r.u+'</p><p>Meilleure réponse : '+r.b+'</p><p>Indices trouvés : '+r.fc+'/'+r.nt+'</p><p><b>Le piège :</b> '+r.tc+'</p><p><b>Conseil :</b> '+r.adv+'</p></div>'});
  h+=bt;
- document.querySelector("#end .in").innerHTML=h;document.querySelectorAll(".bt button").forEach(b=>b.onclick=()=>{const same=b.dataset.m==="same";if(!same)att=0;start(!same)});show("end")}
+ document.querySelector("#end .in").innerHTML=h;document.querySelectorAll(".bt button[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="new")att=0;start(m==="new"?true:m==="miss"?"miss":false)});
+ $("cp").onclick=()=>{const t=resText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("cp").textContent="✅ Copié !"},()=>prompt("Copie ce texte :",t))};
+ $("pr").onclick=()=>{$("pn").textContent=resText().split("\n")[0];print()};show("end")}
 </script>
 </body>
 </html>
