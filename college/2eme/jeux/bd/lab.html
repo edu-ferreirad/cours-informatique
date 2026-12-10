@@ -1,0 +1,21 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratoire SQL – Informatique 2ème</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top"><a href="../index.html">← Accueil</a><h1 id="titre">Laboratoire SQL</h1><span class="pill" id="xp">0 XP</span></header>
+<div class="wrap">
+ <div class="bar"><div id="prog"></div></div>
+ <div class="layout" style="margin-top:14px">
+  <aside class="card"><h3 id="sous"></h3><p id="histoire" style="color:var(--mut);font-size:.9rem"></p><ul class="mlist" id="mlist"></ul>
+   <div class="row"><button class="btn sec" id="btnSchema">📚 Schéma</button><button class="btn sec" id="btnFree">🧪 Mode libre</button></div>
+   <button class="btn warn" id="btnReset" style="margin-top:6px">↺ Recommencer</button></aside>
+  <main>
+   <div class="card"><h2 id="mtitre"></h2><p id="mtexte"></p>
+    <div id="sqlzone"><textarea class="sql" id="editor" spellcheck="false" placeholder="Écris ta requête SQL ici…"></textarea>
+     <div class="row"><button class="btn" id="btnRun">▶ Exécuter</button><button class="btn ok" id="btnCheck">✔ Valider</button><button class="btn sec" id="btnHint">💡 Indice (−3 XP)</button></div></div>
+    <div id="answerzone" style="display:none"><div class="row"><input type="text" id="answer" placeholder="Ta réponse"><button class="btn ok" id="btnAnswer">✔ Valider</button><button class="btn sec" id="btnHint2">💡 Indice (−3 XP)</button></div></div>
+    <div id="feedback"></div><div id="result"></div></div>
+   <div class="card schema" id="schema" style="display:none;margin-top:14px"></div>
+   <div class="card" id="decoder" style="display:none;margin-top:14px"><h3>🔓 Outil de décodage (César)</h3>
+    <div class="row"><input type="text" id="decIn" style="flex:1;min-width:200px" placeholder="Colle le message chiffré"><label>Décalage <input type="number" id="decShift" value="3" min="-25" max="25" style="width:70px"></label></div>
+    <div class="msg info" id="decOut">…</div></div>
+  </main></div></div>
+<script src="../lib/wasm_b64.js"></script><script src="../lib/sql-wasm.js"></script><script src="data.js"></script><script src="lab-core.js"></script><script src="lab.js"></script><script src="../lib/matrix.js"></script></body></html>

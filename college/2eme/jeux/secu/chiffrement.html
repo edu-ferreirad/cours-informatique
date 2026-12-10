@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chiffrer et casser</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top"><a href="../index.html">← Accueil</a><h1>🔐 Chiffrer et casser : César, Vigenère, analyse de fréquence</h1></header><div class="wrap">
+<div class="card"><h3>Ton message</h3><textarea class="sql" id="msg" style="min-height:70px;color:#e8f0fb">Les elephants entrent en scene et enervent les enfants tres exigeants</textarea></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>César</h3><div class="row"><label>Décalage <input type="number" id="k" value="7" min="0" max="25" style="width:70px"></label></div><div class="msg info" id="cOut"></div>
+<p style="color:var(--mut);font-size:.9rem">Force brute : seulement 25 clés possibles !</p><button class="btn sec" id="brute">Afficher les 25 essais</button><div id="bOut" style="font-size:.85rem;margin-top:8px"></div></div>
+<div class="card"><h3>Vigenère</h3><div class="row"><label>Clé <input type="text" id="vk" value="LEMON" style="width:140px"></label></div><div class="msg info" id="vOut"></div>
+<p style="color:var(--mut);font-size:.9rem">Une clé de plusieurs lettres : la fréquence des lettres est « lissée ».</p></div></div>
+<div class="card" style="margin-top:14px"><h3>📊 Analyse de fréquence du message chiffré avec César</h3><canvas id="cv" width="760" height="220"></canvas><div class="row"><button class="btn" id="crack">Casser par fréquence (E = lettre la plus fréquente)</button></div><div id="kOut"></div></div></div>
+<script src="core.js"></script><script src="chiffrement.js"></script><script src="../lib/matrix.js"></script></body></html>

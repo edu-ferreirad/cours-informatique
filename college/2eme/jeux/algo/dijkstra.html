@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dijkstra pas à pas</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top"><a href="../index.html">← Accueil</a><h1>🗺️ Le plus court chemin : Dijkstra pas à pas</h1></header><div class="wrap">
+<div class="card"><p>Les nombres sont des minutes de marche entre deux lieux du Collège. L'algorithme de Dijkstra part de la source, visite à chaque étape le lieu non visité le plus proche et améliore les distances de ses voisins.</p>
+<div class="row"><label>Départ <select id="src"></select></label><label>Arrivée <select id="dst"></select></label><button class="btn" id="step">Étape suivante ▶</button><button class="btn sec" id="all">Tout calculer</button><button class="btn warn" id="reset">↺</button></div></div>
+<div class="card" style="margin-top:14px"><canvas id="cv" width="770" height="400"></canvas><div id="tab"></div><div id="res" class="msg info" style="display:none"></div></div></div>
+<script src="core.js"></script><script src="dijkstra.js"></script><script src="../lib/matrix.js"></script></body></html>

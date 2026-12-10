@@ -1,0 +1,53 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’Atelier du faussaire</title><link rel="stylesheet" href="../css/style.css">
+<style>.wrap{max-width:860px}.big{font-size:1.05rem;line-height:1.6}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.r{width:100%;box-sizing:border-box;background:#1a0206;color:#ffe9ec;border:1px solid #6e1f2b;border-radius:8px;padding:10px;font:16px Consolas,monospace}
+.cl{white-space:pre-wrap;word-break:break-word;font-family:Consolas,monospace;background:#1a0206;border:1px solid #6e1f2b;border-radius:8px;padding:12px;margin:8px 0;color:#ffe9ec}
+.pg{background:linear-gradient(#e9d9b0,#d8c391);color:#2b1a0a;border-radius:6px;padding:16px;font:1.2rem/1.9 Georgia,serif;letter-spacing:2px;box-shadow:0 4px 14px #000a;word-break:break-word}
+.msg{padding:10px;border-radius:8px;margin:8px 0}.ko{background:#4a1d1d}.ok{background:#12452a}.tl .sel{outline:2px solid var(--acc);background:#7a2433}select.r{width:auto}
+@media print{body.pk>*:not(.card){display:none!important}body.pk .row,body.pk #sv .tl,body.pk #ans,body.pk #fb,body.pk .noprint{display:none!important}body.pk,body.pk .card{background:#fff!important;color:#000!important}body.pk .pg{box-shadow:none;border:1px solid #000}}</style></head><body>
+<header class="top"><a href="cabinet.html">← Cabinet</a><h1>🖋️ L’Atelier du faussaire</h1></header>
+<div class="wrap">
+<div class="card" id="mk"><p class="big"><i>Léonard te confie la plume. Fabrique une énigme digne de lui : tu choisis le message, le code et la clé ; tes camarades reçoivent un lien et doivent retrouver ton message. Ta clé ne figure nulle part dans le lien.</i></p>
+<label class="big">Titre de l’énigme<input class="r" id="t" value="Le message du Bernin"></label>
+<label class="big">Message secret (lettres et espaces, sans accent)<textarea class="r" id="m" rows="2">LA FONTAINE EST PLUS VIEILLE QUE LA VILLE</textarea></label>
+<div class="row"><label class="big">Code <select class="r" id="y"><option value="caes">César (clé : un nombre)</option><option value="atb">Alphabet inversé (pas de clé)</option><option value="rev">Miroir (pas de clé)</option><option value="vig">Vigenère (clé : un mot)</option><option value="mor">Morse (pas de clé)</option></select></label>
+<label class="big">Clé <input class="r" id="k" value="7" style="width:140px"></label></div>
+<label class="big" style="display:block"><input type="checkbox" id="rv"> Révéler le type de code aux joueurs</label>
+<label class="big">Indice 1 (facultatif)<input class="r" id="i1"></label><label class="big">Indice 2 (facultatif)<input class="r" id="i2"></label>
+<div class="row"><button class="btn" id="go">Fabriquer l’énigme</button></div><div id="out"></div></div>
+<div class="card" id="sv" style="display:none"><h2 id="st"></h2><p class="big" id="sy"></p><div class="pg" id="sc"></div>
+<div class="tl row" id="tl"></div><div class="row noprint"><label class="big">Clé <input class="r" id="sk" style="width:140px"></label></div><div class="cl noprint" id="so">Choisis un outil.</div><div id="hn" class="big"></div>
+<div class="row" id="ans"><input class="r" id="sa" placeholder="Ton déchiffrement du message complet" style="flex:1;min-width:200px"><button class="btn" id="sb">Valider</button></div><div id="fb"></div>
+<div class="row"><button class="btn sec" id="sp">🖨️ Imprimer l’énigme</button> <a class="btn sec" href="faussaire.html">Fabriquer la mienne</a></div></div>
+<p style="font-size:.8rem;color:var(--mut);text-align:center;margin:24px 0 70px">Créé par David Ferreira — optimisé Claude IA</p></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+var MO={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--.."},IM={};Object.keys(MO).forEach(function(k){IM[MO[k]]=k});
+var NM={caes:"César",atb:"Alphabet inversé",rev:"Miroir",vig:"Vigenère",mor:"Morse"};
+function up(s){return s.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z ]/g,"").replace(/ +/g," ").trim();}
+function sh(s,f){return s.replace(/[A-Z]/g,function(c){return A[((A.indexOf(c)+f(c))%26+26)%26];});}
+function vk(k){k=up(k).replace(/ /g,"");return k||"A";}
+var D={caes:{e:function(s,k){return sh(s,function(){return parseInt(k,10)||0;});},d:function(s,k){return sh(s,function(){return-(parseInt(k,10)||0);});}},
+ atb:{e:function(s){return s.replace(/[A-Z]/g,function(c){return A[25-A.indexOf(c)];});}},rev:{e:function(s){return s.split("").reverse().join("");}},
+ vig:{e:function(s,k){var i=0,K=vk(k);return sh(s,function(){return A.indexOf(K[i++%K.length]);});},d:function(s,k){var i=0,K=vk(k);return sh(s,function(){return-A.indexOf(K[i++%K.length]);});}},
+ mor:{e:function(s){return s.split(" ").map(function(w){return w.split("").map(function(c){return MO[c];}).join(" ");}).join(" / ");},d:function(s){return s.split(/\s*\/\s*/).map(function(w){return w.split(" ").map(function(c){return IM[c]||"?";}).join("");}).join(" ");}}};
+D.atb.d=D.atb.e;D.rev.d=D.rev.e;
+function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("");});}
+function b64(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))));}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+$("go").onclick=function(){var m=up($("m").value),y=$("y").value;if(m.length<4){$("out").innerHTML='<div class="msg ko">Écris un message d’au moins 4 lettres.</div>';return;}
+ if(y==="vig"&&!vk($("k").value).replace(/A/g,"")){$("out").innerHTML='<div class="msg ko">Choisis un mot comme clé (pas seulement des A).</div>';return;}
+ var c=D[y].e(m,$("k").value);sha(m.replace(/ /g,"").toLowerCase()).then(function(h){var o={t:$("t").value.slice(0,80),c:c,h:h,y:$("rv").checked?y:"",i:[$("i1").value.slice(0,160),$("i2").value.slice(0,160)].filter(Boolean)},u=location.href.split("#")[0]+"#"+b64(o);
+ $("out").innerHTML='<div class="msg ok">✔ Énigme prête. Envoie ce lien à tes camarades. Ne leur donne jamais ta clé ni ton message.</div><div class="cl" id="lk"></div><div class="row"><button class="btn" id="cp">📋 Copier le lien</button> <a class="btn sec" href="'+esc(u)+'" target="_blank" rel="noopener">Tester l’énigme</a></div><div class="cl">Ce que verront les joueurs :\n'+esc(c)+'</div>';$("lk").textContent=u;
+ $("cp").onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$("cp").textContent="✅ Copié !";},function(){prompt("Copie ce lien :",u);});};});};
+function solve(o){$("mk").style.display="none";$("sv").style.display="";$("st").textContent=o.t||"Énigme";$("sy").textContent=o.y?"Type de code : "+NM[o.y]+".":"Type de code : à toi de le trouver.";$("sc").textContent=o.c;var tool="";
+ Object.keys(NM).forEach(function(k){var b=document.createElement("button");b.className="btn sec";b.dataset.t=k;b.textContent=NM[k];b.onclick=function(){tool=k;[].forEach.call($("tl").children,function(z){z.classList.toggle("sel",z===b)});f();};$("tl").appendChild(b);});
+ function f(){if(!tool)return;try{$("so").textContent=D[tool].d($("sc").textContent.replace(/[a-z]/g,""),$("sk").value);}catch(e){$("so").textContent="…";}}$("sk").oninput=f;
+ $("hn").innerHTML=(o.i||[]).map(function(t,k){return '<details><summary>💡 Indice '+(k+1)+'</summary><p>'+esc(t)+"</p></details>";}).join("");
+ $("sb").onclick=function(){var a=up($("sa").value).replace(/ /g,"").toLowerCase();sha(a).then(function(h){$("fb").innerHTML=h===o.h?'<div class="msg ok">🔓 Bravo ! Tu as déchiffré le message du faussaire.</div>':'<div class="msg ko">✘ Ce n’est pas le bon message. Essaie un autre outil ou une autre clé.</div>';});};
+ $("sp").onclick=function(){document.body.className="pk";print();document.body.className="";};}
+if(location.hash.length>10){try{solve(unb(location.hash.slice(1)));}catch(e){}}
+})();
+</script><script src="../lib/matrix.js"></script></body></html>

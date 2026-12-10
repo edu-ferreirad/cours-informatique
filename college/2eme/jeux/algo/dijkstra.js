@@ -1,0 +1,11 @@
+(function(){var $=function(i){return document.getElementById(i);},G=AlgoCore.GRAPH,cv=$("cv"),cx=cv.getContext("2d"),R=null,k=0,PATH=[];
+ G.nodes.forEach(function(n,i){["src","dst"].forEach(function(id){var o=document.createElement("option");o.value=i;o.textContent=n;$(id).appendChild(o);});});$("dst").value=6;
+ function draw(){cx.clearRect(0,0,770,400);cx.font="14px system-ui";cx.textAlign="center";
+  G.edges.forEach(function(e){var a=G.pos[e[0]],b=G.pos[e[1]],on=false;for(var i=0;i<PATH.length-1;i++)if((PATH[i]===e[0]&&PATH[i+1]===e[1])||(PATH[i]===e[1]&&PATH[i+1]===e[0]))on=true;
+   cx.strokeStyle=on?"#2ecc71":"#4a6a97";cx.lineWidth=on?5:2;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();cx.fillStyle="#ffd479";cx.fillText(e[2],(a[0]+b[0])/2,(a[1]+b[1])/2-6);});
+  var s=k>0?R.steps[k-1]:null;G.nodes.forEach(function(n,i){var p=G.pos[i],vis=s&&s.vis[i],cur=s&&s.u===i;cx.beginPath();cx.arc(p[0],p[1],26,0,6.3);cx.fillStyle=cur?"#ffb84d":vis?"#2e7d52":"#1d3150";cx.fill();cx.strokeStyle="#9db4d3";cx.lineWidth=2;cx.stroke();
+   cx.fillStyle="#fff";cx.fillText(n.length>9?n.slice(0,8)+".":n,p[0],p[1]+4);var d=s?s.dist[i]:(i===+$("src").value?0:Infinity);cx.fillStyle="#9ef0b8";cx.fillText(d===Infinity?"∞":d,p[0],p[1]-34);});
+  var d=s?s.dist:G.nodes.map(function(_,i){return i===+$("src").value?0:Infinity;});$("tab").innerHTML="<table class='res'><tr>"+G.nodes.map(function(n){return "<th>"+n+"</th>";}).join("")+"</tr><tr>"+d.map(function(x){return "<td>"+(x===Infinity?"∞":x)+"</td>";}).join("")+"</tr></table>";}
+ function init(){R=AlgoCore.dijkstra(G,+$("src").value);k=0;PATH=[];$("res").style.display="none";draw();}
+ function finish(){var t=+$("dst").value;if(R.dist[t]===Infinity){$("res").textContent="Aucun chemin.";}else{PATH=AlgoCore.path(R.prev,t);$("res").innerHTML="Plus court chemin : <b>"+PATH.map(function(i){return G.nodes[i];}).join(" → ")+"</b> en <b>"+R.dist[t]+" min</b>";}$("res").style.display="block";draw();}
+ $("step").onclick=function(){if(k<R.steps.length){k++;draw();}if(k>=R.steps.length)finish();};$("all").onclick=function(){k=R.steps.length;finish();};$("reset").onclick=init;$("src").onchange=init;$("dst").onchange=function(){if(k>=R.steps.length&&k>0)finish();};init();})();
