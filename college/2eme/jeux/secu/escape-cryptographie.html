@@ -1,0 +1,34 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape game de cryptographie · Le Cryptex de Léonard</title><link rel="stylesheet" href="../css/style.css">
+<style>.wrap{max-width:900px}.big{font-size:1.05rem;line-height:1.6}.st{display:inline-block;margin:6px 0;font-weight:600}.done{color:#2e9e5b}.lock{opacity:.75}</style></head><body>
+<header class="top"><a href="../index.html">← Accueil</a><h1>🗝️ Escape game de cryptographie</h1></header>
+<div class="wrap">
+<div class="card"><h2>Le Cryptex de Léonard</h2>
+<p class="big">Une histoire en quatre saisons, de Genève à Prague : un mentor qui disparaît, un carnet de Léonard de Vinci, un fils qui trahit puis revient, des voix qu’on ne peut plus croire. À chaque épisode, tu fouilles un décor, tu choisis ton outil, tu déchiffres, et ta réponse ouvre l’épisode suivant.</p>
+<p class="big">Les saisons se jouent <b>dans l’ordre</b> : le mot qui ouvre le Cryptex d’une saison ouvre la porte de la suivante. Ta progression est enregistrée dans ce navigateur, sur cet appareil : tu peux fermer la page et <b>reprendre exactement où tu t’étais arrêté·e</b>.</p></div>
+<div class="grid" id="s"></div>
+<p style="color:var(--mut);margin-top:22px">Astuce : si tu changes d’ordinateur, tu repars du début de la saison. Garde ton carnet de réponses à portée de main.</p>
+</div>
+<script>
+(function(){
+var S=[{k:"A",f:"cryptex.html",n:1,t:"Le Cryptex de Léonard",d:"Genève, la nuit de l’Escalade. Un colis, un mentor qui a disparu, un Renard. Écriture en miroir, Vigenère, carré magique, Polybe, anagramme, Bacon, RSA.",e:10},
+{k:"B",f:"cryptex-rome.html",n:2,t:"Le Cryptex de Rome",d:"Un colis tamponné de Rome, un message à l’encre invisible, un Marquis masqué. Stéganographie, Morse, masque jetable, empreintes, Enigma, échange de clés, fréquences.",e:10},
+{k:"C",f:"cryptex-vienne.html",n:3,t:"Le Cryptex de Vienne",d:"Une voix clonée, un Cabinet noir, un fuiteur. Vigenère, Playfair, chiffre de livre, sceaux, RSA, Polybe, protection des données.",e:10},
+{k:"D",f:"cryptex-prague.html",n:4,t:"Le Cryptex de Prague",d:"Une horloge, un Golem, une écriture qui ressemble à celle de Vasseur. Base64, XOR, modes de chiffrement, signatures, certificats.",e:10},
+{k:"E",f:"cryptex-final.html",n:5,t:"Le Dernier Cryptex",d:"Une saison que personne n’attendait. Soixante-douze heures pour prouver que la dernière page de Léonard est authentique : Genève, Milan, Amboise, Paris. Toutes les techniques des saisons précédentes, et une vérité sur celle ou celui qui les a résolues.",e:15,hidden:true}];
+function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+var h="",prevDone=true;
+var show5=!!get("cryptexD_done")||!!get("cryptexE")||/[?&]finale/.test(location.search);
+S.forEach(function(s,i){
+ if(s.hidden&&!show5)return;
+ var st=null;try{st=JSON.parse(get("cryptex"+s.k)||"null");}catch(e){}
+ var n=st&&st.rep?st.rep.length:0,done=!!get("cryptex"+s.k+"_done");
+ var status=done?'<span class="st done">✔ Terminée</span>':(n>0?'<span class="st">En cours : '+n+' / '+s.e+' énigmes</span>':'<span class="st">Pas commencée</span>');
+ var lock=(i>0&&!prevDone&&n===0)?'<p class="lock">🔒 Porte fermée : termine d’abord la saison '+(s.n-1)+' (son mot final ouvre celle-ci).</p>':'';
+ var btn=done?"Rejouer":(n>0?"Reprendre":"Commencer");
+ h+='<div class="card"><h3>🗝️ '+s.t+' · Saison '+s.n+'</h3><p>'+s.d+'</p><span class="tag">'+s.e+' épisodes</span><br>'+status+lock+'<p><a class="btn" href="'+s.f+'">'+btn+'</a></p></div>';
+ prevDone=done;
+});
+document.getElementById("s").innerHTML=h;
+})();
+</script><script src="../lib/matrix.js"></script></body></html>
