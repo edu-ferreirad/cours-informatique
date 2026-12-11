@@ -174,4 +174,38 @@ $("rep").addEventListener("paste",function(){cnt("ps");});
 if(st.nom){$("nom").value=st.nom;$("go").textContent="Reprendre le Cryptex →";}
 if($("gt")){var g0="";try{g0=localStorage.getItem("cryptexE_gate")||localStorage.getItem("cryptexD_done")||"";}catch(e){}if(g0){$("gt").value=g0;$("gm").textContent="✔ Saison 4 terminée : la porte s’ouvre.";}}
 })();
-</script><script src="../lib/matrix.js"></script></body></html>
+</script><script src="../lib/matrix.js"></script><!-- Sauvegarde portable : exporter / importer la progression (même format que secu/escape-cryptographie.html) -->
+<button id="cxs-open" type="button" title="Sauvegarder ma progression ou la reprendre sur un autre ordinateur" aria-label="Sauvegarde" style="position:fixed;right:12px;bottom:12px;z-index:99999;width:46px;height:46px;border-radius:50%;border:0;background:#1b1f2a;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45)">💾</button>
+<div id="cxs-p" role="dialog" aria-label="Sauvegarde" style="display:none;position:fixed;right:12px;bottom:66px;z-index:99999;width:min(340px,calc(100vw - 24px));background:#1b1f2a;color:#fff;border-radius:10px;padding:12px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.5)">
+<b>💾 Ma sauvegarde</b>
+<p style="margin:6px 0">Ta progression reste dans ce navigateur. Pour la retrouver sur un autre ordinateur : télécharge-la ici, puis importe-la là-bas.</p>
+<p style="margin:6px 0"><button type="button" id="cxs-dl" style="padding:6px 10px;cursor:pointer">⬇️ Télécharger</button> <label style="display:inline-block;padding:6px 10px;border:1px solid #888;border-radius:3px;cursor:pointer;background:#eee;color:#000">⬆️ Importer<input type="file" id="cxs-fi" accept=".json,application/json" style="display:none"></label></p>
+<details><summary style="cursor:pointer">Pas de téléchargement ? Code texte</summary>
+<p style="margin:6px 0"><button type="button" id="cxs-code" style="padding:4px 8px;cursor:pointer">Afficher mon code</button> <button type="button" id="cxs-load" style="padding:4px 8px;cursor:pointer">Charger le code collé</button></p>
+<textarea id="cxs-tx" rows="4" style="width:100%;box-sizing:border-box" placeholder="Colle ici un code de sauvegarde"></textarea></details>
+<p id="cxs-m" role="status" style="margin:6px 0 0;min-height:1.2em"></p>
+</div>
+<script>
+(function(){
+var KEYRE=/^cryptex[A-E](_[a-z]+)?$/,$=function(i){return document.getElementById(i);};
+function collect(){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(KEYRE.test(k))d[k]=localStorage.getItem(k);}}catch(e){}return d;}
+function sum(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
+function pack(){var d=collect();return JSON.stringify({jeu:"cryptex-leonard",version:1,date:new Date().toISOString(),data:d,controle:sum(JSON.stringify(d)+"|cx")},null,1);}
+function unpack(t){var o,k,n=0;try{o=JSON.parse(t);}catch(e){return "Ce n’est pas une sauvegarde valide.";}
+ if(!o||o.jeu!=="cryptex-leonard"||!o.data||typeof o.data!=="object")return "Ce n’est pas une sauvegarde du Cryptex.";
+ if(sum(JSON.stringify(o.data)+"|cx")!==o.controle)return "La sauvegarde semble modifiée ou abîmée : import refusé.";
+ for(k in o.data){if(!KEYRE.test(k)||typeof o.data[k]!=="string"||o.data[k].length>300000)return "Contenu inattendu dans la sauvegarde.";}
+ try{for(k in o.data){localStorage.setItem(k,o.data[k]);n++;}}catch(e){return "Ce navigateur refuse d’enregistrer la progression.";}
+ return n;}
+function say(t,ok){var m=$("cxs-m");m.textContent=t;m.style.color=ok?"#7ddc9b":"#ff8a80";}
+function done(x){if(typeof x==="number"){say("Sauvegarde chargée : la page se recharge…",true);setTimeout(function(){location.reload();},700);}else say(x,false);}
+$("cxs-open").onclick=function(){var p=$("cxs-p");p.style.display=p.style.display==="none"?"block":"none";};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("cxs-p").style.display="none";});
+$("cxs-dl").onclick=function(){if(!Object.keys(collect()).length){say("Rien à sauvegarder pour l’instant : joue d’abord un épisode.",false);return;}
+ var b=new Blob([pack()],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sauvegarde-cryptex-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);say("Sauvegarde téléchargée. Garde ce fichier.",true);};
+$("cxs-fi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){done(unpack(String(r.result)));};r.readAsText(f);this.value="";};
+$("cxs-code").onclick=function(){$("cxs-tx").value=pack();say("Copie tout le texte et garde-le (message, mail, note).",true);};
+$("cxs-load").onclick=function(){done(unpack($("cxs-tx").value.trim()));};
+})();
+</script>
+</body></html>

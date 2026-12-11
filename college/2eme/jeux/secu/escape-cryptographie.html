@@ -7,7 +7,14 @@
 <p class="big">Une histoire en quatre saisons, de Genève à Prague : un mentor qui disparaît, un carnet de Léonard de Vinci, un fils qui trahit puis revient, des voix qu’on ne peut plus croire. À chaque épisode, tu fouilles un décor, tu choisis ton outil, tu déchiffres, et ta réponse ouvre l’épisode suivant.</p>
 <p class="big">Les saisons se jouent <b>dans l’ordre</b> : le mot qui ouvre le Cryptex d’une saison ouvre la porte de la suivante. Ta progression est enregistrée dans ce navigateur, sur cet appareil : tu peux fermer la page et <b>reprendre exactement où tu t’étais arrêté·e</b>.</p></div>
 <div class="grid" id="s"></div>
-<p style="color:var(--mut);margin-top:22px">Astuce : si tu changes d’ordinateur, tu repars du début de la saison. Garde ton carnet de réponses à portée de main.</p>
+<div class="card"><h3>💾 Changer d’ordinateur</h3>
+<p class="big">Ta progression est enregistrée dans <b>ce navigateur</b>. Pour la retrouver ailleurs : télécharge ta sauvegarde ici, puis importe-la sur l’autre ordinateur.</p>
+<p><button class="btn" id="bdl" type="button">⬇️ Télécharger ma sauvegarde</button> <label class="btn" style="cursor:pointer">⬆️ Importer une sauvegarde<input type="file" id="bfi" accept=".json,application/json" style="display:none"></label></p>
+<details><summary>Pas de téléchargement possible ? Utiliser un code texte</summary>
+<p><button class="btn" id="bcode" type="button">Afficher mon code</button> <button class="btn" id="bload" type="button">Charger le code collé</button></p>
+<textarea id="tx" rows="5" style="width:100%" placeholder="Colle ici le code d’une sauvegarde, puis « Charger le code collé »."></textarea></details>
+<p id="sv" class="big" role="status"></p></div>
+<p style="color:var(--mut);margin-top:22px">Astuce : garde ton carnet de réponses à portée de main, il peut te servir à reconstituer une réponse perdue.</p>
 </div>
 <script>
 (function(){
@@ -16,19 +23,36 @@ var S=[{k:"A",f:"cryptex.html",n:1,t:"Le Cryptex de Léonard",d:"Genève, la nui
 {k:"C",f:"cryptex-vienne.html",n:3,t:"Le Cryptex de Vienne",d:"Une voix clonée, un Cabinet noir, un fuiteur. Vigenère, Playfair, chiffre de livre, sceaux, RSA, Polybe, protection des données.",e:10},
 {k:"D",f:"cryptex-prague.html",n:4,t:"Le Cryptex de Prague",d:"Une horloge, un Golem, une écriture qui ressemble à celle de Vasseur. Base64, XOR, modes de chiffrement, signatures, certificats.",e:10},
 {k:"E",f:"cryptex-final.html",n:5,t:"Le Dernier Cryptex",d:"Une saison que personne n’attendait. Soixante-douze heures pour prouver que la dernière page de Léonard est authentique : Genève, Milan, Amboise, Paris. Toutes les techniques des saisons précédentes, et une vérité sur celle ou celui qui les a résolues.",e:15,hidden:true}];
+var KEYRE=/^cryptex[A-E](_[a-z]+)?$/;
 function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-var h="",prevDone=true;
-var show5=!!get("cryptexD_done")||!!get("cryptexE")||/[?&]finale/.test(location.search);
-S.forEach(function(s,i){
- if(s.hidden&&!show5)return;
- var st=null;try{st=JSON.parse(get("cryptex"+s.k)||"null");}catch(e){}
- var n=st&&st.rep?st.rep.length:0,done=!!get("cryptex"+s.k+"_done");
- var status=done?'<span class="st done">✔ Terminée</span>':(n>0?'<span class="st">En cours : '+n+' / '+s.e+' énigmes</span>':'<span class="st">Pas commencée</span>');
- var lock=(i>0&&!prevDone&&n===0)?'<p class="lock">🔒 Porte fermée : termine d’abord la saison '+(s.n-1)+' (son mot final ouvre celle-ci).</p>':'';
- var btn=done?"Rejouer":(n>0?"Reprendre":"Commencer");
- h+='<div class="card"><h3>🗝️ '+s.t+' · Saison '+s.n+'</h3><p>'+s.d+'</p><span class="tag">'+s.e+' épisodes</span><br>'+status+lock+'<p><a class="btn" href="'+s.f+'">'+btn+'</a></p></div>';
- prevDone=done;
-});
-document.getElementById("s").innerHTML=h;
+function collect(){var d={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(KEYRE.test(k))d[k]=localStorage.getItem(k);}}catch(e){}return d;}
+function sum(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(16);}
+function pack(){var d=collect();return JSON.stringify({jeu:"cryptex-leonard",version:1,date:new Date().toISOString(),data:d,controle:sum(JSON.stringify(d)+"|cx")},null,1);}
+function unpack(txt){var o;try{o=JSON.parse(txt);}catch(e){return "Ce n’est pas une sauvegarde valide.";}
+ if(!o||o.jeu!=="cryptex-leonard"||!o.data||typeof o.data!=="object")return "Ce n’est pas une sauvegarde du Cryptex.";
+ if(sum(JSON.stringify(o.data)+"|cx")!==o.controle)return "La sauvegarde semble modifiée ou abîmée : import refusé.";
+ var k,n=0;for(k in o.data){if(!KEYRE.test(k)||typeof o.data[k]!=="string"||o.data[k].length>300000)return "Contenu inattendu dans la sauvegarde.";}
+ try{for(k in o.data){localStorage.setItem(k,o.data[k]);n++;}}catch(e){return "Ce navigateur refuse d’enregistrer la progression.";}
+ return n;}
+function say(t,ok){var m=document.getElementById("sv");m.textContent=t;m.style.color=ok?"#2e9e5b":"#c0392b";}
+function render(){
+ var h="",prevDone=true,show5=!!get("cryptexD_done")||!!get("cryptexE")||/[?&]finale/.test(location.search);
+ S.forEach(function(s,i){
+  if(s.hidden&&!show5)return;
+  var st=null;try{st=JSON.parse(get("cryptex"+s.k)||"null");}catch(e){}
+  var n=st&&st.rep?st.rep.length:0,done=!!get("cryptex"+s.k+"_done");
+  var status=done?'<span class="st done">✔ Terminée</span>':(n>0?'<span class="st">En cours : '+n+' / '+s.e+' énigmes</span>':'<span class="st">Pas commencée</span>');
+  var lock=(i>0&&!prevDone&&n===0)?'<p class="lock">🔒 Porte fermée : termine d’abord la saison '+(s.n-1)+' (son mot final ouvre celle-ci).</p>':'';
+  var btn=done?"Rejouer":(n>0?"Reprendre":"Commencer");
+  h+='<div class="card"><h3>🗝️ '+s.t+' · Saison '+s.n+'</h3><p>'+s.d+'</p><span class="tag">'+s.e+' épisodes</span><br>'+status+lock+'<p><a class="btn" href="'+s.f+'">'+btn+'</a></p></div>';
+  prevDone=done;});
+ document.getElementById("s").innerHTML=h;}
+render();
+window.cxSave={pack:pack,unpack:unpack,render:render};
+document.getElementById("bdl").onclick=function(){var d=collect();if(!Object.keys(d).length){say("Rien à sauvegarder pour l’instant : joue d’abord un épisode.",false);return;}
+ var b=new Blob([pack()],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sauvegarde-cryptex-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);say("Sauvegarde téléchargée. Garde ce fichier : il te permettra de reprendre sur un autre ordinateur.",true);};
+document.getElementById("bfi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var x=unpack(String(r.result));if(typeof x==="number"){render();say("Sauvegarde chargée ("+x+" éléments). Tu peux reprendre là où tu t’étais arrêté·e.",true);}else say(x,false);};r.readAsText(f);this.value="";};
+document.getElementById("bcode").onclick=function(){document.getElementById("tx").value=pack();say("Copie tout le texte ci-dessous et garde-le (message, mail, note).",true);};
+document.getElementById("bload").onclick=function(){var x=unpack(document.getElementById("tx").value.trim());if(typeof x==="number"){render();say("Code chargé ("+x+" éléments). Tu peux reprendre.",true);}else say(x,false);};
 })();
 </script><script src="../lib/matrix.js"></script></body></html>
