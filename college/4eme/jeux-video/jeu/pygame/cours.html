@@ -1,0 +1,28 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pygame (Python) – pas à pas</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top"><a href="../index.html">← Accueil</a><h1>🟦 Pygame (Python) – pas à pas</h1><span class="tag" id="etat"></span></header>
+<div class="wrap"><div class="bar"><div id="prog"></div></div>
+<div class="card" id="intro"><h2>Ton premier jeu, en 7 étapes</h2><p>Chaque étape : une explication courte, un exemple à tester, puis <b>un défi à toi</b>. Tu avances à ton rythme ; la solution existe, mais essaie d'abord !</p><button class="btn" id="go">Commencer l'étape 1 →</button></div>
+<div id="lesson" style="display:none"><div class="card"><span class="tag" id="num"></span><h2 id="t"></h2><p id="txt"></p><pre class="ex" id="ex"></pre><button class="btn sec" id="tryEx">▶ Essayer l'exemple</button></div>
+<div class="two"><div class="card"><h3>🎯 À toi</h3><p id="q"></p><textarea class="code" id="ed" spellcheck="false"></textarea>
+<div class="row"><button class="btn" id="run">▶ Tester</button><button class="btn sec" id="cp">📋 Copier pour Thonny</button><button class="btn ok" id="chk">✔ Valider</button><button class="btn sec" id="hint">💡 Indice</button><button class="btn sec" id="ans">👀 Solution</button></div><div id="fb"></div></div>
+<div class="card"><h3>🖥️ Ton jeu (aperçu en ligne)</h3><iframe class="view" id="view" title="aperçu" style="height:300px"></iframe><p style="color:var(--mut);font-size:.85rem">Aperçu en ligne : clique dans le cadre pour utiliser le clavier. Ça ne charge pas ? Utilise <b>Copier pour Thonny</b> ci-dessous.</p></div></div>
+<div class="card"><h3>💾 Ma sauvegarde</h3><p>Ton travail est gardé automatiquement dans ce navigateur. Exporte-le régulièrement pour le copier dans ton dossier.</p><div class="row"><select id="fmt"></select><button class="btn pk" id="dl">💾 Exporter</button><label class="btn sec">📂 Importer .json<input type="file" id="imp" accept=".json" hidden></label></div></div>
+<div class="row"><button class="btn sec" id="prev">← Précédente</button><button class="btn" id="next" disabled>Suivante →</button></div></div>
+<div class="card" id="fin" style="display:none"><h2>🎉 Tu as les bases !</h2><p>Note dans ton <a href="../suivi/cahier.html">cahier de suivi</a> l'idée de ton jeu et ses 3 fonctionnalités minimales.</p><button class="btn sec" id="again">↺ Recommencer</button></div></div>
+<script src="data.js"></script><script src="../lib/steps.js"></script><script src="../lib/debogueur.js"></script>
+<script>
+/* Aide au débogage : erreurs d'écriture (avec ligne) + conseils pour débutants */
+(function(){
+ var ed=document.getElementById("ed"),view=document.getElementById("view"),pyReady=false,lid=0,lcb={};
+ function lint(code,cb){if(!pyReady||!view||!view.contentWindow){cb([]);return;}var id=++lid;lcb[id]=cb;
+  try{view.contentWindow.postMessage({lint:code,id:id},"*");}catch(e){delete lcb[id];cb([]);return;}
+  setTimeout(function(){if(lcb[id]){var f=lcb[id];delete lcb[id];f([]);}},2000);}
+ var dbg=Debogueur.attach({lang:"python",textarea:ed,anchor:ed,extraCheck:lint});
+ window.addEventListener("message",function(e){var d=e.data||{};
+  if(d.ready){pyReady=true;dbg.analyser();}
+  if(d.pyerr)dbg.runtimeError({message:d.msg||d.pyerr,type:d.type,line:d.line});
+  if(d.lintres&&lcb[d.lintres.id]){var f=lcb[d.lintres.id],r=d.lintres.res;delete lcb[d.lintres.id];f(r?[Debogueur.issueMoteurPython(r[0],r[1],r[2])]:[]);}});
+ ["run","chk"].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener("click",function(){dbg.clear();});});
+})();
+</script>
+<script src="../lib/matrix.js"></script></body></html>

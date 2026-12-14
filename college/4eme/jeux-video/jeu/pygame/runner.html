@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111}canvas{display:block;background:#1b1b3a;outline:none}</style></head><body>
+<canvas id="canvas" width="480" height="270" tabindex="0"></canvas>
+<script>
+// Exécuteur Pygame dans le navigateur (Pyodide + pygame-ce).
+// Ordre : copie locale (../lib/pyodide/) puis CDN. Si l'une échoue (même en cours de chargement), on essaie la suivante.
+var PY_VERSION="0.26.4",py=null,errs=[];
+var URLS=["../lib/pyodide/pyodide.js","https://cdn.jsdelivr.net/pyodide/v"+PY_VERSION+"/full/pyodide.js"],NOMS=["copie locale","Internet (CDN)"];
+function send(o){parent.postMessage(o,"*");}
+function load(i){
+  if(i>=URLS.length){send({fail:true,detail:errs.join(" ; ")});return;}
+  var s=document.createElement("script");s.src=URLS[i];
+  s.onload=function(){boot(i);};
+  s.onerror=function(){errs.push(NOMS[i]+" : fichier introuvable ("+URLS[i]+")");load(i+1);};
+  document.head.appendChild(s);
+}
+async function boot(i){
+  try{
+    send({status:"⏳ Chargement de Python ("+NOMS[i]+")…"});
+    py=await loadPyodide();
+    send({status:"⏳ Chargement de Pygame ("+NOMS[i]+")…"});
+    await py.loadPackage("pygame-ce");
+    var c=document.getElementById("canvas");py.canvas.setCanvas2D(c);
+    c.addEventListener("click",function(){c.focus();});c.focus();
+    py.runPython("import asyncio\n_STOP=[False]\nclass _Stop(BaseException):\n    pass\nasync def _tick(fps=60):\n    if _STOP[0]:\n        raise _Stop()\n    await asyncio.sleep(1/fps)\ndef _lint(src):\n    try:\n        compile(src,'<exec>','exec')\n        return None\n    except SyntaxError as e:\n        return [e.lineno or 0, e.offset or 0, e.msg or '', type(e).__name__]\n");
+    send({ready:true,source:NOMS[i]});
+  }catch(e){py=null;errs.push(NOMS[i]+" : "+String(e&&e.message||e).slice(0,160));load(i+1);}
+}
+function prep(src){
+  if(/\.tick\(/.test(src)){src=src.replace(/^([ \t]*)\w+\.tick\(\s*(\d*)\s*\)[ \t]*$/gm,function(m,i,f){return i+"await _tick("+(f||60)+")";});}
+  else{src=src.replace(/^([ \t]*)pygame\.display\.flip\(\)[ \t]*$/gm,"$1pygame.display.flip(); await _tick(60)");}
+  return src;
+}
+window.addEventListener("message",function(e){
+  var d=e.data;if(!py||!d||typeof d.lint!=="string")return;
+  var res=null;try{var r=py.globals.get("_lint")(d.lint);if(r){res=r.toJs();if(r.destroy)r.destroy();}}catch(x){}
+  send({lintres:{id:d.id,res:res}});});
+window.addEventListener("message",async function(e){
+  if(!py||!e.data||typeof e.data.code!=="string")return;
+  py.runPython("_STOP[0]=True");await new Promise(function(r){setTimeout(r,150);});py.runPython("_STOP[0]=False");
+  try{await py.runPythonAsync(prep(e.data.code));}
+  catch(err){var m=String(err&&err.message||err);if(m.indexOf("_Stop")<0){var t=m.trim().split("\n"),last=t[t.length-1],ln=0,mm,re=/File "<exec>", line (\d+)/g;while((mm=re.exec(m)))ln=+mm[1];
+    var tp=(/^([A-Za-z_.]+)(?::|$)/.exec(last)||[])[1]||"";send({pyerr:t.slice(-3).join(" | "),line:ln,type:tp,msg:last});}}
+});
+load(0);
+</script></body></html>

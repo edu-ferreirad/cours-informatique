@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cahier de suivi</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top"><a href="../index.html">← Accueil</a><h1>📓 Mon cahier de suivi</h1></header><div class="wrap">
+<div class="card"><h3>Mon projet</h3><p>Nom / prénom<input type="text" id="nom"></p><p>Piste <input type="text" id="piste" placeholder="Canvas, Pygame ou Blender/Godot"></p><p>Titre et idée du jeu<input type="text" id="idee"></p>
+<p>3 fonctionnalités minimales<textarea id="mini" rows="3"></textarea></p></div>
+<div class="card"><h3>Jalons</h3><label class="ck"><input type="checkbox" class="j"> 🚩 1 – Cahier des charges validé</label><label class="ck"><input type="checkbox" class="j"> 🚩 2 – Menu + déplacement fonctionnent</label><label class="ck"><input type="checkbox" class="j"> 🚩 3 – Jeu complet (début, jeu, fin)</label><label class="ck"><input type="checkbox" class="j"> 🎤 Dossier rendu + oral préparé</label></div>
+<div class="card"><h3>Nouvelle séance</h3><p>Date<input type="text" id="d"></p><p>Ce que j'ai fait<textarea id="fait" rows="3"></textarea></p><p>Ce qui bloque<textarea id="bloc" rows="2"></textarea></p><p>La prochaine fois, je…<textarea id="suite" rows="2"></textarea></p><button class="btn ok" id="add">+ Ajouter la séance</button></div>
+<div class="card"><h3>Mes séances</h3><div id="log"></div><div class="row"><button class="btn" id="exp">⬇ Exporter (.txt)</button></div></div></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},K="jeu_cahier",D={f:{},j:[],s:[]};
+try{D=JSON.parse(localStorage.getItem(K))||D}catch(e){}
+function save(){D.f={};["nom","piste","idee","mini"].forEach(function(i){D.f[i]=$(i).value});D.j=[].map.call(document.querySelectorAll(".j"),function(c){return c.checked});try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function draw(){var h="";D.s.forEach(function(s){h+="<p><b>"+esc(s.d)+"</b><br>Fait : "+esc(s.a)+"<br>Blocage : "+esc(s.b)+"<br>Suite : "+esc(s.c)+"</p>"});$("log").innerHTML=h||"<p style='color:var(--mut)'>Aucune séance pour l'instant.</p>"}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+["nom","piste","idee","mini"].forEach(function(i){$(i).value=(D.f||{})[i]||"";$(i).oninput=save});
+[].forEach.call(document.querySelectorAll(".j"),function(c,i){c.checked=!!(D.j||[])[i];c.onchange=save});
+$("add").onclick=function(){if(!$("fait").value.trim())return;D.s.unshift({d:$("d").value||new Date().toLocaleDateString("fr-CH"),a:$("fait").value,b:$("bloc").value,c:$("suite").value});["d","fait","bloc","suite"].forEach(function(i){$(i).value=""});save();draw()};
+$("exp").onclick=function(){save();var t="CAHIER DE SUIVI\n"+(D.f.nom||"")+" | "+(D.f.piste||"")+"\nJeu : "+(D.f.idee||"")+"\nMinimum : "+(D.f.mini||"")+"\n\n";D.s.forEach(function(s){t+=s.d+"\n Fait : "+s.a+"\n Blocage : "+s.b+"\n Suite : "+s.c+"\n\n"});var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="cahier_de_suivi.txt";a.click()};
+draw()})();
+</script><script src="../lib/matrix.js"></script></body></html>

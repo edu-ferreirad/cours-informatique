@@ -1,0 +1,33 @@
+<!doctype html><html><body style="margin:0;background:#111"><canvas id="c" width="480" height="270" tabindex="0"></canvas><script>
+// CODE DE DÉPART – menu + déplacement. À modifier pour faire TON jeu.
+var c=document.getElementById('c'), ctx=c.getContext('2d'); c.focus();
+var etat='menu';                       // 'menu' ou 'jeu'
+var joueur={x:220, y:120, w:40, h:40, vitesse:4};
+var touches={};
+var bouton={x:160, y:150, w:160, h:40};
+document.addEventListener('keydown',function(e){ touches[e.key]=true; });
+document.addEventListener('keyup',function(e){ touches[e.key]=false; });
+c.addEventListener('click',function(e){
+  var r=c.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  if(etat==='menu' && mx>bouton.x && mx<bouton.x+bouton.w && my>bouton.y && my<bouton.y+bouton.h){ etat='jeu'; }
+});
+function update(){
+  if(etat!=='jeu'){ return; }
+  if(touches['ArrowLeft'])  { joueur.x -= joueur.vitesse; }
+  if(touches['ArrowRight']) { joueur.x += joueur.vitesse; }
+  if(touches['ArrowUp'])    { joueur.y -= joueur.vitesse; }
+  if(touches['ArrowDown'])  { joueur.y += joueur.vitesse; }
+  joueur.x=Math.max(0,Math.min(480-joueur.w,joueur.x));   // reste dans l'écran
+  joueur.y=Math.max(0,Math.min(270-joueur.h,joueur.y));
+}
+function draw(){
+  ctx.clearRect(0,0,480,270); ctx.font='24px sans-serif';
+  if(etat==='menu'){
+    ctx.fillStyle='white'; ctx.fillText('TITRE DE MON JEU',130,100);
+    ctx.fillStyle='cyan'; ctx.fillRect(bouton.x,bouton.y,bouton.w,bouton.h);
+    ctx.fillStyle='black'; ctx.fillText('JOUER',200,178);
+  } else { ctx.fillStyle='cyan'; ctx.fillRect(joueur.x,joueur.y,joueur.w,joueur.h); }
+}
+function boucle(){ update(); draw(); requestAnimationFrame(boucle); }
+boucle();
+</script></body></html>
