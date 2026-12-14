@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Examens - 2ème matu</title>
+    <style>
+        body {
+            background-color: #050001;
+            color: #ff8093;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            margin: 0;
+            padding-top: 50px;
+            overflow-x: hidden;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            position: relative;
+            z-index: 10;
+            padding: 40px;
+            background: rgba(15, 0, 3, 0.85);
+            border: 1px solid #990024;
+            box-shadow: 0 0 20px rgba(179, 0, 45, 0.3);
+            border-radius: 8px;
+        }
+        h1 {
+            color: #ffffff;
+            text-shadow: 0 0 10px #b3002d, 0 0 20px #590014;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #ffffff;
+            font-size: 1.3em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 8px #b3002d;
+            border-bottom: 1px solid #990024;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        p {
+            color: #ff8093;
+            font-size: 1.1em;
+            text-shadow: 0 0 5px #b3002d;
+            margin-bottom: 30px;
+        }
+        .semester-block {
+            background: rgba(30, 0, 6, 0.6);
+            border: 1px solid rgba(179, 0, 45, 0.4);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .semester-block h3 {
+            color: #ff8093;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #b3002d;
+            font-size: 1.15em;
+            border-left: 3px solid #990024;
+            padding-left: 10px;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 0, 3, 0.9);
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border: 1px solid #590014;
+        }
+        .item-name {
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .item-status {
+            color: #990024;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #590014;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 1px solid #990024;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .back-btn:hover {
+            background-color: #990024;
+            box-shadow: 0 0 15px #cc0033;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+        <h1>Examens</h1>
+        <p>Espace réservé aux évaluations et examens de 2ème matu.</p>
+        
+        <!-- 1ER SEMESTRE -->
+        <div class="semester-block">
+            <h3>1er semestre</h3>
+            <div class="item-row">
+                <span class="item-name">Examen écrit</span>
+                <a class="back-btn exam-btn" data-exam="s1" style="margin-top:0;padding:6px 14px;font-size:0.9em" href="examen-off.html">Accéder</a>
+            </div>
+            <div class="item-row">
+                <span class="item-name">Projet</span>
+                <span class="item-status">Contenu à venir</span>
+            </div>
+        </div>
+
+        <!-- DEUXIÈME SEMESTRE -->
+        <div class="semester-block">
+            <h3>Deuxième semestre</h3>
+            <div class="item-row">
+                <span class="item-name">Examen écrit</span>
+                <a class="back-btn exam-btn" data-exam="s2" style="margin-top:0;padding:6px 14px;font-size:0.9em" href="examen-off.html">Accéder</a>
+            </div>
+            <div class="item-row">
+                <span class="item-name">Projet</span>
+                <span class="item-status">Contenu à venir</span>
+            </div>
+        </div>
+        
+        <a class="back-btn" href="../index.html">⬅ Retour au menu</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const characters = '0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ<>/\\{}[]*&é"\'(-)=+';
+        const fontSize = 16;
+        let columns = canvas.width / fontSize;
+        let drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 0, 1, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const colors = ['#ffe6ea', '#cc3355', '#990024'];
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+    </script>
+    <script>
+        // Évaluations : mettre true la veille, remettre false le lendemain.
+        // Les fichiers examen-S1.html / examen-S2.html et le dossier lib/ doivent rester dans ce dossier.
+        // s1 = examen-S1.html (1er semestre) · s2 = examen-S2.html (2e semestre) · sinon : page examen-off.html
+        const EXAMEN_ACTIF = { s1: false, s2: false };
+        const EXAMEN_PAGE = { s1: 'examen-S1.html', s2: 'examen-S2.html' };
+        document.querySelectorAll('.exam-btn').forEach(a => {
+            const k = a.getAttribute('data-exam');
+            a.href = EXAMEN_ACTIF[k] ? EXAMEN_PAGE[k] : 'examen-off.html';
+        });
+    </script>
+</body>
+</html>

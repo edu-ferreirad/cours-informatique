@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Cours et Exercices - 2ème matu</title>
+    <style>
+        body { 
+            font-family: 'Courier New', Courier, monospace; 
+            text-align: center; 
+            margin: 0; 
+            padding-top: 50px; 
+            background-color: #050001; 
+            color: white;
+            overflow-x: hidden;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        h1, p {
+            position: relative;
+            z-index: 10;
+            text-shadow: 0 0 10px #b3002d;
+        }
+        .btn { 
+            display: block; 
+            width: 280px; 
+            margin: 15px auto; 
+            padding: 15px; 
+            background-color: rgba(15, 0, 3, 0.9); 
+            color: #ff8093; 
+            text-decoration: none; 
+            border: 1px solid #990024;
+            border-radius: 5px; 
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 10;
+        }
+        .btn:hover { 
+            background-color: #990024; 
+            color: white;
+            box-shadow: 0 0 20px #cc0033;
+        }
+        .back-link {
+            color: #ff8093;
+            text-decoration: none;
+            position: relative;
+            z-index: 10;
+        }
+        .back-link:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+
+    <h1>Cours et Exercices - 2ème matu</h1>
+    <p>Choisissez un thème :</p>
+    
+    <a class="btn" href="01_Preambule/">Préambule</a>
+    <a class="btn" href="02_Algorithmique/">Algorithmique</a>
+    <a class="btn" href="03_Securite/">Sécurité</a>
+    <a class="btn" href="04_Bases_de_donnees/">Bases de données</a>
+    <a class="btn" href="05_Transversal/">Données et citoyenneté numérique</a>
+    
+    <br><br>
+    <a class="back-link" href="../index.html">⬅ Retour au menu 2ème matu</a>
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const chars = '0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ';
+        const fontSize = 16;
+        let drops = Array(Math.floor(canvas.width / fontSize)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = 'rgba(5, 0, 1, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = fontSize + 'px monospace';
+            
+            drops.forEach((drop, i) => {
+                // Nuances de rouge sombre, bordeaux
+                const colors = ['#ffe6ea', '#cc3355', '#990024'];
+                ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                ctx.fillText(chars.charAt(Math.floor(Math.random() * chars.length)), i * fontSize, drop * fontSize);
+                
+                if (drop * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 50);
+    </script>
+</body>
+</html>
