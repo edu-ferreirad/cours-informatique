@@ -5,8 +5,8 @@
     <title>Jeux - 1ère ECG</title>
     <style>
         body {
-            background-color: #090000;
-            color: #ff9999;
+            background-color: #0a0900;
+            color: #fff0a0;
             font-family: Arial, sans-serif;
             text-align: center;
             margin: 0;
@@ -25,7 +25,7 @@
             position: relative;
             z-index: 10;
             color: #ffffff;
-            text-shadow: 0 0 10px #ff6666, 0 0 20px #880022;
+            text-shadow: 0 0 10px #ffe066, 0 0 20px #6b5500;
         }
         .container {
             max-width: 900px;
@@ -35,9 +35,9 @@
             padding-bottom: 50px;
         }
         .game-card {
-            background: rgba(20, 0, 5, 0.85);
-            border: 1px solid #ff6666;
-            box-shadow: 0 0 15px rgba(255, 102, 102, 0.2);
+            background: rgba(24, 20, 0, 0.85);
+            border: 1px solid #ffe066;
+            box-shadow: 0 0 15px rgba(255, 224, 102, 0.2);
             border-radius: 8px;
             margin: 25px auto;
             padding: 20px;
@@ -46,12 +46,12 @@
         .game-title {
             font-size: 1.1em;
             font-weight: bold;
-            color: #ff9999;
+            color: #fff0a0;
             margin-bottom: 15px;
-            text-shadow: 0 0 5px #ff6666;
+            text-shadow: 0 0 5px #ffe066;
         }
         .game-title a {
-            color: #ff9999;
+            color: #fff0a0;
             text-decoration: none;
         }
         .game-title a:hover {
@@ -63,7 +63,7 @@
             height: 450px;
             border-radius: 5px;
             overflow: hidden;
-            border: 1px solid #880022;
+            border: 1px solid #6b5500;
             background: #000;
         }
         iframe {
@@ -74,18 +74,19 @@
         .back-btn {
             display: inline-block;
             padding: 10px 20px;
-            background-color: #880022;
+            background-color: #6b5500;
             color: white;
             text-decoration: none;
             border-radius: 5px;
             position: relative;
             z-index: 10;
-            border: 1px solid #ff6666;
+            border: 1px solid #ffe066;
             transition: all 0.3s;
         }
         .back-btn:hover {
-            background-color: #ff6666;
-            box-shadow: 0 0 15px #ff6666;
+            background-color: #ffe066;
+            box-shadow: 0 0 15px #ffe066;
+            color: #1a1400;
         }
     </style>
 </head>
@@ -144,10 +145,10 @@
         }
 
         function drawMatrix() {
-            ctx.fillStyle = 'rgba(9, 0, 5, 0.08)';
+            ctx.fillStyle = 'rgba(10, 9, 0, 0.08)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            const colors = ['#ffffff', '#ff9999', '#ff6666'];
+            const colors = ['#fffbe0', '#fff0a0', '#ffe066'];
             ctx.font = fontSize + 'px monospace';
 
             for (let i = 0; i < drops.length; i++) {

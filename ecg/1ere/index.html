@@ -9,7 +9,7 @@
             text-align: center; 
             margin: 0; 
             padding-top: 50px; 
-            background-color: #090000; 
+            background-color: #0a0900; 
             color: white;
             overflow-x: hidden;
         }
@@ -24,17 +24,17 @@
         h1, p {
             position: relative;
             z-index: 10;
-            text-shadow: 0 0 10px #ff6666;
+            text-shadow: 0 0 10px #ffe066;
         }
         .btn { 
             display: block; 
             width: 240px; 
             margin: 15px auto; 
             padding: 15px; 
-            background-color: rgba(20, 0, 5, 0.9); 
-            color: #ff9999; 
+            background-color: rgba(24, 20, 0, 0.9); 
+            color: #fff0a0; 
             text-decoration: none; 
-            border: 1px solid #ff6666;
+            border: 1px solid #ffe066;
             border-radius: 5px; 
             font-weight: bold;
             transition: all 0.3s;
@@ -42,12 +42,12 @@
             z-index: 10;
         }
         .btn:hover { 
-            background-color: #ff6666; 
-            color: white;
-            box-shadow: 0 0 20px #ff6666;
+            background-color: #ffe066; 
+            color: #1a1400;
+            box-shadow: 0 0 20px #ffe066;
         }
         .back-link {
-            color: #ff9999;
+            color: #fff0a0;
             text-decoration: none;
             position: relative;
             z-index: 10;
@@ -63,9 +63,9 @@
         input[type="password"] {
             padding: 10px;
             font-family: 'Courier New', Courier, monospace;
-            background: rgba(20, 0, 5, 0.9);
-            color: #ff9999;
-            border: 1px solid #ff6666;
+            background: rgba(24, 20, 0, 0.9);
+            color: #fff0a0;
+            border: 1px solid #ffe066;
             border-radius: 5px;
             outline: none;
             width: 220px;
@@ -74,20 +74,21 @@
         button {
             padding: 10px 15px;
             font-family: 'Courier New', Courier, monospace;
-            background-color: #880022;
+            background-color: #6b5500;
             color: white;
-            border: 1px solid #ff6666;
+            border: 1px solid #ffe066;
             border-radius: 5px;
             cursor: pointer;
             font-weight: bold;
             transition: all 0.3s;
         }
         button:hover {
-            background-color: #ff6666;
-            box-shadow: 0 0 10px #ff6666;
+            background-color: #ffe066;
+            box-shadow: 0 0 10px #ffe066;
+            color: #1a1400;
         }
         .error-msg {
-            color: #ff4444;
+            color: #ffcc00;
             margin-top: 10px;
             font-size: 0.9em;
         }
@@ -118,6 +119,7 @@
         
         <a class="btn" href="cours-exercices/">Cours-Exercices</a>
         <a class="btn" href="examens-projets/">Examens-Projets</a>
+        <a class="btn" href="jeux/">Jeux</a>
         
         <br><br>
         <a class="back-link" href="../index.html">⬅ Retour à l'accueil général</a>
@@ -154,12 +156,12 @@
         let drops = Array(Math.floor(canvas.width / fontSize)).fill(1);
 
         function draw() {
-            ctx.fillStyle = 'rgba(9, 0, 5, 0.08)';
+            ctx.fillStyle = 'rgba(10, 9, 0, 0.08)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.font = fontSize + 'px monospace';
             
             drops.forEach((drop, i) => {
-                const colors = ['#ffffff', '#ff9999', '#ff6666'];
+                const colors = ['#fffbe0', '#fff0a0', '#ffe066'];
                 ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
                 ctx.fillText(chars.charAt(Math.floor(Math.random() * chars.length)), i * fontSize, drop * fontSize);
                 
