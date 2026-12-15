@@ -1,1 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Traitement de texte - 1ère ECG</title>
+    <style>
+        body {
+            background-color: #0a0900;
+            color: #fff0a0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding-top: 30px;
+            overflow-x: hidden;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        h1, h2, p {
+            position: relative;
+            z-index: 10;
+            color: #ffffff;
+            text-shadow: 0 0 10px #ffe066, 0 0 20px #6b5500;
+        }
+        h2 {
+            margin-top: 40px;
+            font-size: 1.5em;
+            border-bottom: 1px solid #ffe066;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            padding-bottom: 50px;
+        }
+        .cours-card {
+            background: rgba(24, 20, 0, 0.85);
+            border: 1px solid #ffe066;
+            box-shadow: 0 0 15px rgba(255, 224, 102, 0.2);
+            border-radius: 8px;
+            margin: 25px auto;
+            padding: 20px;
+            width: 90%;
+        }
+        .cours-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #fff0a0;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #ffe066;
+        }
+        .pdf-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #6b5500;
+            background: #000;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #6b5500;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #ffe066;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            background-color: #ffe066;
+            box-shadow: 0 0 15px #ffe066;
+            color: #1a1400;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
 
+    <div class="container">
+        <h1>Traitement de texte - 1ère ECG</h1>
+        <p><a class="back-btn" href="../index.html">⬅ Retour au menu Cours-Exercices</a></p>
+
+        <h2>📚 Cours</h2>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Introduction au traitement de texte</div>
+            <div class="pdf-container">
+                <iframe src="13._Cours_intro_traitement_de_texte.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Les dictionnaires</div>
+            <div class="pdf-container">
+                <iframe src="Cours_dictionnaires.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Insertion d'images</div>
+            <div class="pdf-container">
+                <iframe src="Cours_insertion_images.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <h2>✏️ Exercices</h2>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Animaux fantastiques : consignes</div>
+            <div class="pdf-container">
+                <iframe src="4.10_Animaux_fantatiques_consignes.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Animaux fantastiques : modèle à reproduire</div>
+            <div class="pdf-container">
+                <iframe src="4.11_Animaux_fantatisques_modele.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">🗜️ Animaux fantastiques : fichiers de travail (texte brut + images)</div>
+            <p><a class="back-btn" href="Animaux_fantastiques_fichiers.zip" download>⬇ Télécharger</a></p>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Tournoi e-gaming : consignes</div>
+            <div class="pdf-container">
+                <iframe src="4.12_Tournoi_e-gaming_consignes.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Tournoi e-gaming : modèle à reproduire</div>
+            <div class="pdf-container">
+                <iframe src="4.13_e-gmaing_modele.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">🗜️ Tournoi e-gaming : fichiers de travail (texte brut + images)</div>
+            <p><a class="back-btn" href="Tournoi_e-gaming_fichiers.zip" download>⬇ Télécharger</a></p>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Max la cigogne (exercice supplémentaire) : énoncé</div>
+            <div class="pdf-container">
+                <iframe src="10CT_-_I1._Max_la_cigogne.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">📄 Max la cigogne : modèle à reproduire</div>
+            <div class="pdf-container">
+                <iframe src="10CT_-_I1._Max_la_cigogne_modele.pdf" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="cours-card">
+            <div class="cours-title">🗜️ Max la cigogne : fichiers de travail</div>
+            <p><a class="back-btn" href="Max_cigogne_fichiers.zip" download>⬇ Télécharger</a></p>
+        </div>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const characters = '0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ<>/\\{}[]*&é"\'(-)=+';
+        const fontSize = 16;
+        let columns = canvas.width / fontSize;
+        let drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 9, 0, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const colors = ['#fffbe0', '#fff0a0', '#ffe066'];
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+    </script>
+</body>
+</html>
