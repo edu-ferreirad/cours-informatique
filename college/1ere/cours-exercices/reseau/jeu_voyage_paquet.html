@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le voyage du paquet - 1ère matu</title>
+<style>
+:root{--bg:#090000;--panel:rgba(20,0,5,.93);--acc:#ff6666;--txt:#ff9999;--dark:#880022;--ok:#5dffa8;--warn:#ffd166;--msg:#66d9ff;--bad:#ff4d6d}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:Arial,sans-serif;margin:0;padding:14px 10px 40px;overflow-x:hidden}
+canvas#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.5}
+.app{position:relative;z-index:5;max-width:1120px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+h1{margin:0;font-family:'Courier New',monospace;font-size:1.5rem;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 0 10px var(--acc),0 0 24px var(--dark)}
+.back{background:var(--panel);color:var(--txt);border:1px solid var(--dark);border-radius:8px;padding:7px 12px;text-decoration:none;font-size:.9rem}
+.back:hover{border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--acc);border-radius:8px;box-shadow:0 0 15px rgba(255,102,102,.2);padding:14px}
+.card h2{margin:0 0 8px;font-size:1.1rem;color:#fff;text-shadow:0 0 6px var(--acc)}
+p{line-height:1.45;margin:6px 0}b{color:#fff}
+.btn{background:var(--dark);color:#fff;border:1px solid var(--acc);border-radius:6px;padding:9px 16px;cursor:pointer;font-size:1rem;font-weight:bold}
+.btn:hover:not(:disabled){background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.say{background:rgba(255,255,255,.05);border-left:4px solid var(--warn);padding:8px 10px;border-radius:4px;margin:8px 0;font-size:.92rem}
+svg#path{width:100%;height:auto;background:rgba(0,0,0,.35);border:1px solid var(--dark);border-radius:6px;display:block}
+svg .lk{stroke:var(--acc);stroke-width:2.5;opacity:.6}
+svg .lk.on{stroke:var(--warn);stroke-width:5;opacity:1}
+svg .lkt{fill:#c88;font-size:10px;text-anchor:middle}
+svg .dv text.e{font-size:30px;text-anchor:middle}
+svg .dv text.n{fill:#fff;font-size:11px;font-weight:bold;text-anchor:middle}
+svg .dv text.s{fill:#c88;font-size:8.5px;text-anchor:middle}
+svg .dv.cur text.n{fill:var(--warn)}
+svg .dv.cur{filter:drop-shadow(0 0 8px var(--warn))}
+svg #pkt{transition:transform .9s ease-in-out}
+svg #pkt.nt{transition:none}
+svg #pkt circle{fill:#08394d;stroke:var(--msg);stroke-width:2;filter:drop-shadow(0 0 6px var(--msg))}
+svg #pkt text{font-size:18px;text-anchor:middle}
+.lay{border:2px solid;border-radius:6px;margin:4px 0;background:rgba(0,0,0,.3);animation:pop .4s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.lay .lh{font-size:.72rem;font-weight:bold;padding:2px 8px;color:#111;letter-spacing:.3px}
+.lay .lb{padding:5px 8px;font-size:.82rem;color:#ffe0e0;line-height:1.5}
+.f{font-family:'Courier New',monospace;color:#fff;background:rgba(255,255,255,.08);padding:0 4px;border-radius:3px}
+.f.chg{background:rgba(255,209,102,.3);color:var(--warn);font-weight:bold;animation:chg 1s}
+@keyframes chg{0%,50%{box-shadow:0 0 12px var(--warn)}100%{box-shadow:none}}
+.empty{border:2px dashed var(--dark);border-radius:8px;padding:16px;text-align:center;color:#c88}
+.phase{font-family:'Courier New',monospace;letter-spacing:1px;color:var(--warn);font-size:.8rem;text-transform:uppercase}
+.prog{height:8px;background:#33000d;border:1px solid var(--dark);border-radius:6px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--warn));transition:width .5s}
+.hearts{font-size:1.3rem;letter-spacing:3px;margin:4px 0}
+.opt{display:block;width:100%;text-align:left;background:#1a0006;color:#ffd6d6;border:1px solid var(--dark);border-radius:8px;padding:10px 12px;margin:7px 0;cursor:pointer;font-size:.95rem;line-height:1.35;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--acc);background:#2a000c;transform:translateX(3px)}
+.opt.good{border-color:var(--ok);background:rgba(93,255,168,.15);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(255,77,109,.18)}
+.feedback{margin-top:8px;font-size:.92rem;line-height:1.45}
+.feedback.ok{color:var(--ok)}.feedback.bad{color:#ff8fa3}
+table.mt{border-collapse:collapse;width:100%;margin:8px 0}
+table.mt td{padding:6px;border:1px solid #66001a}
+table.mt tr.ok td{background:rgba(93,255,168,.15)}table.mt tr.bad td{background:rgba(255,77,109,.15)}
+select{background:#000;color:#fff;border:1px solid var(--acc);border-radius:4px;padding:5px;font-size:.95rem;font-family:inherit}
+.score{font-family:'Courier New',monospace;color:var(--warn);font-size:.85rem}
+.mascot{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.mascot .m{font-size:1.8rem}
+.mascot .bub{background:rgba(255,255,255,.06);border:1px solid var(--dark);border-radius:10px;padding:6px 10px;font-size:.88rem}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div class="app">
+  <div id="hud"></div>
+  <div class="top">
+    <h1>✉️ Le voyage du paquet</h1>
+    <a class="back" href="index.html">⬅ Retour au cours réseau</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 id="scTitle">Du PC de Léa au serveur web</h2>
+      <svg id="path" viewBox="0 0 620 150" role="img" aria-label="Chemin du paquet : PC, box, routeur FAI, routeur datacenter, serveur"></svg>
+      <div class="say" id="devInfo"></div>
+      <h2 style="margin-top:10px">🧅 Le paquet (une couche par enveloppe)</h2>
+      <div id="onion"></div>
+    </div>
+    <div class="card" id="qCard">
+      <div class="phase" id="phase"></div>
+      <div class="prog"><i id="progBar" style="width:0"></i></div>
+      <div class="row" style="justify-content:space-between"><span class="hearts" id="hearts"></span><span class="score" id="scoreTxt"></span></div>
+      <h2 id="qTitle"></h2>
+      <p id="qText"></p>
+      <div id="qOpts"></div>
+      <div class="feedback" id="qFb" aria-live="polite"></div>
+      <div class="mascot" id="mascot" style="display:none"><span class="m">✉️</span><div class="bub" id="bub"></div></div>
+      <div class="row"><button class="btn" id="qNext" style="display:none">Suivant ▶</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="jeu_commun.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+Kit.init({hud: '#hud'});
+const anim = Kit.anim;
+
+/* ------------------------------------------------------------------ données du réseau d'exemple */
+const A = {
+  pcMac: '3C:A0:11:22:33:44', boxLanMac: 'B8:27:EB:00:00:01', boxWanMac: 'B8:27:EB:00:00:02',
+  faiInMac: '00:1B:44:AA:00:01', faiOutMac: '00:1B:44:AA:00:02', dcInMac: '00:25:90:BB:00:01', dcOutMac: '00:25:90:BB:00:02', srvMac: '52:54:00:CC:00:01'
+};
+const LINK = {
+  1: {macSrc: A.pcMac,      macDst: A.boxLanMac, ipSrc: '192.168.1.23', ipDst: '192.0.2.80', ttl: 64, pSrc: 51432, pDst: 443},
+  2: {macSrc: A.boxWanMac,  macDst: A.faiInMac,  ipSrc: '203.0.113.45', ipDst: '192.0.2.80', ttl: 63, pSrc: 40001, pDst: 443},
+  3: {macSrc: A.faiOutMac,  macDst: A.dcInMac,   ipSrc: '203.0.113.45', ipDst: '192.0.2.80', ttl: 62, pSrc: 40001, pDst: 443},
+  4: {macSrc: A.dcOutMac,   macDst: A.srvMac,    ipSrc: '203.0.113.45', ipDst: '192.0.2.80', ttl: 61, pSrc: 40001, pDst: 443}
+};
+const DEV = [
+  {e: '💻', n: 'PC de Léa', s: '192.168.1.23', layers: '1 à 7', info: '<b>PC de Léa</b> (IP 192.168.1.23, MAC 3C:A0:11:22:33:44). Il travaille sur <b>les 7 couches</b> : le navigateur fabrique la requête et la carte réseau l\'envoie.'},
+  {e: '📶', n: 'Box', s: '192.168.1.1 | 203.0.113.45', layers: '1, 2, 3', info: '<b>La box</b> est un <b>routeur</b> : couches <b>1, 2 et 3</b>. Deux interfaces : côté maison (192.168.1.1) et côté Internet (203.0.113.45). Elle fait aussi du <b>NAT</b>.'},
+  {e: '🛰️', n: 'Routeur FAI', s: '203.0.113.1 | 198.51.100.1', layers: '1, 2, 3', info: '<b>Routeur du fournisseur d\'accès</b> : couches <b>1, 2, 3</b>. Il lit l\'adresse IP de destination et choisit la ligne de sa table de routage.'},
+  {e: '🏢', n: 'Routeur datacenter', s: '198.51.100.2 | 192.0.2.1', layers: '1, 2, 3', info: '<b>Routeur du datacenter</b> : couches <b>1, 2, 3</b>. Le serveur est relié à son réseau local : c\'est le dernier saut.'},
+  {e: '🖥️', n: 'Serveur web', s: '192.0.2.80', layers: '1 à 7', info: '<b>Serveur musique-et-jeux.ch</b> (IP 192.0.2.80, MAC 52:54:00:CC:00:01). Il remonte les 7 couches pour lire la requête.'}
+];
+const LAYER = {
+  7: {n: 'Application', c: '#ff9f43'}, 6: {n: 'Présentation', c: '#ffd166'}, 5: {n: 'Session', c: '#c3e88d'},
+  4: {n: 'Transport', c: '#66d9ff'}, 3: {n: 'Réseau', c: '#5dffa8'}, 2: {n: 'Liaison', c: '#ff8f8f'}, 1: {n: 'Physique', c: '#d0d0d0'}
+};
+
+/* ------------------------------------------------------------------ scène */
+const sc = {pos: 0, link: 1, layers: new Set(), hl: new Set(), mask: new Set()};
+function renderPathSvg(){
+  const xs = [60, 185, 310, 435, 560], labels = ['câble / Wi-Fi', 'ligne du FAI', 'Internet', 'datacenter'];
+  let s = '';
+  for (let i = 0; i < 4; i++){
+    s += `<line class="lk ${sc.link === i + 1 && (sc.pos === i || sc.pos === i + 1) ? 'on' : ''}" x1="${xs[i]}" y1="62" x2="${xs[i + 1]}" y2="62"/>`;
+    s += `<text class="lkt" x="${(xs[i] + xs[i + 1]) / 2}" y="52">${labels[i]}</text>`;
+  }
+  DEV.forEach((d, i) => { s += `<g class="dv ${sc.pos === i ? 'cur' : ''}"><text class="e" x="${xs[i]}" y="72">${d.e}</text><text class="n" x="${xs[i]}" y="95">${d.n}</text><text class="s" x="${xs[i]}" y="108">${d.s}</text><text class="s" x="${xs[i]}" y="121" style="fill:#ffd166">couches ${d.layers}</text></g>`; });
+  s += `<g id="pkt" class="${anim.on ? '' : 'nt'}" style="transform:translate(${xs[sc.pos]}px,22px)"><circle r="13"/><text y="6">✉️</text></g>`;
+  $('#path').innerHTML = s;
+}
+function onionHTML(){
+  if (!sc.layers.size) return '<div class="empty">Le paquet est vide pour l\'instant.<br>Construis-le <b>couche par couche</b>, de la 7 à la 1 !</div>';
+  const L = LINK[sc.link], has = n => sc.layers.has(n);
+  const f = k => `<span class="f ${sc.hl.has(k) ? 'chg' : ''}">${sc.mask.has(k) && /mac/.test(k) ? '??:??:??:??:??:??' : L[k]}</span>`;
+  const FIELDS = {
+    7: () => `<b>HTTP</b> : <span class="f">GET /jeux HTTP/1.1</span> · Host : <span class="f">musique-et-jeux.ch</span>`,
+    6: () => `Données <b>chiffrées</b> (TLS) · encodage UTF-8`,
+    5: () => `Session <b>TLS</b> ouverte (poignée de main faite)`,
+    4: () => `<b>TCP</b> · port source ${f('pSrc')} → port destination ${f('pDst')}`,
+    3: () => `<b>IP</b> · source ${f('ipSrc')} → destination ${f('ipDst')} · TTL ${f('ttl')}`,
+    2: () => `<b>Ethernet</b> · MAC source ${f('macSrc')} → MAC destination ${f('macDst')} · FCS (contrôle d'erreurs)`,
+    1: () => `<b>Bits</b> <span class="f">1010 0110 1100…</span> envoyés sous forme de signal (électrique, lumière ou ondes Wi-Fi)`
+  };
+  let html = '';
+  for (let n = 7; n >= 1; n--){
+    if (!has(n)) continue;
+    html = `<div class="lay" style="border-color:${LAYER[n].c}"><div class="lh" style="background:${LAYER[n].c}">Couche ${n} · ${LAYER[n].n}</div><div class="lb">${FIELDS[n]()}${html}</div></div>`;
+  }
+  return html;
+}
+function renderScene(){
+  renderPathSvg();
+  $('#onion').innerHTML = onionHTML();
+  const d = DEV[sc.pos]; $('#devInfo').innerHTML = d.info;
+}
+function setScene(pos, link, mask){
+  const newMask = new Set(mask || []), hl = new Set();
+  if (link !== sc.link){ const a = LINK[sc.link], b = LINK[link]; Object.keys(b).forEach(k => { if (a[k] !== b[k]) hl.add(k); }); }
+  else sc.mask.forEach(k => { if (!newMask.has(k)) hl.add(k); });
+  sc.pos = pos; sc.link = link; sc.hl = hl; sc.mask = newMask; renderScene();
+}
+
+/* ------------------------------------------------------------------ questions */
+const PHASES = ['Avant le départ', 'Fabrication du paquet', 'Le grand voyage', 'Arrivée chez le serveur', 'Mission équipements'];
+const L1 = LINK[1], L2 = LINK[2], L3 = LINK[3];
+const QS = [
+  {ph: 0, pos: 0, link: 1, t: '📖 DNS : trouver l\'adresse', x: 'Léa tape <b>musique-et-jeux.ch</b> dans son navigateur. Pour envoyer un paquet, son PC a besoin de l\'<b>adresse IP</b> du site. À qui la demande-t-il ?',
+   o: ['À un serveur DNS (l\'annuaire d\'Internet)', 'Au switch de la maison', 'Au serveur web lui-même, qui ne connaît pas encore Léa'], a: 0, dns: 1,
+   w: 'Le <b>DNS</b> traduit un nom de domaine en adresse IP. (Tu peux le voir avec <code>nslookup</code> ou avec la commande <code>tracert</code> de ton cours.)'},
+  {ph: 0, pos: 0, link: 1, t: '📖 La réponse du DNS', x: 'Le DNS répond : <b>192.0.2.80</b>. De quel type d\'adresse s\'agit-il ?',
+   o: ['Une adresse IP (couche 3 · réseau)', 'Une adresse MAC (couche 2 · liaison)', 'Un numéro de port (couche 4 · transport)'], a: 0, dns: 2,
+   w: 'Une adresse IP identifie une machine <b>sur Internet</b>. Elle s\'écrit avec 4 nombres de 0 à 255 (IPv4).'},
+  {ph: 1, pos: 0, link: 1, t: 'Couche 7 · Application', x: 'Le navigateur de Léa veut la page des jeux. Quel est le message créé par la <b>couche application</b> ?',
+   o: ['GET /jeux : une requête HTTP', 'Port source 51432', 'L\'adresse MAC de la box'], a: 0, add: [7],
+   w: 'La couche 7 est celle des programmes (navigateur, messagerie…). Ici : une requête <b>HTTP</b> « GET /jeux ».'},
+  {ph: 1, pos: 0, link: 1, t: 'Couche 6 · Présentation', x: 'La page doit voyager en sécurité (HTTPS). Que fait la <b>couche présentation</b> ?',
+   o: ['Elle met en forme et chiffre les données (encodage, TLS)', 'Elle choisit le meilleur chemin dans Internet', 'Elle ajoute les adresses MAC'], a: 0, add: [6],
+   w: 'Présentation = traduire / compresser / <b>chiffrer</b> les données pour qu\'elles soient comprises (et protégées).'},
+  {ph: 1, pos: 0, link: 1, t: 'Couche 5 · Session', x: 'Léa et le serveur vont échanger plusieurs messages. Que gère la <b>couche session</b> ?',
+   o: ['L\'ouverture, le maintien et la fermeture de la conversation', 'La conversion des bits en signal électrique', 'La traduction des noms en adresses IP'], a: 0, add: [5],
+   w: 'La session, c\'est la « conversation » entre les deux machines (ici une session TLS).'},
+  {ph: 1, pos: 0, link: 1, t: 'Couche 4 · Transport', x: 'Le PC ajoute les <b>ports</b> (TCP). Le service HTTPS d\'un serveur écoute sur le port <b>443</b> ; le PC choisit un port temporaire. Lesquels ?',
+   o: ['port source 51432 → port destination 443', 'port source 443 → port destination 51432', 'port source 80 → port destination 80'], a: 0, add: [4],
+   w: 'Le port <b>destination</b> désigne le service (443 = HTTPS). Le port <b>source</b> est choisi au hasard par le PC pour reconnaître la réponse. (L\'inverse correspond à la réponse du serveur.)'},
+  {ph: 1, pos: 0, link: 1, t: 'Couche 3 · Réseau', x: 'Ajoute les <b>adresses IP</b> : de qui vers qui ?',
+   o: ['source 192.168.1.23 → destination 192.0.2.80 (le serveur)', 'source 192.168.1.23 → destination 192.168.1.1 (la box)', 'source 192.0.2.80 → destination 192.168.1.23'], a: 0, add: [3],
+   w: 'L\'IP de destination est toujours celle du <b>destinataire final</b> (le serveur), même s\'il est très loin. La box n\'est qu\'une étape. Le <b>TTL</b> (64) limite le nombre de routeurs traversés.'},
+  {ph: 1, pos: 0, link: 1, t: '🔎 ARP : quelle est la MAC de la box ?', x: 'Pour sortir de la maison, le PC doit confier la trame à sa <b>passerelle</b> (la box, 192.168.1.1). Il connaît son IP mais pas encore sa MAC. Que fait-il ?',
+   o: ['Il crie sur le réseau local : « Qui a 192.168.1.1 ? » (message ARP en broadcast)', 'Il demande la MAC au serveur DNS', 'Il utilise directement la MAC du serveur web'], a: 0,
+   w: 'ARP envoie une trame à <b>FF:FF:FF:FF:FF:FF</b> (tout le monde). La box répond : « C\'est moi, ma MAC est B8:27:EB:00:00:01 ». Le PC la garde en mémoire.'},
+  {ph: 1, pos: 0, link: 1, t: 'Couche 2 · Liaison', x: 'Ajoute les <b>adresses MAC</b> pour la <b>première étape</b> du voyage (PC → box) :',
+   o: [`source ${A.pcMac} → destination ${A.boxLanMac} (la box)`, `source ${A.pcMac} → destination ${A.srvMac} (le serveur)`, `source ${A.pcMac} → destination FF:FF:FF:FF:FF:FF`], a: 0, add: [2],
+   w: 'Une adresse MAC ne sert que <b>sur le même réseau local</b> : elle désigne le <b>prochain équipement</b> (la box), pas le destinataire final. La MAC du serveur n\'est même pas connue de Léa !'},
+  {ph: 1, pos: 0, link: 1, t: 'Couche 1 · Physique', x: 'Sous quelle forme le paquet quitte-t-il enfin le PC ?',
+   o: ['Des bits (0 et 1) transformés en signal : électrique, lumière ou ondes Wi-Fi', 'Des lettres envoyées une par une', 'Des adresses IP écrites sur le câble'], a: 0, add: [1],
+   w: 'La couche physique transporte des <b>bits</b> sur un support : cuivre (électricité), fibre (lumière) ou air (Wi-Fi).'},
+  {ph: 2, pos: 1, link: 1, all: true, t: '📶 Arrivée à la box', x: 'La box reçoit la trame de Léa. Pour décider où l\'envoyer, jusqu\'à quelle couche la lit-elle ?',
+   o: ['Jusqu\'à la couche 3 (l\'adresse IP) : c\'est un routeur', 'Jusqu\'à la couche 7 (le contenu de la page)', 'Seulement la couche 1 (le signal)'], a: 0,
+   w: 'Un <b>routeur</b> ouvre l\'enveloppe MAC (couche 2), lit l\'IP (couche 3) et consulte sa <b>table de routage</b>. Il ne regarde pas la page web.'},
+  {ph: 2, pos: 1, link: 1, t: '📶 La box et le NAT', x: 'La box envoie le paquet vers Internet. Les adresses <b>192.168.x.x</b> sont privées : elles ne sont pas routées sur Internet. Quelle IP <b>source</b> écrit-elle ?',
+   o: ['203.0.113.45, son adresse publique (c\'est le NAT)', '192.168.1.23, celle de Léa', '192.0.2.80, celle du serveur'], a: 0, after: {pos: 1, link: 2, mask: ['macSrc', 'macDst']},
+   w: 'Le <b>NAT</b> remplace l\'IP privée de Léa par l\'IP publique de la box (et le port 51432 par 40001 pour retrouver à qui répondre). Le TTL passe aussi de 64 à 63 : un routeur a été franchi.'},
+  {ph: 2, pos: 1, link: 2, mask: ['macSrc', 'macDst'], t: '📶 Nouvelle trame côté Internet', x: 'La box fabrique une <b>nouvelle trame</b> pour le routeur du FAI. Quelles adresses MAC ?',
+   o: [`source ${A.boxWanMac} (box, côté Internet) → destination ${A.faiInMac} (routeur FAI)`, `source ${A.pcMac} (Léa) → destination ${A.srvMac} (serveur)`, `source ${A.boxLanMac} → destination ${A.dcInMac} (routeur datacenter)`], a: 0, after: {pos: 1, link: 2, mask: []},
+   w: 'À chaque routeur, la trame est <b>réécrite</b> : MAC source = l\'interface de sortie, MAC destination = le prochain équipement. La MAC de Léa ne quitte jamais la maison.'},
+  {ph: 2, pos: 2, link: 2, t: '🛰️ Routeur du FAI', x: 'Le routeur du FAI lit sa table de routage et retransmet. Qu\'est-ce qui change dans l\'<b>en-tête IP</b> ?',
+   o: ['Le TTL diminue de 1 ; les adresses IP ne changent pas', 'L\'IP de destination devient celle du prochain routeur', 'L\'IP source devient celle du routeur'], a: 0, after: {pos: 2, link: 3, mask: ['macSrc', 'macDst']},
+   w: 'Un routeur ne modifie pas les adresses IP (hors NAT) : il décrémente le <b>TTL</b>. Si le TTL tombe à 0, le paquet est détruit : c\'est ce qui évite qu\'un paquet tourne en boucle.'},
+  {ph: 2, pos: 2, link: 3, mask: ['macSrc', 'macDst'], t: '🛰️ Vers le datacenter', x: 'Le routeur du FAI prépare la trame pour le routeur du datacenter. Quelles adresses MAC ?',
+   o: [`source ${A.faiOutMac} (FAI, côté Internet) → destination ${A.dcInMac} (routeur datacenter)`, `source ${A.boxWanMac} (box) → destination ${A.dcInMac}`, `source ${A.faiOutMac} → destination ${A.srvMac} (serveur)`], a: 0, after: {pos: 2, link: 3, mask: []},
+   w: 'Encore une fois : MAC source = l\'interface de sortie du routeur, MAC destination = le <b>prochain</b> routeur (pas encore le serveur).'},
+  {ph: 2, pos: 3, link: 3, t: '🔒 Ce qui ne change jamais', x: 'Depuis le départ, malgré tous ces routeurs, quelle information est restée <b>identique</b> (hors NAT) ?',
+   o: ['L\'adresse IP de destination : 192.0.2.80', 'L\'adresse MAC de destination', 'Le TTL'], a: 0,
+   w: 'L\'<b>IP</b> est une adresse « de bout en bout ». Les <b>MAC</b> changent à chaque saut, le <b>TTL</b> diminue à chaque routeur.'},
+  {ph: 2, pos: 3, link: 3, t: '🏢 Dernier saut', x: 'Le routeur du datacenter voit que 192.0.2.80 est <b>branché directement</b> sur son réseau local. Quelle <b>MAC destination</b> écrit-il ?',
+   o: [`${A.srvMac} (le serveur)`, `${A.faiOutMac} (routeur FAI)`, 'FF:FF:FF:FF:FF:FF (tout le monde)'], a: 0, after: {pos: 4, link: 4, mask: []},
+   w: 'Cette fois, le destinataire final est sur le même réseau local : la MAC destination est enfin celle du <b>serveur</b> (trouvée grâce à ARP, comme pour la box).'},
+  {ph: 3, pos: 4, link: 4, t: '🖥️ Le serveur ouvre le paquet', x: 'Le serveur reçoit les bits. Dans quel ordre « déballe-t-il » les couches (désencapsulation) ?',
+   o: ['1 → 2 → 3 → 4 → 5 → 6 → 7', '7 → 6 → 5 → 4 → 3 → 2 → 1', '3 → 2 → 1 → 4 → 7'], a: 0,
+   w: 'Chaque couche lit et <b>retire son en-tête</b> avant de passer le contenu à la couche du dessus, jusqu\'à l\'application : « GET /jeux ».'},
+  {ph: 3, pos: 4, link: 4, t: '↩️ La réponse revient', x: 'Le serveur répond à Léa. Quels <b>ports</b> met-il dans le paquet de retour ?',
+   o: ['port source 443 → port destination 40001 (celui de la box, qui traduira en 51432)', 'port source 51432 → port destination 443', 'port source 40001 → port destination 80'], a: 0,
+   w: 'Source et destination sont <b>inversées</b>. La box retrouve grâce à sa table NAT que 40001 correspond au PC de Léa (port 51432) et lui transmet la page.'},
+  {ph: 4, pos: 4, link: 4, type: 'match', t: '🧰 Qui travaille à quelle couche ?', x: 'Associe chaque équipement ou programme à la <b>couche la plus haute</b> qu\'il utilise :',
+   rows: [['Câble réseau, répéteur', 1], ['Switch (commutateur)', 2], ['Routeur', 3], ['Navigateur web (HTTP)', 7]],
+   w: 'Câble/répéteur : <b>1</b> · Switch : <b>2</b> (il lit les MAC) · Routeur : <b>3</b> (il lit les IP) · Navigateur : <b>7</b>.'}
+];
+
+/* ------------------------------------------------------------------ moteur du jeu */
+const GS = {qi: 0, hearts: 3, combo: 0, errors: 0, xp: 0, first: {}, answered: false, started: false};
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function phaseStart(ph){ return QS.findIndex(q => q.ph === ph); }
+function hearts(){ $('#hearts').textContent = '♥'.repeat(GS.hearts) + '♡'.repeat(3 - GS.hearts); }
+const CHEERS = ['Bien joué !', 'Excellent !', 'Tu gères !', 'Le paquet avance !', 'Exact !'];
+const OOPS = ['Aïe… relis l\'explication.', 'Pas tout à fait !', 'Presque ! Regarde la bonne réponse.', 'Le TTL baisse… courage !'];
+function say(t){ const m = $('#mascot'); m.style.display = 'flex'; $('#bub').textContent = t; }
+function showQ(){
+  const q = QS[GS.qi]; GS.answered = false;
+  $('#qFb').textContent = ''; $('#qFb').className = 'feedback'; $('#qNext').style.display = 'none'; $('#mascot').style.display = 'none';
+  if (q.all) sc.layers = new Set([1, 2, 3, 4, 5, 6, 7]);
+  setScene(q.pos, q.link, q.mask);
+  $('#phase').textContent = `Étape ${q.ph + 1}/5 · ${PHASES[q.ph]}`;
+  $('#progBar').style.width = Math.round(GS.qi * 100 / QS.length) + '%';
+  $('#scoreTxt').textContent = `Série ×${GS.combo} · ${GS.xp} XP gagnés`;
+  hearts();
+  $('#qTitle').textContent = q.t; $('#qText').innerHTML = q.x;
+  const box = $('#qOpts'); box.innerHTML = '';
+  if (q.type === 'match'){
+    box.innerHTML = `<table class="mt" id="mt">${q.rows.map((r, i) => `<tr data-i="${i}"><td>${r[0]}</td><td><select><option value="">couche ?</option>${[7, 6, 5, 4, 3, 2, 1].map(n => `<option value="${n}">${n} · ${LAYER[n].n}</option>`).join('')}</select></td></tr>`).join('')}</table><button class="btn" id="mBtn">✔ Valider</button>`;
+    $('#mBtn').onclick = checkMatch;
+  } else {
+    shuffle(q.o.map((t, i) => ({t, i}))).forEach(o => {
+      const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = o.t; b.dataset.i = o.i; b.onclick = () => answer(+b.dataset.i, b); box.appendChild(b);
+    });
+  }
+}
+function afterAnswer(q, ok){
+  GS.answered = true;
+  if (q.add) q.add.forEach(n => sc.layers.add(n));
+  if (q.after) setScene(q.after.pos, q.after.link, q.after.mask); else renderScene();
+  const fb = $('#qFb'); fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = (ok ? '✔ ' : '✘ ') + (q.w || '');
+  say(ok ? CHEERS[Math.floor(Math.random() * CHEERS.length)] : OOPS[Math.floor(Math.random() * OOPS.length)]);
+  $('#progBar').style.width = Math.round((GS.qi + 1) * 100 / QS.length) + '%';
+  const last = GS.qi === QS.length - 1;
+  $('#qNext').textContent = last ? '🏁 Voir mon résultat' : 'Suivant ▶'; $('#qNext').style.display = '';
+  $('#scoreTxt').textContent = `Série ×${GS.combo} · ${GS.xp} XP gagnés`;
+}
+function reward(first, q){
+  if (first){
+    GS.combo++; const g = 15 + Math.min(GS.combo, 5) * 3; GS.xp += g; Kit.addXp(g); Kit.sfx('ok');
+  } else { GS.combo = 0; GS.errors++; GS.hearts--; Kit.sfx('bad'); const c = $('#qCard'); c.classList.remove('shake'); void c.offsetWidth; if (anim.on) c.classList.add('shake'); }
+  hearts();
+}
+function answer(i, btn){
+  if (GS.answered) return;
+  const q = QS[GS.qi], ok = i === q.a;
+  document.querySelectorAll('#qOpts .opt').forEach(b => { b.disabled = true; if (+b.dataset.i === q.a) b.classList.add('good'); });
+  if (!ok) btn.classList.add('wrong');
+  if (q.dns) GS.first['dns' + q.dns] = ok;
+  reward(ok, q); afterAnswer(q, ok);
+  if (GS.hearts <= 0) lost();
+}
+function checkMatch(){
+  if (GS.answered) return;
+  const q = QS[GS.qi]; let bad = 0;
+  document.querySelectorAll('#mt tr').forEach(tr => {
+    const r = q.rows[+tr.dataset.i], v = tr.querySelector('select').value; const ok = +v === r[1];
+    tr.className = ok ? 'ok' : 'bad'; if (!ok) bad++;
+    tr.querySelector('select').disabled = true;
+  });
+  $('#mBtn').style.display = 'none';
+  reward(!bad, q); afterAnswer(q, !bad);
+  if (bad) $('#qFb').innerHTML = '✘ ' + q.w;
+  if (GS.hearts <= 0) lost();
+}
+function lost(){
+  Kit.sfx('lost'); const q = QS[GS.qi];
+  Kit.overlay({title: '📉 Paquet perdu !', html: '<p>Le TTL a expiré : tu as perdu tes 3 vies sur cette étape. Le paquet repart du début de l\'étape.</p>',
+    buttons: [{label: '↺ Recommencer l\'étape', fn: () => { GS.hearts = 3; GS.combo = 0; if (q.ph <= 1) sc.layers = new Set(); GS.qi = phaseStart(q.ph); showQ(); }}]});
+}
+$('#qNext').onclick = () => {
+  Kit.sfx('click');
+  if (GS.hearts <= 0) return;
+  const prevPh = QS[GS.qi].ph;
+  if (GS.qi === QS.length - 1){ finish(); return; }
+  GS.qi++;
+  if (QS[GS.qi].ph !== prevPh){ GS.hearts = 3; Kit.toast(`🚩 Étape ${QS[GS.qi].ph + 1} : <b>${PHASES[QS[GS.qi].ph]}</b>`); }
+  showQ();
+};
+function finish(){
+  const stars = GS.errors === 0 ? 3 : (GS.errors <= 3 ? 2 : 1), bonus = 40 * stars;
+  Kit.addXp(bonus, 'bonus'); Kit.setBest('osi', Math.max(Kit.S.best.osi || 0, stars));
+  Kit.badge('osi'); if (stars === 3) Kit.badge('osi3');
+  if (GS.first.dns1 && GS.first.dns2) Kit.badge('dns');
+  if (Kit.S.best.m5) Kit.badge('both');
+  Kit.win({title: 'PAQUET LIVRÉ !', stars, sub: `Le paquet de Léa est arrivé sur le serveur après ${GS.errors} erreur${GS.errors > 1 ? 's' : ''}. ${stars === 3 ? 'Parcours parfait !' : 'Rejoue pour viser les 3 étoiles.'}`, xp: GS.xp + bonus,
+    buttons: [{label: '↺ Rejouer', fn: restart}, {label: '⬅ Retour au cours', sec: true, fn: () => { location.href = 'index.html'; }}]});
+}
+function restart(){ Object.assign(GS, {qi: 0, hearts: 3, combo: 0, errors: 0, xp: 0, first: {}, answered: false}); sc.layers = new Set(); sc.link = 1; showQ(); }
+
+Kit.overlay({title: '✉️ Le voyage du paquet', html: `<p>Léa ouvre <b>musique-et-jeux.ch</b> sur son PC. <b>Tu es le paquet !</b></p>
+  <p>Réponds aux questions pour construire ton enveloppe <b>couche par couche</b>, traverser la box et les routeurs, puis arriver jusqu'au serveur.</p>
+  <p>♥ Tu as <b>3 vies</b> par étape. Une bonne réponse du premier coup te rapporte de l'XP, et les séries rapportent encore plus !</p>`,
+  buttons: [{label: '🚀 C\'est parti !', fn: () => { GS.started = true; showQ(); }}]});
+renderScene();
+</script>
+</body>
+</html>

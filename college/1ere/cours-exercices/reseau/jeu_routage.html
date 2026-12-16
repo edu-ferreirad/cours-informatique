@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Routage - 1ère matu</title>
+<style>
+:root{--bg:#090000;--panel:rgba(20,0,5,.93);--acc:#ff6666;--txt:#ff9999;--dark:#880022;--ok:#5dffa8;--warn:#ffd166;--msg:#66d9ff;--bad:#ff4d6d}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:Arial,sans-serif;margin:0;padding:14px 10px 40px;overflow-x:hidden}
+canvas#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.5}
+.app{position:relative;z-index:5;max-width:1120px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+h1{margin:0;font-family:'Courier New',monospace;font-size:1.5rem;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 0 10px var(--acc),0 0 24px var(--dark)}
+.back{background:var(--panel);color:var(--txt);border:1px solid var(--dark);border-radius:8px;padding:7px 12px;text-decoration:none;font-size:.9rem}
+.back:hover{border-color:var(--acc);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:var(--panel);color:var(--txt);border:1px solid var(--dark);border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:bold;font-size:.95rem}
+.tab:hover{border-color:var(--acc)}
+.tab.on{background:var(--dark);color:#fff;border-color:var(--acc);box-shadow:0 0 12px rgba(255,102,102,.35)}
+section.pane{display:none}section.pane.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--acc);border-radius:8px;box-shadow:0 0 15px rgba(255,102,102,.2);padding:14px}
+.card h2{margin:0 0 8px;font-size:1.05rem;color:#fff;text-shadow:0 0 6px var(--acc)}
+.card h3{margin:12px 0 6px;font-size:.95rem;color:var(--txt)}
+p{line-height:1.45;margin:6px 0}b{color:#fff}
+.btn{background:var(--dark);color:#fff;border:1px solid var(--acc);border-radius:6px;padding:8px 14px;cursor:pointer;font-size:.95rem;font-weight:bold}
+.btn:hover:not(:disabled){background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}.btn.sec{background:transparent}
+.small-btn{background:var(--panel);color:var(--txt);border:1px solid var(--dark);border-radius:16px;padding:6px 12px;cursor:pointer;font-size:.85rem}
+.small-btn:hover{border-color:var(--acc);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:800px){.stages{grid-template-columns:repeat(2,1fr)}}
+.stage{background:var(--panel);border:1px solid var(--dark);border-radius:10px;padding:8px 6px;cursor:pointer;color:var(--txt);text-align:center;display:flex;flex-direction:column;gap:3px;font-family:inherit}
+.stage:hover{border-color:var(--acc);transform:translateY(-2px)}
+.stage.on{border-color:#fff;box-shadow:0 0 16px var(--acc);background:#2a000c}
+.stage .sn{font-family:'Courier New',monospace;font-size:.7rem;letter-spacing:1px;color:var(--warn)}
+.stage b{font-size:.92rem}.stage .ss{color:var(--warn);letter-spacing:3px}.stage .ss .off{color:#552233}
+svg.net{width:100%;height:auto;background:rgba(0,0,0,.35);border:1px solid var(--dark);border-radius:6px;display:block}
+svg .edge{stroke:var(--acc);stroke-width:2;opacity:.55}
+svg .edge.dead{stroke:#666;stroke-dasharray:5 5;opacity:.5}
+svg .edge.path{stroke:var(--warn);stroke-width:4.5;opacity:1}
+svg .edge.alt{stroke:var(--msg);stroke-width:3.5;opacity:.95}
+svg .node circle{fill:#1a0006;stroke:var(--acc);stroke-width:2.5;cursor:pointer}
+svg .node text{fill:#fff;font-size:11.5px;font-weight:bold;text-anchor:middle;pointer-events:none}
+svg.big .node text{font-size:13.5px}svg.big .plab text{font-size:12px}
+svg .node:hover circle{fill:#3a0010}
+svg .node.sel circle{stroke:#fff;stroke-width:3.5;filter:drop-shadow(0 0 6px #fff)}
+svg .node.src circle{fill:#0b4a2b;stroke:var(--ok)}svg .node.dst circle{fill:#08394d;stroke:var(--msg)}
+svg .node.here circle{fill:#4a3a00;stroke:var(--warn)}svg .node.lost circle{fill:#5a0014;stroke:var(--bad);stroke-width:4}
+svg .node.down circle{fill:#222;stroke:#777}svg .node.down text{fill:#999}svg .node text.x{fill:var(--bad);font-size:14px}
+svg .plab rect{fill:#090000;stroke:var(--warn);stroke-width:1}
+svg .plab text{fill:var(--warn);font-size:10px;font-weight:bold;text-anchor:middle}
+svg .grat{stroke:#552233;stroke-width:1;stroke-dasharray:2 6;opacity:.6}
+svg .pk circle{fill:var(--msg);stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 0 6px var(--msg))}
+table.rt{border-collapse:collapse;width:100%;margin:6px 0;font-size:.95rem}
+table.rt th{background:var(--dark);color:#fff;padding:6px 8px;border:1px solid var(--acc)}
+table.rt td{padding:5px 8px;border:1px solid #66001a;text-align:center;color:#ffd6d6}
+table.rt tr.new td{background:rgba(93,255,168,.18);color:var(--ok);font-weight:bold}
+table.rt tr.chg td{background:rgba(255,209,102,.18);color:var(--warn);font-weight:bold}
+table.rt tr.del td{background:rgba(255,77,109,.12);color:var(--bad);text-decoration:line-through}
+table.rt tr.hl td{outline:2px solid var(--msg);outline-offset:-2px}
+table.rt tr.ok td{background:rgba(93,255,168,.16)}table.rt tr.bad td{background:rgba(255,77,109,.16)}
+table.rt tr.lock td{background:rgba(255,255,255,.05);color:#aaa}
+table.rt td.msg{text-align:left;font-size:.82rem;min-width:120px}
+table.rt caption{caption-side:top;text-align:left;font-weight:bold;color:#fff;padding:2px 0 4px}
+select,input[type=number]{background:#000;color:#fff;border:1px solid var(--acc);border-radius:4px;padding:5px;font-size:.95rem;font-family:inherit}
+input[type=number]{width:64px}
+.minis{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.minis table.rt{width:auto;font-size:.8rem;margin:2px 0}.minis table.rt th,.minis table.rt td{padding:3px 7px}
+.legend{font-size:.8rem;color:#c88;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 8px}
+.feedback{min-height:1.4em;margin-top:8px;font-weight:bold}
+.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}.feedback.info{color:var(--warn)}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.dot{width:12px;height:12px;border-radius:50%;background:#44101c;border:1px solid var(--dark);cursor:pointer}
+.dot.on{background:var(--acc)}.dot.cur{outline:2px solid #fff}
+.say{background:rgba(255,255,255,.05);border-left:4px solid var(--warn);padding:8px 10px;border-radius:4px;margin:8px 0}
+.q{margin:12px 0;padding:10px;border:1px solid var(--dark);border-radius:6px}
+.q label{display:block;margin:5px 0;cursor:pointer}.q.okq{border-color:var(--ok)}.q.badq{border-color:var(--bad)}
+.expl{font-size:.88rem;margin-top:6px;color:var(--ok)}
+.quest{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--dark);border-radius:8px;margin:5px 0;font-size:.9rem}
+.quest.done{border-color:var(--ok);color:#fff;background:rgba(93,255,168,.08)}
+.quest .qx{margin-left:auto;color:var(--warn);font-weight:bold;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div class="app">
+  <div id="hud"></div>
+  <div class="top">
+    <h1>🌐 Mission Routage</h1>
+    <a class="back" href="index.html">⬅ Retour au cours réseau</a>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="guide">🎓 Tutoriel</button>
+    <button class="tab" data-tab="train">🎮 Missions</button>
+    <button class="tab" data-tab="world">💥 Mission finale</button>
+    <button class="tab" data-tab="quiz">❓ Quiz</button>
+  </nav>
+
+  <section class="pane on" id="pane-guide">
+    <div class="grid">
+      <div class="card">
+        <h2 id="gTitle"></h2>
+        <svg class="net" id="gSvg"></svg>
+        <div class="legend">Clique sur un routeur pour afficher sa table.
+          <i style="background:var(--ok)"></i>nouvelle ligne <i style="background:var(--warn)"></i>ligne modifiée <i style="background:var(--bad)"></i>ligne supprimée</div>
+        <div class="steps" id="gDots"></div>
+        <div class="row">
+          <button class="btn sec" id="gPrev">◀ Précédent</button>
+          <button class="btn" id="gNext">Suivant ▶</button>
+          <button class="btn sec" id="gReplay">↻ Rejouer</button>
+        </div>
+      </div>
+      <div class="card"><div id="gText"></div><div id="gTable"></div></div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-train">
+    <div class="stages" id="stages"></div>
+    <div class="grid">
+      <div class="card">
+        <h2 id="tTitle"></h2>
+        <svg class="net" id="tSvg"></svg>
+        <div class="legend" id="tLegend"></div>
+      </div>
+      <div class="card" id="tCard">
+        <div id="tBody"></div>
+        <div class="feedback" id="tFb" aria-live="polite"></div>
+        <div class="row" id="tBtns"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-world">
+    <div class="grid">
+      <div class="card">
+        <h2>Le réseau de la classe (20 routeurs)</h2>
+        <svg class="net big" id="wSvg"></svg>
+        <div class="legend">Clique sur un routeur pour voir sa table.
+          <i style="background:var(--ok)"></i>nouvelle ligne <i style="background:var(--warn)"></i>ligne modifiée</div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">🎯 Quêtes</h3>
+        <div id="wQuests"></div>
+        <div class="row">
+          <label>De <select id="wFrom"></select></label>
+          <label>vers <select id="wTo"></select></label>
+          <button class="btn" id="wSend">✉ Envoyer le message</button>
+        </div>
+        <div class="row">
+          <button class="btn sec" id="wToggle">💥 Panne du routeur sélectionné</button>
+          <button class="btn sec" id="wRepair">🔧 Tout réparer</button>
+        </div>
+        <div class="row"><span>Raccourcis :</span>
+          <button class="small-btn" id="wS1">① R1 tombe</button>
+          <button class="small-btn" id="wS2">② R12 tombe aussi</button>
+        </div>
+        <div class="feedback info" id="wFb" aria-live="polite"></div>
+        <div id="wInfo"></div>
+        <div id="wTable" style="max-height:340px;overflow:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-quiz">
+    <div class="card" style="max-width:820px;margin:0 auto">
+      <h2>Quiz : es-tu un pro du routage ?</h2>
+      <div id="quiz"></div>
+      <div class="row"><button class="btn" id="qCheck">Vérifier mes réponses</button><span id="qScore" class="feedback"></span></div>
+    </div>
+  </section>
+</div>
+
+<script src="jeu_commun.js"></script>
+<script>
+// ==== ENGINE ====
+const num = id => parseInt(id.slice(1), 10);
+function makeNet(nodes, edges){
+  const net = {nodes, edges, ids: nodes.map(n => n.id), pos: {}, adj: {}, port: {}, inv: {}};
+  nodes.forEach(n => { net.pos[n.id] = n; net.adj[n.id] = []; });
+  edges.forEach(([a, b]) => { net.adj[a].push(b); net.adj[b].push(a); });
+  net.ids.forEach(i => {
+    net.adj[i].sort((p, q) => num(p) - num(q));
+    net.port[i] = {}; net.inv[i] = {};
+    net.adj[i].forEach((m, k) => { net.port[i][m] = k + 1; net.inv[i][k + 1] = m; });
+  });
+  return net;
+}
+function neighbors(net, i, down){ return net.adj[i].filter(m => !down.has(m)); }
+// Convention du cours : un routeur relié physiquement = 0 saut
+function table0(net, down){
+  const T = {};
+  net.ids.forEach(i => {
+    if (down.has(i)) return;
+    const t = new Map();
+    neighbors(net, i, down).forEach(m => t.set(m, {line: net.port[i][m], hops: 0, via: m}));
+    T[i] = t;
+  });
+  return T;
+}
+function exchange(net, down, T){
+  const N = {}; let changed = false;
+  net.ids.forEach(i => { if (!down.has(i)) N[i] = new Map(T[i]); });
+  net.ids.forEach(i => {
+    if (down.has(i)) return;
+    neighbors(net, i, down).forEach(m => {
+      T[m].forEach((e, dest) => {
+        if (dest === i) return;
+        const h = e.hops + 1, cur = N[i].get(dest);
+        if (!cur || h < cur.hops){ N[i].set(dest, {line: net.port[i][m], hops: h, via: m}); changed = true; }
+      });
+    });
+  });
+  return {T: N, changed};
+}
+function converge(net, down){
+  const rounds = [table0(net, down)];
+  let cur = rounds[0];
+  for (let k = 0; k < net.ids.length + 2; k++){
+    const r = exchange(net, down, cur);
+    if (!r.changed) break;
+    rounds.push(r.T); cur = r.T;
+  }
+  return rounds;
+}
+function bfs(net, down, src){
+  const d = {[src]: 0}, q = [src];
+  while (q.length){
+    const u = q.shift();
+    neighbors(net, u, down).forEach(v => { if (!(v in d)){ d[v] = d[u] + 1; q.push(v); } });
+  }
+  return d;
+}
+// nombre de sauts = distance - 1 (routeurs traversés entre la source et la destination)
+function expected(net, down, X){
+  const dX = bfs(net, down, X), out = {};
+  net.ids.forEach(D => {
+    if (D === X) return;
+    if (down.has(D) || !(D in dX)){ out[D] = {has: false}; return; }
+    const lines = [];
+    neighbors(net, X, down).forEach(m => { if (bfs(net, down, m)[D] === dX[D] - 1) lines.push(net.port[X][m]); });
+    out[D] = {has: true, hops: dX[D] - 1, lines};
+  });
+  return out;
+}
+function expected2(net, X){
+  const out = {}, nb = net.adj[X];
+  net.ids.forEach(D => {
+    if (D === X) return;
+    if (nb.includes(D)){ out[D] = {has: true, hops: 0, lines: [net.port[X][D]], locked: true}; return; }
+    const lines = nb.filter(m => net.adj[m].includes(D)).map(m => net.port[X][m]);
+    out[D] = lines.length ? {has: true, hops: 1, lines} : {has: false};
+  });
+  return out;
+}
+function route(net, down, T, src, dst){
+  const path = [src]; let cur = src;
+  for (let k = 0; k <= net.ids.length; k++){
+    if (cur === dst) return {ok: true, path};
+    const e = T[cur] && T[cur].get(dst);
+    if (!e) return {ok: false, path, stuck: cur};
+    const nx = net.inv[cur][e.line];
+    if (!nx || down.has(nx)) return {ok: false, path, stuck: cur};
+    path.push(nx); cur = nx;
+  }
+  return {ok: false, path, stuck: cur};
+}
+function rng(seed){
+  let a = seed >>> 0;
+  return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function genNet(rand, n, W, H){
+  const names = Array.from({length: n}, (_, i) => 'R' + (i + 1));
+  for (let i = names.length - 1; i > 0; i--){ const j = Math.floor(rand() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
+  const nodes = names.map((id, i) => {
+    const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+    return {id, x: Math.round(W / 2 + (W * .36) * Math.cos(ang)), y: Math.round(H / 2 + (H * .36) * Math.sin(ang))};
+  });
+  nodes.sort((p, q) => num(p.id) - num(q.id));
+  const pairs = new Set(), edges = [];
+  const add = (a, b) => { const k = [a, b].sort().join('|'); if (!pairs.has(k)){ pairs.add(k); edges.push([a, b]); } };
+  const dropIdx = rand() < .35 ? Math.floor(rand() * n) : -1;
+  for (let i = 0; i < n; i++) if (i !== dropIdx) add(names[i], names[(i + 1) % n]);
+  const chords = n >= 7 ? 2 : 1 + (rand() < .5 ? 1 : 0);
+  let tries = 0, c = 0;
+  while (c < chords && tries++ < 60){
+    const i = Math.floor(rand() * n), step = 2 + Math.floor(rand() * (Math.floor(n / 2) - 1));
+    const j = (i + step) % n, k = [names[i], names[j]].sort().join('|');
+    if (!pairs.has(k)){ add(names[i], names[j]); c++; }
+  }
+  return makeNet(nodes, edges);
+}
+// ==== /ENGINE ====
+
+/* ------------------------------------------------------------------ outils */
+const $ = s => document.querySelector(s);
+const last = a => a[a.length - 1];
+const anim = Kit.anim;
+const wait = ms => new Promise(r => setTimeout(r, anim.on ? ms : Math.min(ms, 20)));
+const ekey = (a, b) => [a, b].sort().join('|');
+const sauts = n => `${n} saut${n > 1 ? 's' : ''}`;
+const starsHTML = n => [1, 2, 3].map(i => `<span class="${i <= n ? '' : 'off'}">★</span>`).join('');
+Kit.init({hud: '#hud'});
+
+function renderNet(svg, net, o){
+  o = o || {};
+  const W = o.w || 600, H = o.h || 340, down = o.down || new Set();
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let s = '';
+  if (o.graticule){
+    for (let x = 60; x < W; x += 80) s += `<line class="grat" x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
+    for (let y = 50; y < H; y += 60) s += `<line class="grat" x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+  }
+  net.edges.forEach(([a, b]) => {
+    const k = ekey(a, b), pa = net.pos[a], pb = net.pos[b];
+    const cls = ['edge', (down.has(a) || down.has(b)) ? 'dead' : '', o.pathEdges && o.pathEdges.has(k) ? 'path' : '', o.altEdges && o.altEdges.has(k) ? 'alt' : ''].join(' ');
+    s += `<line class="${cls}" x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}"/>`;
+  });
+  if (o.labelPorts && net.pos[o.labelPorts]){
+    const p = net.pos[o.labelPorts];
+    net.adj[o.labelPorts].forEach(m => {
+      const q = net.pos[m], t = .38, x = p.x + (q.x - p.x) * t, y = p.y + (q.y - p.y) * t;
+      s += `<g class="plab"><rect x="${x - 13}" y="${y - 8}" width="26" height="15" rx="4"/><text x="${x}" y="${y + 3}">L${net.port[o.labelPorts][m]}</text></g>`;
+    });
+  }
+  net.nodes.forEach(n => {
+    const cls = ['node', down.has(n.id) ? 'down' : '', o.sel === n.id ? 'sel' : '', (o.cls && o.cls[n.id]) || ''].join(' ');
+    s += `<g class="${cls}" data-id="${n.id}" transform="translate(${n.x},${n.y})"><circle r="${o.r || 17}"/><text y="4.5">${n.id}</text>${down.has(n.id) ? '<text class="x" y="-20">✖</text>' : ''}</g>`;
+  });
+  s += '<g class="pk"></g>';
+  svg.innerHTML = s;
+}
+function onNodeClick(svg, fn){ svg.addEventListener('click', e => { const g = e.target.closest('.node'); if (g) fn(g.dataset.id); }); }
+async function movePacket(svg, net, a, b, tok, getTok){
+  const pk = svg.querySelector('.pk'), pa = net.pos[a], pb = net.pos[b];
+  let c = pk.querySelector('circle');
+  if (!c){ c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 7); pk.appendChild(c); }
+  const dur = anim.on ? 650 : 0, t0 = performance.now();
+  await new Promise(res => {
+    const f = now => {
+      if (getTok() !== tok) return res();
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+      c.setAttribute('cx', pa.x + (pb.x - pa.x) * t); c.setAttribute('cy', pa.y + (pb.y - pa.y) * t);
+      t < 1 ? requestAnimationFrame(f) : res();
+    };
+    requestAnimationFrame(f);
+  });
+}
+function clearPacket(svg){ const pk = svg.querySelector('.pk'); if (pk) pk.innerHTML = ''; }
+function tableHTML(T, who, o){
+  o = o || {};
+  const rows = [], t = T && T[who];
+  const dests = t ? [...t.keys()].sort((a, b) => num(a) - num(b)) : [];
+  dests.forEach(d => {
+    const e = t.get(d), pe = o.prev && o.prev[who] && o.prev[who].get(d);
+    let cls = '';
+    if (o.prev && o.prev[who]){ if (!pe) cls = 'new'; else if (pe.hops !== e.hops || pe.line !== e.line) cls = 'chg'; }
+    if (o.hl === d) cls += ' hl';
+    rows.push(`<tr class="${cls}"><td>L${e.line}</td><td>${d}</td><td>${e.hops}</td></tr>`);
+  });
+  if (o.prev && o.prev[who]) [...o.prev[who].keys()].sort((a, b) => num(a) - num(b)).forEach(d => {
+    if (!t || !t.has(d)){ const pe = o.prev[who].get(d); rows.push(`<tr class="del"><td>L${pe.line}</td><td>${d}</td><td>${pe.hops}</td></tr>`); }
+  });
+  if (!rows.length) rows.push('<tr><td colspan="3" style="color:#c88">Aucune ligne : ce routeur ne connaît personne.</td></tr>');
+  return `<table class="rt"><caption>${o.caption || 'Table de routage de ' + who}</caption><tr><th>Ligne</th><th>Destinataire</th><th>Nombre de sauts</th></tr>${rows.join('')}</table>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  Kit.sfx('click');
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + b.dataset.tab));
+  if (b.dataset.tab === 'world') initWorld();
+  if (b.dataset.tab === 'train' && !PR.ex) newEx();
+});
+
+/* ================================================================== 1. TUTORIEL */
+const GNET = makeNet(
+  [{id:'R1',x:70,y:170},{id:'R2',x:190,y:60},{id:'R3',x:190,y:280},{id:'R4',x:330,y:60},{id:'R5',x:330,y:280},{id:'R6',x:460,y:170},{id:'R7',x:550,y:170}],
+  [['R1','R2'],['R1','R3'],['R2','R3'],['R2','R4'],['R3','R5'],['R4','R5'],['R4','R6'],['R5','R6'],['R6','R7']]);
+const G = {i: 0, sel: 'R1', tok: 0, steps: []};
+(function buildGuided(){
+  const none = new Set(), R = converge(GNET, none), nR = R.length - 1;
+  const down1 = new Set(['R2']), down2 = new Set(['R2', 'R6']);
+  const F1 = converge(GNET, down1), F2 = converge(GNET, down2);
+  const S = [];
+  S.push({title: 'Un réseau de routeurs', T: R[0], hide: true, html:
+    `<p>Voici un petit réseau. Chaque <b>routeur</b> (R1 à R7) peut <b>recevoir</b> et <b>envoyer</b> des messages.</p>
+     <p>Les routeurs sont reliés par des <b>lignes</b>. Chaque routeur numérote ses propres lignes (L1, L2, L3…).</p>
+     <p>Le <b>nombre de sauts</b> compte les routeurs qu'on traverse avant d'arriver. Un routeur <b>relié physiquement</b> au mien est à <b>0 saut</b>.</p>
+     <div class="say">Clique sur R1 : ses lignes apparaissent sur le schéma.</div>`});
+  S.push({title: 'Première table de routage', T: R[0], html:
+    `<p>Au départ, chaque routeur ne connaît que ses <b>voisins directs</b>. Il note, pour chacun : la <b>ligne</b>, le <b>destinataire</b> et le <b>nombre de sauts</b> (toujours <b>0</b> : ils sont reliés physiquement).</p>
+     <p>Clique sur d'autres routeurs pour voir leur table.</p>`});
+  S.push({title: 'Un message vers un routeur inconnu', T: R[0], html:
+    `<p>« En l'état, j'envoie ma photo à <b>R6</b> par la <b>Ligne 2</b>. Qu'est-ce qui se passe ? »</p>
+     <p id="gAns" class="say" style="display:none"></p>`,
+    act: async ctx => {
+      await ctx.send(['R1', 'R3']);
+      ctx.mark('R3', 'lost');
+      const a = $('#gAns'); a.style.display = 'block';
+      a.innerHTML = `<b>R3</b> reçoit le message, cherche <b>R6</b> dans sa table… et ne le trouve pas. Il ne sait pas où l'envoyer : le message est <b>perdu</b>.<br>Comment résoudre cela ?`;
+    }});
+  for (let k = 1; k <= nR; k++){
+    S.push({title: `Échange n°${k} : les routeurs s'envoient leurs tables`, T: R[k], html: null, act: async ctx => { await ctx.envelopes(); }});
+  }
+  S.push({title: 'Plus rien ne change : le réseau est stable', T: last(R), html:
+    `<p>Un nouvel échange n'apporte plus rien : chaque routeur connaît <b>tous les autres</b>, avec le nombre de sauts du chemin le plus court.</p>
+     <p>Il a fallu <b>${nR} échanges</b> : l'information a circulé de proche en proche jusqu'aux routeurs les plus éloignés. Ce principe s'appelle <b>RIP</b> (<i>Routing Information Protocol</i>).</p>`});
+  S.push({title: 'Envoyer un message : on lit les tables', T: last(R), html: `<p>R1 envoie sa photo à <b>R7</b>. À chaque routeur, on consulte la table.</p><div id="gSteps"></div>`,
+    act: async ctx => {
+      const r = route(GNET, none, last(R), 'R1', 'R7'), box = $('#gSteps');
+      for (let k = 0; k < r.path.length; k++){
+        const cur = r.path[k];
+        ctx.mark(cur, 'here');
+        if (cur === 'R7'){ box.insertAdjacentHTML('beforeend', `<p class="say"><b>R7</b> : c'est pour moi ! Message arrivé après <b>${sauts(r.path.length - 2)}</b> (R2, R4 et R6 traversés) ✔</p>`); break; }
+        const e = last(R)[cur].get('R7');
+        box.insertAdjacentHTML('beforeend', `<p><b>${cur}</b> consulte sa table : pour R7 → <b>Ligne ${e.line}</b>, ${sauts(e.hops)}.</p>`);
+        await wait(550);
+        if (G.tok !== ctx.tok) return;
+        await ctx.send([cur, r.path[k + 1]]);
+        ctx.mark(cur, '');
+      }
+    }});
+  S.push({title: 'Plusieurs chemins possibles ?', T: last(R), html:
+    `<p>De <b>R1</b> à <b>R7</b>, il y a <b>deux chemins de même longueur</b> (3 sauts) : par R2-R4-R6 (jaune) ou par R3-R5-R6 (bleu). Le routeur n'en garde qu'un dans sa table.</p>
+     <p>De <b>R1</b> à <b>R4</b> : <b>1 saut</b> en passant par R2, mais <b>2 sauts</b> en passant par R3 puis R5. Le routeur retient le chemin avec <b>le moins de sauts</b>.</p>
+     <div class="say">Pour déterminer le chemin le plus court : on compare le nombre de sauts.</div>`,
+    paths: [['R1','R2','R4','R6','R7'], ['R1','R3','R5','R6','R7']]});
+  S.push({title: 'Panne : R2 est attaqué (DDoS)', T: last(F1), down: down1, prev: last(R), html:
+    `<p>R2 ne répond plus : il est <b>déconnecté</b>. Ses voisins perdent la ligne vers lui, puis les routeurs <b>refont leurs échanges</b>.</p>
+     <p>Regarde la table de R1 : la ligne vers R2 disparaît, et les chemins qui passaient par R2 passent maintenant par R3 (Ligne 2). Par exemple, R4 est à <b>2 sauts</b> au lieu de 1.</p>
+     <div class="say">Le réseau a besoin de ${F1.length - 1} échanges pour se stabiliser à nouveau.</div>`});
+  S.push({title: 'Deuxième panne : R6 tombe aussi', T: last(F2), down: down2, prev: last(F1), html: `<p>Maintenant R6 tombe en panne à son tour. R7 n'est relié qu'à R6…</p><p id="gAns2" class="say" style="display:none"></p>`,
+    act: async ctx => {
+      ctx.mark('R7', 'dst'); ctx.mark('R1', 'src');
+      await wait(500);
+      const a = $('#gAns2'); a.style.display = 'block';
+      a.innerHTML = `La table de <b>R1</b> ne contient plus ni R6 ni R7. Le message de R1 vers R7 <b>ne peut pas partir</b> : aucun chemin n'existe. Le réseau est coupé en deux.<br>Une fois les lignes mises à jour, le film <b>ne peut pas passer</b> sur le réseau.`;
+    }});
+  S.push({title: 'À toi de jouer !', T: R[0], hide: true, hideTable: true, html:
+    `<p>Tu as vu comment une table de routage se remplit, échange après échange, et comment elle se met à jour après une panne.</p>
+     <p><button class="btn" id="gGo">🎮 Lancer les missions</button></p>`});
+  G.steps = S;
+})();
+
+function guidedRender(){
+  const st = G.steps[G.i], tok = ++G.tok, prevStep = G.steps[G.i - 1];
+  $('#gTitle').textContent = `Étape ${G.i + 1}/${G.steps.length} : ${st.title}`;
+  const down = st.down || new Set();
+  const o = {sel: G.sel, down, labelPorts: G.sel, cls: {}};
+  if (st.paths){
+    o.pathEdges = new Set(); o.altEdges = new Set();
+    for (let i = 0; i < 2; i++) for (let k = 0; k + 1 < st.paths[i].length; k++) (i ? o.altEdges : o.pathEdges).add(ekey(st.paths[i][k], st.paths[i][k + 1]));
+  }
+  const svg = $('#gSvg');
+  renderNet(svg, GNET, o);
+  G.mark = (id, cls) => { const g = svg.querySelector(`.node[data-id="${id}"]`); if (g){ g.classList.remove('here', 'lost', 'src', 'dst'); if (cls) g.classList.add(cls); } };
+  let html = st.html;
+  if (html === null){
+    const T = st.T, sel = G.sel, prevT = prevStep.T, ch = [];
+    if (T[sel]) T[sel].forEach((e, d) => { const pe = prevT[sel] && prevT[sel].get(d); if (!pe || pe.hops !== e.hops) ch.push([d, e]); });
+    const ex = ch[0];
+    html = `<p>Chaque routeur envoie sa table à ses voisins. À la réception, pour chaque destinataire annoncé : <b>j'ajoute 1 saut</b> et je note la <b>ligne</b> par laquelle l'information est arrivée. Je garde la route avec le moins de sauts.</p>`;
+    html += ex ? `<div class="say"><b>${sel}</b> reçoit de <b>${ex[1].via}</b> : « ${ex[0]} à ${sauts(ex[1].hops - 1)} ». ${sel} ajoute <b>${ex[0]}</b> : Ligne <b>${ex[1].line}</b>, ${ex[1].hops - 1} + 1 = <b>${sauts(ex[1].hops)}</b>.</div>`
+                : `<div class="say">Pour <b>${sel}</b>, ce tour n'apporte pas de nouvelle ligne. Clique sur un autre routeur pour voir ce qu'il apprend.</div>`;
+  }
+  $('#gText').innerHTML = html;
+  const goBtn = $('#gGo'); if (goBtn) goBtn.onclick = () => document.querySelector('.tab[data-tab="train"]').click();
+  const prevForDiff = (G.i > 1 && !st.hideTable && !st.hide) ? (st.prev || (prevStep && !prevStep.hide ? prevStep.T : null)) : null;
+  $('#gTable').innerHTML = st.hideTable || st.hide ? (st.hide && !st.hideTable ? `<p class="legend">Clique sur un routeur pour afficher sa table.</p>` : '') :
+    (down.has(G.sel) ? `<p class="say">${G.sel} est en panne : il n'a plus de table.</p>` : tableHTML(st.T, G.sel, {prev: prevForDiff}));
+  $('#gPrev').disabled = G.i === 0; $('#gNext').disabled = G.i === G.steps.length - 1;
+  $('#gDots').innerHTML = G.steps.map((_, k) => `<span class="dot ${k <= G.i ? 'on' : ''} ${k === G.i ? 'cur' : ''}" data-k="${k}" title="Étape ${k + 1}"></span>`).join('');
+  document.querySelectorAll('#gDots .dot').forEach(d => d.onclick = () => { G.i = +d.dataset.k; guidedRender(); });
+  if (G.i === G.steps.length - 1 && !Kit.S.badges.tuto){ Kit.addXp(20, 'tutoriel'); Kit.badge('tuto'); }
+  if (st.act){
+    const ctx = {tok,
+      mark: (id, c) => { if (G.tok === tok) G.mark(id, c); },
+      async send(path){ for (let k = 0; k + 1 < path.length; k++){ if (G.tok !== tok) return; await movePacket(svg, GNET, path[k], path[k + 1], tok, () => G.tok); } },
+      async envelopes(){
+        if (!anim.on) return;
+        const pk = svg.querySelector('.pk'), items = [];
+        GNET.edges.forEach(([a, b]) => { [[a, b], [b, a]].forEach(([u, v]) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 5); pk.appendChild(c); items.push({c, u, v}); }); });
+        const t0 = performance.now(), dur = 900;
+        await new Promise(res => { const f = now => { if (G.tok !== tok) return res(); const t = Math.min(1, (now - t0) / dur);
+          items.forEach(({c, u, v}) => { const pa = GNET.pos[u], pb = GNET.pos[v]; c.setAttribute('cx', pa.x + (pb.x - pa.x) * t); c.setAttribute('cy', pa.y + (pb.y - pa.y) * t); });
+          t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+        clearPacket(svg);
+      }};
+    st.act(ctx);
+  }
+}
+$('#gPrev').onclick = () => { if (G.i > 0){ G.i--; Kit.sfx('click'); guidedRender(); } };
+$('#gNext').onclick = () => { if (G.i < G.steps.length - 1){ G.i++; Kit.sfx('click'); guidedRender(); } };
+$('#gReplay').onclick = () => guidedRender();
+onNodeClick($('#gSvg'), id => { if (G.steps[G.i].hideTable) return; G.sel = id; Kit.sfx('click'); guidedRender(); });
+document.addEventListener('keydown', e => {
+  if (!$('#pane-guide').classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') $('#gNext').click();
+  if (e.key === 'ArrowLeft') $('#gPrev').click();
+});
+guidedRender();
+
+/* ================================================================== 2. MISSIONS */
+const PR = {level: 1, ex: null, errors: 0, hints: 0, sol: false, done: false};
+const MT = {1: 'Première table', 2: 'Un échange', 3: 'Table finale', 4: 'Panne !', 5: 'Suis le message'};
+function buildStages(){
+  $('#stages').innerHTML = [1, 2, 3, 4, 5].map(k => `<button class="stage ${k === PR.level ? 'on' : ''}" data-l="${k}"><span class="sn">MISSION ${k}</span><b>${MT[k]}</b><span class="ss">${starsHTML(Kit.S.best['m' + k] || 0)}</span></button>`).join('');
+  document.querySelectorAll('#stages .stage').forEach(b => b.onclick = () => { Kit.sfx('click'); PR.level = +b.dataset.l; newEx(); });
+}
+function genEx(level){
+  for (let att = 0; att < 300; att++){
+    const seed = Math.floor(Math.random() * 1e9), rand = rng(seed);
+    const n = level === 1 ? 6 : (rand() < .5 ? 6 : 7);
+    const net = genNet(rand, n, 480, 340), ids = net.ids, pick = () => ids[Math.floor(rand() * ids.length)];
+    const X = pick(), none = new Set();
+    if (level === 1){ if (net.adj[X].length >= 2) return {level, seed, net, X, down: none}; }
+    if (level === 2){
+      const e2 = expected2(net, X), d2 = Object.values(e2).filter(e => e.has && e.hops === 1).length;
+      if (d2 >= 1 && net.adj[X].length >= 2) return {level, seed, net, X, down: none};
+    }
+    if (level === 3){ if (Math.max(...Object.values(bfs(net, none, X))) >= 3) return {level, seed, net, X, down: none}; }
+    if (level === 4){
+      const Y = pick(); if (Y === X) continue;
+      const down = new Set([Y]), a = expected(net, none, X), b = expected(net, down, X);
+      let changed = 0;
+      Object.keys(a).forEach(D => { if (JSON.stringify([a[D].has, a[D].hops]) !== JSON.stringify([b[D].has, b[D].hops])) changed++; });
+      if (changed >= 2) return {level, seed, net, X, down, Y};
+    }
+    if (level === 5){
+      const D = pick(); if (D === X) continue;
+      if (bfs(net, none, X)[D] >= 3) return {level, seed, net, X, D, down: none};
+    }
+  }
+}
+function newEx(){ PR.ex = genEx(PR.level); PR.errors = 0; PR.hints = 0; PR.sol = false; PR.done = false; buildStages(); renderEx(); }
+function optLines(net, X){
+  return '<option value="">— (pas de route)</option>' + net.adj[X].map(m => `<option value="${net.port[X][m]}">Ligne ${net.port[X][m]}</option>`).join('');
+}
+const MISSION_TXT = {
+  1: 'Tu es le routeur {X}. Remplis ta <b>première table de routage</b> : pour chacune de tes lignes, indique le <b>voisin direct</b> et le <b>nombre de sauts</b> (rappel : un voisin relié physiquement est à 0 saut).',
+  2: '<b>Échange n°1.</b> Tes voisins t\'envoient leur table (destinataire et nombre de sauts). Pour chaque destinataire reçu, ajoute <b>1 saut</b> et note la <b>ligne</b> par laquelle l\'information est arrivée. Laisse « pas de route » les routeurs que tu ne connais pas encore.',
+  3: 'Après tous les échanges, chacun connaît tout le réseau. Remplis ta <b>table finale</b> : pour chaque destinataire, la <b>ligne</b> à utiliser et le <b>nombre de sauts</b> du chemin le plus court.'
+};
+function renderEx(){
+  const ex = PR.ex, svg = $('#tSvg');
+  $('#tFb').textContent = ''; $('#tFb').className = 'feedback';
+  $('#tTitle').textContent = `Mission ${ex.level} : ${MT[ex.level]} (tu es le routeur ${ex.X})`;
+  const o = {down: ex.down, sel: ex.X, labelPorts: ex.X, cls: {}, w: 480, h: 340};
+  if (ex.level === 5){ o.sel = null; o.labelPorts = null; o.cls[ex.X] = 'src'; o.cls[ex.D] = 'dst'; }
+  renderNet(svg, ex.net, o);
+  $('#tLegend').innerHTML = `Réseau #${ex.seed % 10000}. Les lignes de <b>${ex.X}</b> sont numérotées sur le schéma (L1, L2…).` + (ex.level === 4 ? ` <b>${ex.Y}</b> est en panne.` : '');
+  const net = ex.net, X = ex.X, none = new Set();
+  let body = '', btns = '';
+  if (ex.level === 1){
+    body = `<p>${MISSION_TXT[1].replace('{X}', X)}</p>
+      <table class="rt" id="form"><tr><th>Ligne</th><th>Destinataire</th><th>Nombre de sauts</th><th></th></tr>` +
+      net.adj[X].map((m, k) => `<tr data-line="${k + 1}"><td>L${k + 1}</td><td><select><option value="">?</option>${net.ids.filter(i => i !== X).map(i => `<option>${i}</option>`).join('')}</select></td><td><input type="number" min="0" max="9"></td><td class="msg"></td></tr>`).join('') + '</table>';
+  } else if (ex.level === 5){
+    ex.T = last(converge(net, none)); ex.path = [X]; ex.done = false;
+    body = `<p>Le routeur <b>${X}</b> envoie un message à <b>${ex.D}</b>. Suis-le : à chaque routeur, lis la table, puis <b>clique sur le routeur suivant</b> sur le schéma.</p><div id="pathInfo" class="say"></div><div id="pathTable"></div>`;
+  } else {
+    const exp = ex.level === 2 ? expected2(net, X) : expected(net, ex.down, X); ex.exp = exp;
+    if (ex.level === 2){
+      const R0 = table0(net, none);
+      body = `<p>${MISSION_TXT[2]}</p><h3>Tables reçues de tes voisins</h3><div class="minis">` +
+        net.adj[X].map(m => `<table class="rt"><caption>de ${m} (Ligne ${net.port[X][m]})</caption><tr><th>Dest.</th><th>Sauts</th></tr>${[...R0[m].keys()].sort((a, b) => num(a) - num(b)).map(d => `<tr><td>${d}</td><td>${R0[m].get(d).hops}</td></tr>`).join('')}</table>`).join('') + '</div>';
+    } else if (ex.level === 3){ body = `<p>${MISSION_TXT[3]}</p>`; }
+    else {
+      const To = last(converge(net, none));
+      body = `<p><b>Panne !</b> Le routeur <b>${ex.Y}</b> est attaqué (DDoS) et n'est plus connecté. Mets à jour ta table. Si un routeur n'est plus joignable, choisis « pas de route ».</p>` + tableHTML(To, X, {caption: `Ancienne table de ${X} (avant la panne)`});
+    }
+    const rows = net.ids.filter(i => i !== X).map(D => {
+      const e = exp[D];
+      if (ex.level === 2 && e.locked) return `<tr class="lock" data-dest="${D}"><td>${D}</td><td>L${e.lines[0]}</td><td>0</td><td class="msg">connu (voisin direct)</td></tr>`;
+      return `<tr data-dest="${D}"><td>${D}</td><td><select>${optLines(net, X)}</select></td><td><input type="number" min="0" max="12"></td><td class="msg"></td></tr>`;
+    }).join('');
+    body += `<table class="rt" id="form"><caption>Ta table de routage</caption><tr><th>Destinataire</th><th>Ligne</th><th>Sauts</th><th></th></tr>${rows}</table>`;
+  }
+  $('#tBody').innerHTML = body;
+  btns = ex.level === 5 ? `<button class="btn sec" id="tReset">↺ Recommencer</button><button class="btn" id="tNew">➕ Nouvelle mission</button>`
+    : `<button class="btn" id="tCheck">✔ Valider</button><button class="btn sec" id="tHint">💡 Indice (−)</button><button class="btn sec" id="tSol">👁 Solution (0 point)</button><button class="btn" id="tNew">➕ Nouvelle mission</button>`;
+  $('#tBtns').innerHTML = btns;
+  $('#tNew').onclick = newEx;
+  if (ex.level === 5){ $('#tReset').onclick = () => { PR.ex.path = [PR.ex.X]; PR.ex.done = false; renderPath(); }; renderPath(); }
+  else { $('#tCheck').onclick = checkEx; $('#tHint').onclick = hintEx; $('#tSol').onclick = solEx; }
+}
+function shake(){ const c = $('#tCard'); c.classList.remove('shake'); void c.offsetWidth; if (anim.on) c.classList.add('shake'); }
+function checkEx(){
+  const ex = PR.ex; let bad = 0;
+  if (PR.done) return;
+  if (ex.level === 1){
+    document.querySelectorAll('#form tr[data-line]').forEach(tr => {
+      const k = +tr.dataset.line, want = ex.net.inv[ex.X][k], d = tr.querySelector('select').value, h = tr.querySelector('input').value, msg = tr.querySelector('.msg');
+      let ok = d === want && h === '0', m = '';
+      if (!d || h === ''){ m = 'Complète la ligne.'; ok = false; }
+      else if (d !== want) m = 'Ce n\'est pas le voisin relié par cette ligne.';
+      else if (h !== '0') m = 'Un voisin relié physiquement est à 0 saut.';
+      tr.className = ok ? 'ok' : 'bad'; msg.textContent = ok ? '✔' : m; if (!ok) bad++;
+    });
+  } else {
+    document.querySelectorAll('#form tr[data-dest]').forEach(tr => {
+      if (tr.classList.contains('lock')) return;
+      const D = tr.dataset.dest, e = ex.exp[D], l = tr.querySelector('select').value, h = tr.querySelector('input').value, msg = tr.querySelector('.msg');
+      let ok = false, m = '';
+      if (!e.has){
+        ok = l === '' && h === '';
+        if (!ok) m = ex.level === 2 ? 'Ce routeur n\'est pas encore connu : aucune information reçue sur lui.' : (ex.level === 4 && D === ex.Y ? 'Ce routeur est en panne : il n\'est plus joignable.' : 'Plus aucun chemin ne mène à ce routeur.');
+      } else {
+        if (l === '' || h === '') m = 'Une route existe : complète la ligne et le nombre de sauts.';
+        else if (+h > e.hops) m = 'Il existe un chemin plus court.';
+        else if (+h < e.hops) m = 'Trop optimiste : compte les routeurs traversés.';
+        else if (!e.lines.includes(+l)) m = 'Le nombre de sauts est bon, mais cette ligne ne suit pas un chemin le plus court.';
+        else ok = true;
+      }
+      tr.className = ok ? 'ok' : 'bad'; msg.textContent = ok ? '✔' : m; if (!ok) bad++;
+    });
+  }
+  const fb = $('#tFb');
+  if (!bad) success();
+  else { PR.errors++; Kit.sfx('bad'); shake(); fb.className = 'feedback bad'; fb.textContent = `${bad} ligne${bad > 1 ? 's' : ''} à corriger.`; }
+}
+function success(){
+  const ex = PR.ex, L = ex.level, fb = $('#tFb');
+  PR.done = true; Kit.sfx('ok');
+  const chk = $('#tCheck'); if (chk) chk.disabled = true;
+  if (PR.sol){
+    fb.className = 'feedback info'; fb.textContent = '✔ Correct… mais la solution était affichée : pas de points cette fois. Lance une nouvelle mission !';
+    Kit.setStreak(0); return;
+  }
+  const stars = (PR.errors === 0 && PR.hints === 0) ? 3 : (PR.errors <= 1 && PR.hints <= 1) ? 2 : 1;
+  const gain = Math.round((30 + L * 20) * stars / 3) + (stars === 3 ? Math.min(Kit.S.streak, 4) * 5 : 0);
+  Kit.setBest('m' + L, stars); buildStages();
+  Kit.addXp(gain);
+  Kit.setStreak(stars === 3 ? Kit.S.streak + 1 : 0);
+  Kit.badge('win1'); if (stars === 3) Kit.badge('perfect'); if (Kit.S.streak >= 3) Kit.badge('streak3');
+  if (L === 4) Kit.badge('m4');
+  if (L === 5){ Kit.badge('m5'); if (Kit.S.badges.osi) Kit.badge('both'); }
+  fb.className = 'feedback ok'; fb.textContent = '🎉 Mission réussie !';
+  Kit.win({title: 'MISSION RÉUSSIE !', stars, sub: stars === 3 ? 'Sans faute, bravo !' : (stars === 2 ? 'Très bien, presque parfait !' : 'Réussi ! Retente pour décrocher 3 étoiles.'), xp: gain,
+    buttons: [L < 5 ? {label: 'Mission suivante ▶', fn: () => { PR.level = L + 1; newEx(); }} : {label: '💥 Mission finale ▶', fn: () => document.querySelector('.tab[data-tab="world"]').click()},
+              {label: 'Rejouer', sec: true, fn: newEx}]});
+}
+function hintEx(){
+  const ex = PR.ex, fb = $('#tFb'); fb.className = 'feedback info'; PR.hints++;
+  if (ex.level === 1){ fb.textContent = `Indice : regarde les lignes L1, L2… tracées autour de ${ex.X} sur le schéma, et le routeur au bout de chacune.`; return; }
+  const rows = [...document.querySelectorAll('#form tr[data-dest]:not(.lock)')];
+  const todo = rows.find(tr => { const D = tr.dataset.dest, e = ex.exp[D], l = tr.querySelector('select').value, h = tr.querySelector('input').value;
+    return e.has ? !(h !== '' && +h === e.hops && e.lines.includes(+l)) : (l !== '' || h !== ''); });
+  if (!todo){ fb.textContent = 'Tout est déjà correct : clique sur « Valider ».'; PR.hints--; return; }
+  const D = todo.dataset.dest, e = ex.exp[D], X = ex.X;
+  if (!e.has) fb.textContent = `Indice pour ${D} : cherche un chemin de ${X} jusqu'à ${D}${ex.level === 4 ? ' sans passer par le routeur en panne' : ' qui soit déjà connu après un seul échange'}. En existe-t-il un ?`;
+  else {
+    const path = [X]; let cur = X; const net = ex.net, dd = bfs(net, ex.down, D);
+    while (cur !== D){ const nx = neighbors(net, cur, ex.down).find(m => dd[m] === dd[cur] - 1); path.push(nx); cur = nx; if (path.length > 12) break; }
+    fb.textContent = `Indice pour ${D} : un chemin le plus court est ${ex.level === 2 ? path.slice(0, 3).join(' → ') : path.join(' → ')}. Compte les routeurs traversés (hors ${X} et ${D}) et repère la première ligne.`;
+  }
+}
+function solEx(){
+  const ex = PR.ex; PR.sol = true;
+  if (ex.level === 1) document.querySelectorAll('#form tr[data-line]').forEach(tr => { const k = +tr.dataset.line; tr.querySelector('select').value = ex.net.inv[ex.X][k]; tr.querySelector('input').value = 0; });
+  else document.querySelectorAll('#form tr[data-dest]:not(.lock)').forEach(tr => { const e = ex.exp[tr.dataset.dest]; tr.querySelector('select').value = e.has ? e.lines[0] : ''; tr.querySelector('input').value = e.has ? e.hops : ''; });
+  const fb = $('#tFb'); fb.className = 'feedback info'; fb.textContent = 'Voici la solution (une des lignes possibles quand plusieurs chemins sont aussi courts). Pas de points pour cette mission : essaie-en une nouvelle !';
+}
+function renderPath(){
+  const ex = PR.ex, svg = $('#tSvg'), here = last(ex.path), cls = {}; cls[ex.X] = 'src'; cls[ex.D] = 'dst';
+  ex.path.forEach(p => { if (p !== ex.X && p !== ex.D) cls[p] = 'here'; });
+  const pe = new Set(); for (let k = 0; k + 1 < ex.path.length; k++) pe.add(ekey(ex.path[k], ex.path[k + 1]));
+  renderNet(svg, ex.net, {down: ex.down, cls, pathEdges: pe, sel: ex.done ? null : here, w: 480, h: 340});
+  if (ex.done){
+    $('#pathInfo').innerHTML = `✔ Le message est arrivé à <b>${ex.D}</b> après <b>${sauts(ex.path.length - 2)}</b> : ${ex.path.join(' → ')}.`; $('#pathTable').innerHTML = '';
+  } else {
+    $('#pathInfo').innerHTML = `Le message est au routeur <b>${here}</b>. Quelle est la prochaine étape ?`;
+    $('#pathTable').innerHTML = tableHTML(ex.T, here, {hl: ex.D, caption: `Table de ${here} (ligne en bleu : destinataire ${ex.D})`});
+    $('#tFb').textContent = ''; $('#tFb').className = 'feedback';
+  }
+}
+onNodeClick($('#tSvg'), id => {
+  const ex = PR.ex; if (!ex || ex.level !== 5 || ex.done) return;
+  const here = last(ex.path), fb = $('#tFb');
+  if (id === here) return;
+  if (!ex.net.adj[here].includes(id)){ PR.errors++; Kit.sfx('bad'); shake(); fb.className = 'feedback bad'; fb.textContent = `${id} n'est pas relié à ${here} : choisis un voisin direct.`; return; }
+  const dd = bfs(ex.net, ex.down, ex.D);
+  if (dd[id] !== dd[here] - 1){ PR.errors++; Kit.sfx('bad'); shake(); const e = ex.T[here].get(ex.D); fb.className = 'feedback bad'; fb.textContent = `Pas par là : d'après la table de ${here}, pour ${ex.D} il faut prendre la Ligne ${e.line} (${sauts(e.hops)}).`; return; }
+  const e = ex.T[here].get(ex.D);
+  ex.path.push(id); Kit.sfx('ok');
+  renderPath();
+  if (id === ex.D){ ex.done = true; renderPath(); success(); }
+  else if (ex.net.port[here][id] !== e.line){ fb.className = 'feedback info'; fb.textContent = `Aussi correct : ${id} est sur un autre chemin de même longueur.`; }
+});
+
+/* ================================================================== 3. MISSION FINALE */
+const WN = makeNet(
+  [['R1',360,335],['R2',170,405],['R3',148,368],['R4',146,331],['R5',138,294],['R6',128,257],['R7',104,222],['R8',78,186],['R9',108,92],['R10',178,52],
+   ['R11',262,44],['R12',436,66],['R13',566,60],['R14',616,108],['R15',622,152],['R16',592,232],['R17',600,268],['R18',592,303],['R19',600,338],['R20',604,378]]
+   .map(([id, x, y]) => ({id, x, y})),
+  (() => { const e = []; for (let i = 1; i < 20; i++) e.push(['R' + i, 'R' + (i + 1)]); e.push(['R20', 'R1'], ['R1', 'R11'], ['R1', 'R12']); return e; })());
+const WD = {down: new Set(), sel: 'R1', prev: null, T: null, rounds: 0, init: false, path: null, cls: {}, tok: 0};
+const QUESTS = [
+  ['q1', 'Premier envoi : envoie un message d\'un routeur à un autre', 20],
+  ['q2', 'Plan B : fais tomber R1 puis envoie un message qui arrive quand même', 40],
+  ['q3', 'Réseau coupé : fais tomber R1 et R12, puis envoie un message d\'un morceau à l\'autre (il ne passera pas)', 60]
+];
+function renderQuests(){
+  $('#wQuests').innerHTML = QUESTS.map(([id, t, xp]) => `<div class="quest ${Kit.S.best[id] ? 'done' : ''}">${Kit.S.best[id] ? '✅' : '⬜'}<span>${t}</span><span class="qx">+${xp} XP</span></div>`).join('');
+}
+function questDone(id){
+  if (Kit.S.best[id]) return;
+  Kit.setBest(id, 1); const q = QUESTS.find(x => x[0] === id); Kit.addXp(q[2], 'quête'); Kit.sfx('win'); Kit.confetti(); renderQuests();
+  if (id === 'q3') Kit.badge('split');
+}
+function initWorld(){
+  if (!WD.init){
+    WD.init = true;
+    const opts = WN.ids.map(i => `<option>${i}</option>`).join('');
+    $('#wFrom').innerHTML = opts; $('#wTo').innerHTML = opts; $('#wFrom').value = 'R5'; $('#wTo').value = 'R17';
+    onNodeClick($('#wSvg'), id => { WD.sel = id; Kit.sfx('click'); worldRender(); });
+    $('#wToggle').onclick = () => { if (WD.down.has(WD.sel)) WD.down.delete(WD.sel); else WD.down.add(WD.sel); Kit.sfx('click'); worldRecompute(); };
+    $('#wRepair').onclick = () => { WD.down.clear(); worldRecompute(); };
+    $('#wS1').onclick = () => { WD.down.add('R1'); WD.sel = 'R2'; worldRecompute(); };
+    $('#wS2').onclick = () => { WD.down.add('R12'); worldRecompute(); };
+    $('#wSend').onclick = worldSend;
+    const R = converge(WN, WD.down); WD.T = last(R); WD.rounds = R.length - 1;
+    renderQuests(); worldRender();
+  }
+}
+function worldRecompute(){
+  const prev = WD.T, R = converge(WN, WD.down);
+  WD.T = last(R); WD.rounds = R.length - 1; WD.prev = prev; WD.path = null; WD.cls = {}; WD.tok++;
+  $('#wFb').textContent = ''; worldRender();
+}
+function components(down){ const seen = new Set(); let n = 0; WN.ids.forEach(i => { if (down.has(i) || seen.has(i)) return; n++; Object.keys(bfs(WN, down, i)).forEach(k => seen.add(k)); }); return n; }
+function worldRender(){
+  const down = WD.down, pe = new Set();
+  if (WD.path) for (let k = 0; k + 1 < WD.path.length; k++) pe.add(ekey(WD.path[k], WD.path[k + 1]));
+  renderNet($('#wSvg'), WN, {w: 700, h: 440, r: 16, down, sel: WD.sel, pathEdges: pe, cls: WD.cls, graticule: true, labelPorts: WD.sel});
+  const comps = components(down);
+  $('#wInfo').innerHTML = `<p class="legend">Routeurs en panne : ${down.size ? [...down].join(', ') : 'aucun'} · le réseau se stabilise en <b>${WD.rounds}</b> échanges · ${comps > 1 ? `<b style="color:var(--bad)">réseau coupé en ${comps} morceaux</b>` : 'réseau en un seul morceau'}</p>`;
+  $('#wToggle').textContent = WD.down.has(WD.sel) ? `🔧 Réparer ${WD.sel}` : `💥 Panne de ${WD.sel}`;
+  $('#wTable').innerHTML = down.has(WD.sel) ? `<p class="say">${WD.sel} est en panne : il n'a plus de table.</p>` : tableHTML(WD.T, WD.sel, {prev: WD.prev, caption: `Table de routage de ${WD.sel}`});
+}
+async function worldSend(){
+  const a = $('#wFrom').value, b = $('#wTo').value, fb = $('#wFb'), tok = ++WD.tok;
+  WD.cls = {}; WD.path = null; worldRender();
+  if (a === b){ fb.className = 'feedback info'; fb.textContent = 'Choisis deux routeurs différents.'; return; }
+  if (WD.down.has(a) || WD.down.has(b)){ Kit.sfx('bad'); fb.className = 'feedback bad'; fb.textContent = `${WD.down.has(a) ? a : b} est en panne : le message ne peut pas être envoyé.`; return; }
+  const r = route(WN, WD.down, WD.T, a, b);
+  WD.cls[a] = 'src'; WD.cls[b] = 'dst';
+  if (!r.ok){
+    Kit.sfx('lost'); fb.className = 'feedback bad'; fb.textContent = `${a} ne connaît aucune route vers ${b} : le message ne peut pas passer.`;
+    WD.cls[a] = 'lost'; worldRender();
+    const inA = Object.keys(bfs(WN, WD.down, a));
+    if (WD.down.has('R1') && WD.down.has('R12') && !inA.includes(b)) questDone('q3');
+    return;
+  }
+  fb.className = 'feedback info'; fb.textContent = 'Message en route…'; worldRender();
+  const svg = $('#wSvg');
+  for (let k = 0; k + 1 < r.path.length; k++){ if (WD.tok !== tok) return; await movePacket(svg, WN, r.path[k], r.path[k + 1], tok, () => WD.tok); }
+  if (WD.tok !== tok) return;
+  WD.path = r.path; worldRender(); Kit.sfx('ok');
+  fb.className = 'feedback ok'; fb.textContent = `✔ ${a} → ${b} : ${r.path.join(' → ')} (${sauts(Math.max(0, r.path.length - 2))}).`;
+  questDone('q1'); if (WD.down.has('R1')) questDone('q2');
+}
+
+/* ================================================================== 4. QUIZ */
+const QZ = [
+  {q: 'Combien de sauts pour joindre un routeur relié physiquement au mien ?', o: ['0 saut', '1 saut', '2 sauts'], a: 0, e: 'Un voisin direct est à 0 saut : aucun routeur n\'est traversé entre lui et moi.'},
+  {q: 'Que contient une ligne de table de routage ?', o: ['La ligne, le destinataire et le nombre de sauts', 'Le contenu du message à envoyer', 'La vitesse de connexion de chaque voisin'], a: 0, e: 'Chaque ligne indique par quelle ligne envoyer, vers quel destinataire, et à combien de sauts il se trouve.'},
+  {q: 'Un routeur reçoit un message pour un destinataire absent de sa table. Que se passe-t-il ?', o: ['Il le renvoie à tout le monde', 'Il ne sait pas où l\'envoyer : le message est perdu', 'Il invente un chemin au hasard'], a: 1, e: 'Sans ligne pour ce destinataire, le routeur ne sait pas vers où envoyer le message.'},
+  {q: 'Comment les routeurs apprennent-ils à joindre des routeurs éloignés ?', o: ['En s\'échangeant leurs tables de routage', 'L\'administrateur saisit tout à la main', 'En envoyant des messages au hasard jusqu\'à trouver'], a: 0, e: 'Avec RIP, chaque routeur envoie sa table à ses voisins, qui ajoutent 1 saut et gardent la meilleure route.'},
+  {q: 'Entre deux chemins possibles, quel chemin le routeur retient-il (métrique de RIP) ?', o: ['Celui qui a le moins de sauts', 'Celui qui passe par le plus de routeurs', 'Le premier trouvé, même s\'il est plus long'], a: 0, e: 'La métrique de RIP est le nombre de sauts : le chemin le plus court est retenu.'},
+  {q: 'Un routeur tombe en panne. Quelle suite est correcte ?', o: ['Les tables ne changent pas', 'Les voisins perdent la ligne, les échanges reprennent ; si plus aucun chemin n\'existe, le destinataire est injoignable', 'Le routeur en panne envoie sa nouvelle table'], a: 1, e: 'Les tables sont recalculées. Si le réseau est coupé en deux, un message ne peut plus passer d\'un morceau à l\'autre.'}
+];
+(function buildQuiz(){
+  $('#quiz').innerHTML = QZ.map((x, i) => `<div class="q" id="q${i}"><b>${i + 1}. ${x.q}</b>${x.o.map((t, k) => `<label><input type="radio" name="q${i}" value="${k}"> ${t}</label>`).join('')}<div class="expl" style="display:none"></div></div>`).join('');
+  $('#qCheck').onclick = () => {
+    let s = 0;
+    QZ.forEach((x, i) => {
+      const v = document.querySelector(`input[name=q${i}]:checked`), box = $('#q' + i), ex = box.querySelector('.expl');
+      const ok = v && +v.value === x.a; if (ok) s++;
+      box.className = 'q ' + (ok ? 'okq' : 'badq'); ex.style.display = 'block'; ex.textContent = (ok ? '✔ ' : v ? '✘ ' : '? ') + x.e;
+    });
+    $('#qScore').className = 'feedback ' + (s === QZ.length ? 'ok' : 'info'); $('#qScore').textContent = `Score : ${s}/${QZ.length}`;
+    const prevBest = Kit.S.best.quiz || 0;
+    if (s > prevBest){ Kit.addXp((s - prevBest) * 10, 'quiz'); Kit.setBest('quiz', s); }
+    if (s === QZ.length){ Kit.sfx('win'); Kit.confetti(); Kit.badge('quiz'); } else Kit.sfx(s >= 4 ? 'ok' : 'bad');
+  };
+})();
+</script>
+</body>
+</html>
