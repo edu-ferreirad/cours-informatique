@@ -1,0 +1,27 @@
+(function () {
+  var T = RV.T;
+  RV.add('securite', 'Société : sécurité et surveillance', '🛡️', '../1ere/cours-exercices/informatique-societe/', {
+    a: '26. Sécurité au quotidien _ mots de passe et hameçonnage.pdf', b: '28. Travail, automatisation et fracture numérique.pdf', c: '29. Surveillance et reconnaissance faciale.pdf',
+    d: '30. Démocratie numérique en Suisse _ l’e-ID.pdf', e: '31. Souveraineté numérique et cloud.pdf'
+  }, [
+    T('a', 3, 'Quel mot de passe est le meilleur ?', ['Une phrase de passe de plusieurs mots, unique pour chaque compte', '123456', 'Sa date de naissance'], 'Long plutôt que compliqué ; un gestionnaire de mots de passe aide à en avoir un par compte.'),
+    T('a', 4, 'En quoi consiste la double authentification ?', ['Un second élément s\'ajoute au mot de passe', 'Un mot de passe deux fois plus long', 'Avoir deux comptes'], 'Même si le mot de passe est volé, le compte reste protégé. À privilégier : application ou clé de sécurité plutôt que SMS.'),
+    T('a', 5, 'Quels sont les signes d\'un message d\'hameçonnage ?', ['Urgence, menace, fautes d\'orthographe, adresse bizarre, lien surprenant', 'Un message d\'un ami connu', 'Un français impeccable'], 'Par SMS, on parle de smishing ; par téléphone, de vishing.'),
+    T('a', 6, 'Que fait l\'ingénierie sociale ?', ['Manipule la personne plutôt que la machine', 'Casse un mot de passe par calcul', 'Installe un pare-feu'], 'Le pirate joue sur l\'urgence, l\'autorité et la confiance.'),
+    T('a', 7, 'Tu as cliqué et un programme s\'est installé. Quel est le premier geste ?', ['Couper : se déconnecter du réseau', 'Répondre au message', 'Éteindre l\'écran seulement'], 'Suite : changer les mots de passe depuis un appareil sûr, activer la double authentification, signaler.'),
+    T('a', 8, 'Pourquoi installer rapidement les mises à jour ?', ['Elles corrigent des failles', 'Elles changent le design', 'Elles libèrent de la mémoire'], 'Une sauvegarde sur un autre support protège aussi des pannes et des rançongiciels.'),
+    T('b', 3, 'Quelles tâches sont les plus faciles à automatiser ?', ['Les tâches répétitives', 'La créativité', 'Le jugement'], 'On automatise des tâches avant des métiers.'),
+    T('b', 4, 'Pourquoi les études donnent-elles 47 % (Oxford) et 9 % (OCDE) d\'emplois menacés ?', ['L\'une évalue des métiers entiers, l\'autre des tâches', 'L\'une des deux est truquée', 'Elles ne portent pas sur le même siècle'], 'Une prévision dépend de la méthode : toujours demander comment on a compté.'),
+    T('b', 7, 'Que recouvre la fracture numérique ?', ['Des inégalités d\'accès, de compétences et de services publics', 'Une panne d\'Internet', 'Un écran cassé'], 'Savoir utiliser un outil ne signifie pas savoir l\'utiliser de façon critique.'),
+    T('c', 4, 'Pourquoi le visage est-il une donnée sensible ?', ['On ne peut pas le changer', 'Il est public', 'Il est ordinaire'], 'Déverrouiller son téléphone, c\'est vérifier une personne, pas identifier des inconnus dans une foule.'),
+    T('c', 5, 'Que reproche-t-on à Clearview AI ?', ['D\'avoir collecté des milliards de photos de visages sans accord', 'D\'avoir vendu des téléphones', 'D\'avoir créé un réseau social'], 'Plusieurs autorités européennes de protection des données l\'ont sanctionnée.'),
+    T('c', 8, 'Quelle question relève de la « nécessité » dans le test de proportionnalité ?', ['Existe-t-il une mesure moins intrusive ?', 'Quel est l\'objectif ?', 'Combien cela coûte-t-il ?'], 'Les quatre étapes : but légitime, nécessité, adéquation, proportionnalité.'),
+    T('c', 6, 'Que prévoit en principe l\'AI Act pour la reconnaissance faciale en temps réel dans l\'espace public par la police ?', ['Elle est interdite, avec des exceptions étroites', 'Elle est libre', 'Elle est obligatoire'], 'En Suisse, les données biométriques qui identifient sont sensibles (nLPD).'),
+    T('d', 5, 'Quel a été le résultat de la votation sur l\'e-ID le 28 septembre 2025 ?', ['Oui à 50,39 %', 'Non à 50,39 %', 'Oui à 80 %'], 'Un résultat très serré, après un refus en 2021.'),
+    T('d', 4, 'Que s\'est-il passé en 2021 ?', ['Le peuple a refusé une première loi où l\'e-ID aurait été émise par des entreprises privées', 'Le peuple a accepté l\'e-ID', 'Aucune votation n\'a eu lieu'], 'En 2024, le Parlement adopte une nouvelle loi pour une e-ID étatique.'),
+    T('d', 3, 'Où les données de l\'e-ID sont-elles conservées ?', ['Sur ton téléphone, dans un portefeuille électronique (swiyu)', 'Chez une entreprise étrangère', 'Sur les réseaux sociaux'], 'Les données traitées à l\'émission sont stockées dans des centres de données en Suisse.'),
+    T('e', 3, 'Où se trouve vraiment le cloud ?', ['Dans des centres de données physiques, dans des pays précis', 'Dans le ciel', 'Nulle part'], 'Le droit du pays du fournisseur ou du serveur peut s\'appliquer.'),
+    T('e', 6, 'Que permet le CLOUD Act américain (2018) ?', ['Aux autorités américaines de demander des données à des entreprises américaines, même stockées hors des États-Unis', 'À la Suisse d\'accéder aux serveurs américains', 'À tout le monde d\'utiliser le cloud gratuitement'], 'Conflit possible entre lois : la localisation seule ne suffit pas à protéger.'),
+    T('e', 4, 'Que signifie la souveraineté numérique ?', ['Maîtriser ses données, ses outils et ses règles', 'Posséder son propre ordinateur', 'Interdire les services étrangers'], 'Savoir où sont les données, ne pas dépendre d\'un seul fournisseur, décider du cadre juridique.')
+  ]);
+})();

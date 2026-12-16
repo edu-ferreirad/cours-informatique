@@ -1,0 +1,29 @@
+(function () {
+  var T = RV.T;
+  RV.add('droit', 'Société : droit et éthique', '⚖️', '../1ere/cours-exercices/informatique-societe/', {
+    a: '12. Ethique, droit, propriété Intellectuelle.pdf', b: '12 bis. Éthique, droit, propriété intellectuelle (approfondissement).pdf',
+    c: '24. Cyberharcèlement, sexting et droit pénal suisse.pdf', d: '25. Licences libres et Creative Commons.pdf'
+  }, [
+    T('a', 3, 'Que vise la protection des données ?', ['Encadrer la collecte et le traitement d\'informations qui concernent ta personnalité', 'Interdire Internet', 'Rendre toutes les données publiques'], 'Objectif : pouvoir aller sur Internet sans traitement de données inutile ou non souhaité.'),
+    T('a', 5, 'Parmi ces droits, lequel te protège ?', ['Consulter, faire corriger ou supprimer les données qui te concernent', 'Vendre tes données à n\'importe qui', 'Choisir le prix des services'], 'Tu peux aussi exiger que tes informations ne soient pas transmises (avec des limites, voir la nLPD).'),
+    T('a', 6, 'Laquelle de ces données est sensible ?', ['La santé', 'Le prénom', 'L\'adresse e-mail'], 'Sensibles : religion, santé, intimité, biométrie, poursuites judiciaires. Ordinaires : nom, prénom, âge, adresse, e-mail.'),
+    T('a', 9, 'Tu utilises une image qui ne t\'appartient pas. Que dois-tu faire ?', ['Donner la source : citer « Google » ne suffit pas', 'Rien : Internet est libre', 'Écrire « Google » comme source'], 'Respecter le travail des autres : citer la vraie source.'),
+    T('b', 3, 'Depuis quand la nLPD est-elle en vigueur ?', ['Le 1er septembre 2023', 'Le 1er janvier 1992', 'Le 1er août 2024'], 'Elle remplace la loi de 1992 et est surveillée par le PFPDT.'),
+    T('b', 4, 'Que signifie le principe de proportionnalité ?', ['Collecter le minimum nécessaire, pas davantage', 'Collecter un maximum de données', 'Utiliser les données pour tout but'], 'Finalité : utiliser les données seulement pour le but annoncé.'),
+    T('b', 5, 'Quel droit permet de récupérer ses données dans un format courant ?', ['La remise ou transmission', 'La rectification', 'L\'opposition'], 'Autres droits : accès, rectification, effacement ou opposition.'),
+    T('b', 7, 'Qui peut être amendé (jusqu\'à 250 000 CHF) selon la nLPD ?', ['La personne responsable, pas seulement l\'entreprise', 'Seulement l\'entreprise', 'Seulement l\'État'], 'Les infractions sont poursuivies sur plainte, et seul un tribunal prononce l\'amende.'),
+    T('b', 8, 'Que décide le Tribunal fédéral pour Google Street View (2012) ?', ['Floutage manuel sur demande, anonymisation complète dans les lieux sensibles', 'Interdiction totale de Street View', 'Aucune règle'], 'Une anonymisation totale avant publication n\'est pas exigée : c\'est un compromis entre vie privée et innovation.'),
+    T('b', 9, 'Que dit l\'art. 26 OLT 3 sur le travail ?', ['La surveillance du comportement des travailleurs est interdite', 'Tout contrôle est permis', 'Seules les caméras sont interdites'], 'Des caméras de sécurité sont possibles si elles sont proportionnées, mais pas braquées en permanence sur les postes.'),
+    T('b', 10, 'En Suisse, quel acte lié au téléchargement est surtout illégal ?', ['Mettre à disposition (partager, upload)', 'Regarder en streaming', 'Télécharger pour son usage privé'], 'Exception importante : les logiciels.'),
+    T('b', 12, 'Pourquoi la Convention de Budapest reste-t-elle limitée ?', ['Tous les États n\'en font pas partie et les lois diffèrent d\'un pays à l\'autre', 'Elle est trop récente', 'Elle ne concerne que la Suisse'], 'La cybercriminalité n\'a pas de frontières, les tribunaux si.'),
+    T('c', 7, 'Face au cyberharcèlement, quel est le bon premier réflexe ?', ['Ne pas répondre et garder les preuves', 'Répondre par des insultes', 'Supprimer tous ses comptes'], 'Ensuite : bloquer, signaler, demander de l\'aide (police 117, Pro Juventute 147).'),
+    T('c', 5, 'Que dit le cours sur le sexting avant 16 ans ?', ['Produire, posséder ou diffuser de telles images est interdit', 'C\'est autorisé si les deux sont d\'accord', 'C\'est autorisé en privé'], 'Dès 16 ans, l\'échange est possible si tous deux consentent et si l\'image reste entre eux. Ne jamais retransmettre.'),
+    T('c', 8, 'Que doit faire un témoin de cyberharcèlement ?', ['Ne pas relayer, soutenir en privé, signaler', 'Liker pour montrer qu\'il a vu', 'Commenter publiquement'], 'Ceux qui relaient, rient ou se taisent font partie de la dynamique.'),
+    T('c', 4, 'Pirater le compte de quelqu\'un relève de quel délit ?', ['L\'accès indu (art. 143bis CP)', 'La diffamation', 'Le droit à l\'image'], 'Atteintes à l\'honneur : art. 173, 174 et 177 CP.'),
+    T('d', 5, 'Que signifie « BY » dans une licence Creative Commons ?', ['Attribution : citer l\'auteur', 'Pas d\'usage commercial', 'Pas de modification'], 'NC : pas d\'usage commercial. ND : pas de modification. SA : partage identique.'),
+    T('d', 6, 'Que permet CC BY-ND ?', ['Copier fidèlement l\'œuvre, sans la modifier', 'La modifier librement', 'La vendre sans citer l\'auteur'], 'ND = pas de modification : copie fidèle uniquement.'),
+    T('d', 7, 'Que signifie TASL pour citer une œuvre ?', ['Titre, Auteur, Source, Licence', 'Texte, Adresse, Site, Lien', 'Type, Année, Source, Langue'], 'Méthode recommandée par Creative Commons.'),
+    T('d', 3, 'Combien de temps dure en général la protection du droit d\'auteur ?', ['70 ans après le décès de l\'auteur', '10 ans', '50 ans après la publication'], 'Sauf exception, il faut une autorisation pour réutiliser une œuvre.'),
+    T('d', 8, 'Une licence CC déjà accordée peut-elle être retirée pour les copies existantes ?', ['Non, elle est irrévocable pour ces copies', 'Oui, à tout moment', 'Oui, après un an'], 'Tu peux placer tes créations sous licence libre, mais c\'est irréversible pour les copies existantes.')
+  ]);
+})();
