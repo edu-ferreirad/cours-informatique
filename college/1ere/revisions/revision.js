@@ -24,7 +24,12 @@
     ['securite', '🛡️', 'Société : sécurité et surveillance']
   ];
   var ALL = {emoji: '🎲', titre: 'Tout le cours', questions: []};
-  function lnk(q) { return encodeURI(q.f ? q._d.dir + q.f : q._d.pdf) + '#page=' + q.p; }
+  /* Racine du dossier 1ere/ : détectée dans l'adresse de la page, donc valable que revision/ soit dans 1ere/ ou à côté */
+  var BASE = (function () {
+    var p = window.location.pathname, i = p.indexOf('/1ere/');
+    return i >= 0 ? p.slice(0, i + 6) : '../1ere/';
+  })();
+  function lnk(q) { return BASE + encodeURI(q.f ? q._d.dir + q.f : q._d.pdf) + '#page=' + q.p; }
 
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
@@ -167,5 +172,6 @@
     var d = window.REVISION[k];
     d.questions.forEach(function (q) { q._d = d; ALL.questions.push(q); });
   });
+  var back = $('#back'); if (back) back.href = BASE + 'index.html';
   hud(); setAnim(S.anim); home();
 })();

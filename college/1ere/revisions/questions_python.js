@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T, VF = RV.VF;
-  RV.add('python', 'Python', '🐍', '../1ere/cours-exercices/python/', {
+  RV.add('python', 'Python', '🐍', 'cours-exercices/python/', {
     a: '10. Eléments de base de programmation - Python.pdf', b: '11. Structure conditionnelle-Python.pdf',
     c: '12. Structure conditionnelle multiple - Python.pdf', d: '13. Boucle-Python.pdf', e: '14. Fonction- Python.pdf',
     g: '14.1 Cours de débogage.pdf', h: '15.Turtle-Intro.pdf', i: '16. Python - Turtle-Formes.pdf', j: '17. Python - Turtle-Transformation.pdf'

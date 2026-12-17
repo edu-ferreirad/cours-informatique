@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('droit', 'Société : droit et éthique', '⚖️', '../1ere/cours-exercices/informatique-societe/', {
+  RV.add('droit', 'Société : droit et éthique', '⚖️', 'cours-exercices/informatique-societe/', {
     a: '12. Ethique, droit, propriété Intellectuelle.pdf', b: '12 bis. Éthique, droit, propriété intellectuelle (approfondissement).pdf',
     c: '24. Cyberharcèlement, sexting et droit pénal suisse.pdf', d: '25. Licences libres et Creative Commons.pdf'
   }, [

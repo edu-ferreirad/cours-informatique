@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('securite', 'Société : sécurité et surveillance', '🛡️', '../1ere/cours-exercices/informatique-societe/', {
+  RV.add('securite', 'Société : sécurité et surveillance', '🛡️', 'cours-exercices/informatique-societe/', {
     a: '26. Sécurité au quotidien _ mots de passe et hameçonnage.pdf', b: '28. Travail, automatisation et fracture numérique.pdf', c: '29. Surveillance et reconnaissance faciale.pdf',
     d: '30. Démocratie numérique en Suisse _ l’e-ID.pdf', e: '31. Souveraineté numérique et cloud.pdf'
   }, [

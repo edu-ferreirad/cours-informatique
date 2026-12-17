@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('donnees', 'Société : attention, données et IA', '📊', '../1ere/cours-exercices/informatique-societe/', {
+  RV.add('donnees', 'Société : attention, données et IA', '📊', 'cours-exercices/informatique-societe/', {
     a: '18. Désinformation et esprit critique.pdf', b: '21. Algorithmes, réseaux sociaux et économie de l’attention.pdf', c: '22. Intelligence artificielle _ biais, deepfakes et droit d’auteur.pdf',
     d: '23. Identité numérique et e-réputation.pdf', e: '27. Économie des données et géants du numérique.pdf', f: '32. Jeux vidéo, loot boxes et jeux d’argent.pdf'
   }, [

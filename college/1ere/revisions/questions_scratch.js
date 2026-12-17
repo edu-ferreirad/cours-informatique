@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('scratch', 'Scratch', '🧩', '../1ere/cours-exercices/scratch/', {
+  RV.add('scratch', 'Scratch', '🧩', 'cours-exercices/scratch/', {
     a: '8. Eléments de base de programmation - Scratch.pdf', b: '9. Structure conditionnelle-Scratch.pdf',
     c: '10. Structure conditionnelle multiple - Scratch.pdf', d: '14. Boucle-Scratch.pdf', e: '15. Fonction- Scratch.pdf'
   }, [

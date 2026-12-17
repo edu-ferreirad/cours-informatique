@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('ecologie', 'Société : écologie et ressources', '🌱', '../1ere/cours-exercices/informatique-societe/', {
+  RV.add('ecologie', 'Société : écologie et ressources', '🌱', 'cours-exercices/informatique-societe/', {
     a: '16. Stockage et société.pdf', b: '17. Écologie numérique.pdf', c: '19. Obsolescence programmée et droit à la réparation.pdf', d: '20. Matières premières et géopolitique du numérique.pdf'
   }, [
     T('a', 5, 'Combien de kilo-octets compte 1 mégaoctet (convention du cours) ?', ['1 000', '100', '1 000 000'], 'Ko, Mo, Go, To, Po, Eo, Zo, Yo : chaque unité vaut 1 000 fois la précédente.'),

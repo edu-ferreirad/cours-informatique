@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('base', 'Hardware, classification, types', '💾', '../1ere/cours-exercices/base/', {
+  RV.add('base', 'Hardware, classification, types', '💾', 'cours-exercices/base/', {
     a: '2.1 Cours hardware.pdf', b: '3.1. Cours sur la classification.pdf', c: 'typage et couleurs.pdf'
   }, [
     T('a', 5, 'Parmi ces éléments, lequel est un périphérique d\'entrée ?', ['Le clavier', 'L\'écran', 'Le haut-parleur'], 'Entrées : clavier, souris. Sorties : écran, haut-parleurs.'),

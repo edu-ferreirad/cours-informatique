@@ -4,7 +4,7 @@ window.REVISION = window.REVISION || {};
 window.REVISION.reseau = {
   titre: 'Réseau',
   emoji: '🌐',
-  pdf: '../1ere/cours-exercices/reseau/28_Introduction_aux_reseaux.pdf',
+  pdf: 'cours-exercices/reseau/28_Introduction_aux_reseaux.pdf',
   questions: [
     {q: 'Dans une distribution centralisée, comment les machines communiquent-elles ?',
      o: ['Toutes passent par un point central', 'Chaque machine est reliée directement à toutes les autres', 'Les messages circulent au hasard, sans aucune règle'], a: 0,

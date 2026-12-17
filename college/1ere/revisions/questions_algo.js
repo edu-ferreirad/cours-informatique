@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('algo', 'Algorithmique et encodage', '🧠', '../1ere/cours-exercices/algorithmique/', {
+  RV.add('algo', 'Algorithmique et encodage', '🧠', 'cours-exercices/algorithmique/', {
     a: '5. Elément d\'algorithimique-débranchée.pdf', b: '6. Ordinogramme-pseudo code.pdf', c: '7. Variables-Encodage.pdf'
   }, [
     T('a', 3, 'Qu\'est-ce qu\'un algorithme ?', ['Une méthode pour résoudre un problème en un nombre fini d\'étapes non ambiguës', 'Un programme écrit en Python', 'Un composant de l\'ordinateur'], 'Exemples du cours : recette de cuisine, partition de musique, manuel de montage.'),

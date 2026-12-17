@@ -1,6 +1,6 @@
 (function () {
   var T = RV.T;
-  RV.add('crypto', 'Cryptologie', '🔐', '../1ere/cours-exercices/informatique-societe/', {
+  RV.add('crypto', 'Cryptologie', '🔐', 'cours-exercices/informatique-societe/', {
     a: '4.1. Cours de cryptologie.pdf', b: '4.2 Cours de crytoanalyse.pdf'
   }, [
     T('a', 3, 'Quelles sont les deux branches de la cryptologie ?', ['La cryptographie et la cryptanalyse', 'Le chiffrement seul', 'Le hachage et la compression'], 'Cryptographie : protéger l\'information. Cryptanalyse : essayer de casser la protection.'),
