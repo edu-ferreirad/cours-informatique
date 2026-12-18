@@ -1,1 +1,98 @@
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision - 2ème matu</title>
+<style>
+  :root{--hv:#a01028;--bg:#090000;--txt:#e07878;--wh:#fff;--ac:#cc3333;--dk:#6b0014;--pn:rgba(20,0,5,.92)}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:Arial,sans-serif;margin:0;padding:18px 12px 50px;line-height:1.45}
+  #matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.35;pointer-events:none}
+  .wrap{position:relative;z-index:2;max-width:860px;margin:0 auto}
+  h1{color:var(--wh);text-align:center;text-shadow:0 0 10px var(--ac),0 0 20px var(--dk);margin:6px 0 10px}
+  h2{color:var(--wh);margin:.2em 0 .4em}
+  .nav{text-align:center;margin-bottom:12px}
+  .back{display:inline-block;padding:9px 18px;background:var(--dk);color:#fff;text-decoration:none;border-radius:6px;border:1px solid var(--ac)}
+  .back:hover,.back:focus{background:var(--hv)}
+  .hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--pn);border:1px solid var(--ac);border-radius:10px;padding:8px 12px;margin-bottom:14px}
+  .hud .av{font-size:2rem;line-height:1}
+  .hud .hm{flex:1;min-width:170px}
+  .hud .rk{color:#fff;font-weight:bold}
+  .xpbar{height:9px;background:#33000d;border:1px solid var(--dk);border-radius:6px;overflow:hidden;margin:3px 0}
+  .xpbar i{display:block;height:100%;background:linear-gradient(90deg,#cc3333,#ffd166);transition:width .6s}
+  .hud small{font-size:.78rem}
+  .chip{background:#1a0006;color:var(--txt);border:1px solid var(--dk);border-radius:16px;padding:6px 11px;cursor:pointer;font-size:.85rem}
+  .chip:hover,.chip:focus{border-color:var(--ac);color:#fff}
+  .panel,#app{background:var(--pn);border:1px solid var(--ac);border-radius:10px;padding:16px 18px;box-shadow:0 0 15px rgba(204,51,51,.25)}
+  .sub{margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .card{background:#1a0006;border:1px solid var(--dk);border-radius:10px;padding:14px;color:var(--txt);text-align:left;font:inherit;display:flex;flex-direction:column;gap:4px}
+  button.card{cursor:pointer}
+  button.card:hover,button.card:focus{border-color:var(--ac);box-shadow:0 0 12px var(--ac);color:#fff}
+  .card b{color:#fff}.card .em{font-size:1.8rem}.card small{opacity:.9}
+  .card.off{opacity:.45}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem}
+  .link{background:none;border:none;color:var(--txt);cursor:pointer;text-decoration:underline;font:inherit}
+  .prog{height:6px;background:#33000d;border-radius:4px;margin:8px 0 14px;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--ac);transition:width .4s}
+  .q h2{font-size:1.2rem}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#1a0006;color:#ffd6d6;border:1px solid var(--dk);border-radius:8px;padding:11px 12px;font:inherit;cursor:pointer}
+  .opt:hover:not(:disabled),.opt:focus{border-color:var(--ac);background:#2a000d;color:#fff}
+  .opt .key{background:var(--dk);color:#fff;border-radius:5px;min-width:24px;text-align:center;font-weight:bold}
+  .opt:disabled{cursor:default}
+  .opt.right{border-color:#6fe08a;background:rgba(40,120,60,.3);color:#fff}
+  .opt.wrong{border-color:#ff4d4d;background:rgba(160,20,40,.4);color:#fff}
+  .fb{min-height:1.4em;padding:0;margin-top:6px}
+  .fb.ok,.fb.ko{padding:10px 12px;border-radius:8px;margin:8px 0;color:#fff}
+  .fb.ok{background:rgba(40,120,60,.3);border:1px solid #6fe08a}
+  .fb.ko{background:rgba(160,20,40,.35);border:1px solid #ff4d4d}
+  .fb a{color:#ffd166}
+  .ref{display:inline-block;margin-top:4px;color:#ffd166;font-size:.9rem}
+  a.ref:hover,a.ref:focus{color:#fff}
+  .go{background:var(--dk);color:#fff;border:1px solid var(--ac);border-radius:8px;padding:10px 18px;cursor:pointer;font-weight:bold;font-size:1rem}
+  .go:hover,.go:focus{background:var(--hv)}
+  .go.sec{background:transparent}
+  .kb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .res{text-align:center}
+  .stars{font-size:2.6rem;letter-spacing:6px}.stars .on{color:#ffd166;text-shadow:0 0 12px #ffd166}.stars .offs{color:#552233}
+  .big{font-size:1.5rem;color:#fff;margin:.2em 0}
+  .res .kb{justify-content:center}
+  .miss{text-align:left;padding-left:20px}.miss li{margin-bottom:10px}.miss a{color:#ffd166}.miss .ref{color:#ffd166}
+  .res h3{color:#fff;text-align:left}
+  .ov{position:fixed;inset:0;background:rgba(9,0,5,.85);z-index:9000;display:flex;align-items:center;justify-content:center;padding:14px}
+  .box{background:#1a0006;border:2px solid var(--ac);border-radius:14px;padding:20px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+  .box h2{margin-top:0}
+  .bl{display:grid;gap:6px}
+  .bl div{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1px solid #66001a;border-radius:8px;opacity:.5}
+  .bl div.got{border-color:#ffd166;color:#fff;opacity:1}
+  .bl span:first-child{font-size:1.6rem}
+  #toast{position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+  #toast div{background:#1a0006;border:2px solid #ffd166;color:#fff;border-radius:10px;padding:10px 14px;max-width:290px}
+  .shake{animation:shk .4s}
+  @keyframes shk{0%,100%{transform:none}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+  body.noanim *{animation:none!important;transition:none!important}
+  body.noanim #matrix{display:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="wrap">
+  <h1>🎮 Révision - 2ème matu</h1>
+  <p class="nav"><a class="back" id="back" href="../2eme/index.html">⬅ Retour à la 2ème matu</a></p>
+  <div id="hud" class="hud"></div>
+  <div id="app"></div>
+</div>
+<div id="toast" aria-live="polite"></div>
+<script>window.RV_CFG={key:'revision_2m_v1',root:'2eme',matrix:'#cc3333',fade:'rgba(7,0,0,0.08)'};</script>
+<script src="cours_liens.js"></script>
+<script src="questions_base.js"></script>
+<script src="questions_algo2.js"></script>
+<script src="questions_secu2.js"></script>
+<script src="questions_bdd.js"></script>
+<script src="questions_societe2.js"></script>
+<script src="revision.js"></script>
+</body>
+</html>

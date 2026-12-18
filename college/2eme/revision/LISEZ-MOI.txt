@@ -1,0 +1,18 @@
+RÉVISION EN MODE JEU - 2ème matu
+
+À déposer dans le site : 2eme/revision/  (la page s'ouvre avec 2eme/revision/revision.html)
+
+Contenu : 70 questions sur les cours C02 à C07, C09 à C18, C20 et C21 (algorithmique, sécurité, bases de données, données et société).
+Les réponses renvoient vers le PDF du cours, à la bonne diapo (dossier 2eme/cours-exercices/).
+
+Fichiers
+- revision.html          la page
+- revision.js            le moteur du jeu (XP, rangs, badges, séries)
+- cours_liens.js         le chemin du PDF de chaque chapitre (à modifier si un PDF est renommé)
+- questions_*.js         les questions, un fichier par thème
+
+Ajouter une question : copier une ligne T(...) dans le fichier du thème.
+  T('code chapitre', numéro de diapo, 'Question ?', ['Bonne réponse', 'Fausse 1', 'Fausse 2'], 'Explication.')
+La bonne réponse est toujours écrite en premier : le jeu mélange l'ordre à l'affichage.
+
+La progression de chaque élève est enregistrée dans son navigateur, sans lien avec un compte.
