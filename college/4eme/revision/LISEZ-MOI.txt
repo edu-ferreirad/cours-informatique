@@ -1,0 +1,23 @@
+RÉVISION EN MODE JEU - 4ème OC (Option Complémentaire)
+
+À déposer dans le site : 4eme/revision/
+Point d'entrée : 4eme/revision/index.html (deux boutons : Jeux vidéo et Serious game)
+- 4eme/revision/jeux-video.html     (48 questions : boucle de jeu et projet, Canvas, Pygame, Blender → Godot)
+- 4eme/revision/serious-game.html   (47 questions : droit numérique, terminal et Linux, sécurité et investigation)
+Une XP séparée pour chacune des deux révisions.
+
+Les réponses renvoient vers les PDF de 4eme/jeux-video/ et 4eme/serious-game/, à la bonne page.
+Les boutons « Retour » mènent à l'index du module (et celui de l'accueil de révision à 4eme/index.html).
+Pour y accéder depuis le site, ajouter un lien vers revision/index.html dans 4eme/index.html.
+
+Fichiers
+- index.html             l'accueil de la révision (deux boutons)
+- jeux-video.html, serious-game.html   les deux pages de révision
+- revision.js            le moteur du jeu (XP, rangs, badges, séries)
+- questions_base.js      aide commune aux fichiers de questions
+- questions_jv_*.js      questions Jeux vidéo (un fichier par thème)
+- questions_sg_*.js      questions Serious game (un fichier par thème)
+
+Ajouter une question : copier une ligne T(...) dans le fichier du thème.
+  T("code du fichier", numéro de page, "Question ?", ["Bonne réponse", "Fausse 1", "Fausse 2"], "Explication.")
+La bonne réponse est toujours écrite en premier : le jeu mélange l'ordre à l'affichage.
