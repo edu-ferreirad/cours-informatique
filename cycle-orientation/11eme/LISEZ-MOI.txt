@@ -1,0 +1,30 @@
+RÉVISION EN MODE JEU - 11ème
+
+À déposer dans le site : 11eme/revision/   (la page s'ouvre avec 11eme/revision/revision.html)
+Pour y accéder depuis le site, ajouter un lien vers revision/revision.html dans 11eme/index.html.
+
+Contenu : 97 questions sur les cours de 11ème, en 9 thèmes
+- Le CV (12) : contenu, forme, ordre chronologique, langues, informatique
+- La lettre de motivation (10) : structure, concerne, corps du texte, conclusion, signature, annexes
+- Sécurité, recherche et vie privée (16) : prévention de base, recherche sur Internet, protection des données (dont sexting)
+- Algorithmique et Scratch (6)
+- Traitement d'images - Gimp (9)
+- LEGO - BrickLink Studio (8)
+- Rappels : ordinateur et LibreOffice (5)
+- Tableur (18) : cellules, valeurs, formules, listes, références, autre feuille
+- Présentation (13) : volets, sections, diapositives, transitions et animations
+Chaque réponse renvoie vers le PDF du cours (dossier 11eme/), à la bonne page.
+
+Liens vers les PDF : la page repère elle-même où se trouve le dossier du niveau dans son adresse. Elle fonctionne donc que le dossier revision/ soit placé dans 11eme/ ou à côté.
+
+Fichiers
+- revision.html          la page
+- revision.js            le moteur du jeu (XP, rangs, badges, séries)
+- questions_base.js      aide commune aux fichiers de questions
+- questions_*11.js       les questions, un fichier par thème
+
+Ajouter une question : copier une ligne T(...) dans le fichier du thème.
+  T("code du fichier", numéro de page, "Question ?", ["Bonne réponse", "Fausse 1", "Fausse 2"], "Explication.")
+La bonne réponse est toujours écrite en premier : le jeu mélange l'ordre à l'affichage.
+
+Les examens de 11ème sont des travaux pratiques ou une recherche de réponses sur Internet : les questions ne les recopient pas. Les questions d'examen écrites dans les diapositives (par exemple sur la propriété intellectuelle) ont été volontairement évitées.

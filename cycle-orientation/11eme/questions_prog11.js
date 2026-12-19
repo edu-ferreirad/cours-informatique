@@ -1,7 +1,7 @@
 (function () {
   var T = RV.T;
   RV.add("prog11", "Algorithmique et Scratch", "🧩", "", {
-    a: "5 Cours d'introduction à l'algorithmique.pdf|Cours d'algorithmique", b: "10. Cours d'introduction à la programmation.pdf|Cours de programmation", c: "1.4 Tutoriel Scratch.pdf|Tutoriel Scratch"
+    a: "5 Cours d'introduction à l'algorithmique.pdf|Cours d'algorithmique", b: "5.1 Cours d'introduction à la programmation.pdf|Cours de programmation"
   }, [
     T("a", 3, "Qu'est-ce qu'un algorithme ?", ["Un ensemble d'étapes à appliquer dans un certain ordre pour résoudre un problème", "Un programme écrit en Python", "Un composant de l'ordinateur"], "Exemple du cours : savoir si une année est bissextile."),
     T("a", 3, "Quand une année A est-elle bissextile ?", ["Si elle est divisible par 4, sauf si elle est divisible par 100 et pas par 400", "Si elle est divisible par 2", "Si elle est divisible par 10"], "Si A n'est pas divisible par 4, elle n'est pas bissextile."),
