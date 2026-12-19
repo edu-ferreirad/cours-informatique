@@ -1,0 +1,30 @@
+RÉVISION EN MODE JEU - 10ème
+
+À déposer dans le site : 10eme/revision/   (la page s'ouvre avec 10eme/revision/revision.html)
+Pour y accéder depuis le site, ajouter un lien vers revision/revision.html dans 10eme/index.html.
+
+Contenu : 117 questions sur les cours de 10ème, en 9 thèmes
+- Sécurité, recherche et vie privée (17) : prévention de base, recherche sur Internet, protection des données
+- Cryptologie (7) : cryptographie et cryptanalyse, César, ADFGVX, scytale
+- Algorithmique et Scratch (9) : algorithme, Castor, programmation, tutoriel Scratch
+- Traitement d'images - Gimp (13) : calques, taille, découpage, miroir, rotation, formats
+- LEGO - BrickLink Studio (14) : modèle et scène, menus, outils, caméra, rendu
+- Rappels : ordinateur et fichiers (7) : PC, OS, fichiers, clé USB, LibreOffice
+- Traitement de texte (17) : interface, mise en forme, ponctuation, coupure des mots, table des matières
+- Tableur (17) : cellules, valeurs, formules, textes, listes, références
+- Présentation (16) : vues, volets, sections, diapositives, transitions et animations
+Chaque réponse renvoie vers le PDF du cours (dossier 10eme/), à la bonne page.
+
+Fichiers
+- revision.html          la page
+- revision.js            le moteur du jeu (XP, rangs, badges, séries)
+- questions_base.js      aide commune aux fichiers de questions
+- questions_*10.js       les questions, un fichier par thème
+
+Ajouter une question : copier une ligne T(...) dans le fichier du thème.
+  T("code du fichier", numéro de page, "Question ?", ["Bonne réponse", "Fausse 1", "Fausse 2"], "Explication.")
+La bonne réponse est toujours écrite en premier : le jeu mélange l'ordre à l'affichage.
+
+Les examens de 10ème sont des travaux pratiques (Gimp, LEGO, Scratch, texte, tableur, présentation) ou une recherche de réponses sur Internet : les questions ne les recopient pas.
+
+Liens vers les PDF : la page repère elle-même où se trouve le dossier du niveau dans son adresse. Elle fonctionne donc que le dossier revision/ soit placé dans le dossier du niveau ou à côté.
