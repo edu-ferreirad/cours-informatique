@@ -24,3 +24,5 @@ Ajouter une question : copier une ligne T(...) dans le fichier du thème.
 La bonne réponse est toujours écrite en premier : le jeu mélange l'ordre à l'affichage.
 
 Les examens en ligne de 9ème sont des travaux pratiques ou des tests sur d'autres sujets : les questions ne les recopient pas.
+
+Liens vers les PDF : la page repère elle-même où se trouve le dossier du niveau dans son adresse. Elle fonctionne donc que le dossier revision/ soit placé dans le dossier du niveau ou à côté.

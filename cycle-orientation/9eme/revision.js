@@ -19,12 +19,17 @@
   };
   var THEMES = CFG.themes || [];
   var ALL = {emoji: '🎲', titre: 'Tout le cours', questions: []};
-  /* Renvoi vers le PDF du cours (même dossier parent que la page), à la bonne page ; sans fichier : simple indication */
+  /* Racine du site de ce niveau, détectée dans l'adresse de la page : valable que revision/ soit dans le dossier du niveau ou à côté */
+  var BASE = (function () {
+    var r = CFG.root || '', p = window.location.pathname, i = r ? p.indexOf('/' + r + '/') : -1;
+    return (i >= 0 ? p.slice(0, i + r.length + 2) : '../' + r + '/') + (CFG.pdfDir || '');
+  })();
+  /* Renvoi vers le PDF du cours, à la bonne page ; sans fichier : simple indication */
   function ref(q) {
     var parts = String(q.f).split('|'), file = parts[0], title = parts[1] || file;
     var label = '📖 ' + (file ? 'Relire : ' : 'Voir : ') + esc(title) + (file && q.p ? ', page ' + q.p : '');
     if (!file) return '<span class="ref">' + label + '</span>';
-    return '<a class="ref" href="' + esc((CFG.pdfBase || '') + encodeURI(file) + (q.p ? '#page=' + q.p : '')) + '" target="_blank" rel="noopener">' + label + '</a>';
+    return '<a class="ref" href="' + esc(BASE + encodeURI(file) + (q.p ? '#page=' + q.p : '')) + '" target="_blank" rel="noopener">' + label + '</a>';
   }
 
   var $ = function (s) { return document.querySelector(s); };
@@ -167,6 +172,6 @@
     var d = window.REVISION[k];
     d.questions.forEach(function (q) { q._d = d; ALL.questions.push(q); });
   });
-  var back = $('#back'); if (back && CFG.back) back.href = CFG.back;
+  var back = $('#back'); if (back && CFG.root) back.href = BASE + 'index.html';
   hud(); setAnim(S.anim); home();
 })();
