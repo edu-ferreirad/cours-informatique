@@ -1,0 +1,26 @@
+RÉVISION EN MODE JEU - 9ème
+
+À déposer dans le site : 9eme/revision/   (la page s'ouvre avec 9eme/revision/revision.html)
+Pour y accéder depuis le site, ajouter un lien vers revision/revision.html dans 9eme/index.html.
+
+Contenu : 94 questions sur les cours de 9ème, en 7 thèmes
+- Sécurité et vie privée (16) : prévention de base, recherche sur Internet, protection des données
+- L'ordinateur, l'OS et les fichiers (17) : introduction, clé USB, systèmes d'exploitation, gestion de fichiers
+- Clavier et LibreOffice (8) : dactylo, raccourcis, suite LibreOffice
+- Traitement de texte (15) : interface, mise en forme, ponctuation, coupure des mots, impression
+- Tableur (15) : cellules, valeurs, formules, textes, listes, références
+- Présentation (14) : vues, volets, sections, diapositives, transitions et animations
+- Programmation (9) : programmation débranchée et Scratch
+Chaque réponse renvoie vers le PDF du cours (dossier 9eme/), à la bonne page.
+
+Fichiers
+- revision.html          la page
+- revision.js            le moteur du jeu (XP, rangs, badges, séries)
+- questions_base.js      aide commune aux fichiers de questions
+- questions_*9.js        les questions, un fichier par thème
+
+Ajouter une question : copier une ligne T(...) dans le fichier du thème.
+  T("code du fichier", numéro de page, "Question ?", ["Bonne réponse", "Fausse 1", "Fausse 2"], "Explication.")
+La bonne réponse est toujours écrite en premier : le jeu mélange l'ordre à l'affichage.
+
+Les examens en ligne de 9ème sont des travaux pratiques ou des tests sur d'autres sujets : les questions ne les recopient pas.
