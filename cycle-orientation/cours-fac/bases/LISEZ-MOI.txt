@@ -1,0 +1,23 @@
+RÉVISION EN MODE JEU - Cours fac, section Bases (robot Thymio)
+
+À déposer dans le site : bases/revision/   (la page s'ouvre avec bases/revision/revision.html)
+Pour y accéder depuis le site, ajouter un lien vers revision/revision.html dans bases/index.html.
+
+Contenu : 35 questions sur les fiches du cours, en 3 thèmes
+- Découvrir Thymio et le VPL (12) : fiches 1 et 2 (modes préprogrammés, interface VPL, événements et actions, capteurs de proximité)
+- VPL : couleurs, sons, états et timer (10) : fiches 3 et 4 (code RGB de 0 à 32, musique, mode avancé, timer)
+- Programmation en texte - Aseba Studio (13) : fiches 5, 6 et 7 (onevent, boutons, prox, when/if, variables)
+Chaque réponse renvoie vers la fiche PDF (dossier bases/), à la bonne page.
+Les fiches 8 et 9 (défis du carré, du pentagone, etc.) et les cartes de défis ne sont pas reprises : ce sont des activités à réaliser avec le robot.
+
+Liens vers les PDF : la page repère elle-même où se trouve le dossier « bases » dans son adresse. Elle fonctionne donc que le dossier revision/ soit placé dans bases/ ou à côté.
+
+Fichiers
+- revision.html          la page
+- revision.js            le moteur du jeu (XP, rangs, badges, séries)
+- questions_base.js      aide commune aux fichiers de questions
+- questions_thymio*.js   les questions, un fichier par thème
+
+Ajouter une question : copier une ligne T(...) dans le fichier du thème.
+  T("code du fichier", numéro de page, "Question ?", ["Bonne réponse", "Fausse 1", "Fausse 2"], "Explication.")
+La bonne réponse est toujours écrite en premier : le jeu mélange l'ordre à l'affichage.
