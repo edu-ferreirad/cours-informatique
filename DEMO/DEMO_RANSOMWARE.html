@@ -86,9 +86,52 @@
     .modal-close { margin-top:16px; background:var(--accent); border:none; color:#fff;
         padding:9px 16px; border-radius:6px; cursor:pointer; }
 </style>
+
+<style id="anx-css">
+.anx-box{margin-top:22px;border:1px solid var(--accent,#2f6fed);border-radius:8px;overflow:hidden;text-align:left}
+.anx-toggle{width:100%;text-align:left;background:rgba(47,111,237,.1);border:none;color:var(--text,#e7e9ec);padding:14px 16px;font-size:.95em;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
+.anx-body{display:none;padding:14px;border-top:1px solid var(--border,#2e333b)}
+.anx-stage{position:relative;background:var(--bg,#14161a);border:1px solid var(--border,#2e333b);border-radius:8px;padding:12px 10px;min-height:150px;overflow:hidden}
+.anx-row{display:flex;justify-content:space-between;align-items:stretch;gap:6px;margin:8px 0}
+.anx-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px 14px;margin:8px 0}
+.anx-node{flex:1;min-width:0;background:var(--panel-2,#22262d);border:1px solid var(--border,#2e333b);border-radius:8px;padding:8px 4px;text-align:center;font-size:.72em;line-height:1.35;color:var(--muted,#9aa2ad);transition:border-color .3s,background .3s}
+.anx-node b{display:block;font-size:2em;line-height:1.2}
+.anx-node.anx-bad{border-color:var(--danger,#e0554c);background:rgba(224,85,76,.13)}
+.anx-node.anx-good{border-color:var(--trap,#3ccb7f);background:rgba(60,203,127,.1)}
+.anx-st{margin-top:4px;min-height:1.2em;color:var(--text,#e7e9ec);font-size:.95em}
+.anx-pkt{position:absolute;transform:translate(-50%,-50%);z-index:3;background:var(--accent,#2f6fed);color:#fff;padding:3px 9px;border-radius:12px;font-size:.72em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);transition:left .9s ease,top .9s ease,background .3s;pointer-events:none;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.anx-pkt.anx-bad{background:var(--danger,#e0554c)}
+.anx-pkt.anx-good{background:var(--trap,#3ccb7f);color:#0b1a12}
+.anx-cap{margin-top:12px;min-height:3.4em;font-size:.88em;line-height:1.5;padding:10px 12px;background:var(--panel-2,#22262d);border-left:3px solid var(--accent,#2f6fed);border-radius:4px;color:var(--text,#e7e9ec)}
+.anx-ctrl{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.anx-ctrl button{background:var(--panel-2,#22262d);border:1px solid var(--border,#2e333b);color:var(--text,#e7e9ec);padding:8px 12px;border-radius:6px;cursor:pointer;font-size:.82em;font-family:inherit;width:auto;margin:0}
+.anx-ctrl button:hover:not(:disabled){border-color:var(--accent,#2f6fed)}
+.anx-ctrl button:disabled{opacity:.4;cursor:default}
+.anx-ctrl span{margin-left:auto;font-size:.78em;color:var(--muted,#9aa2ad)}
+.anx-con{background:#0c0e11;border:1px solid var(--border,#2e333b);border-radius:6px;font:.74em/1.5 Consolas,monospace;height:128px;overflow:hidden;padding:6px 8px;color:var(--muted,#9aa2ad);margin:8px 0}
+.anx-con .r{color:var(--danger,#e0554c)}.anx-con .g{color:var(--trap,#3ccb7f)}
+.anx-code{font:.8em/1.7 Consolas,monospace;background:#0c0e11;border:1px solid var(--border,#2e333b);padding:10px;border-radius:6px;word-break:break-all;color:var(--text,#e7e9ec);margin:8px 0;min-height:3em}
+.anx-code code,.anx-note code{font-family:Consolas,monospace;color:var(--warn,#e0a63c)}
+.anx-r{color:var(--danger,#e0554c);font-weight:700}.anx-g{color:var(--trap,#3ccb7f);font-weight:700}
+.anx-note{font-size:.8em;color:var(--muted,#9aa2ad);margin:8px 0;min-height:1.4em;line-height:1.5}
+.anx-bar{height:8px;background:var(--panel-2,#22262d);border-radius:4px;overflow:hidden;margin-top:6px}
+.anx-bar i{display:block;height:100%;width:0;background:var(--danger,#e0554c);transition:width .3s}
+.anx-files{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.anx-file{background:var(--panel-2,#22262d);border:1px solid var(--border,#2e333b);border-radius:6px;padding:6px 2px;text-align:center;font-size:.66em;color:var(--muted,#9aa2ad);transition:border-color .3s,background .3s}
+.anx-file b{display:block;font-size:1.8em}.anx-file span{display:block;overflow-wrap:anywhere;padding:0 2px}
+.anx-file.anx-scan{border-color:var(--warn,#e0a63c)}
+.anx-file.anx-bad{border-color:var(--danger,#e0554c);background:rgba(224,85,76,.13)}
+.anx-file.anx-good{border-color:var(--trap,#3ccb7f);background:rgba(60,203,127,.1)}
+.anx-list div{padding:3px 8px;font:.78em Consolas,monospace;border-bottom:1px solid var(--border,#2e333b);color:var(--text,#e7e9ec);transition:opacity .5s}
+.anx-dim{opacity:.25;text-decoration:line-through}
+.anx-shake{animation:anxs .45s}
+@keyframes anxs{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.anx-pkt,.anx-node,.anx-bar i{transition:none}.anx-shake{animation:none}}
+</style>
 </head>
 <body>
 
+<div class="anx-nav" style="background:var(--panel,#1c1f25);border-bottom:1px solid var(--border,#2e333b);padding:8px 16px;font-family:'Segoe UI',Arial,sans-serif;font-size:.85em"><a href="index.html" style="color:var(--accent,#2f6fed);text-decoration:none;font-weight:600">← Retour au menu des démos</a></div>
 <header>Centre de sécurité système (environnement de démonstration)</header>
 
 <main>
@@ -145,6 +188,14 @@
             vraie attaque — la vraie bonne réponse se prépare <em>avant</em> que ça arrive.
         </div>
 
+<div class="anx-box" id="anx-box">
+<button type="button" class="anx-toggle" id="anx-toggle" aria-expanded="false"><span>🎬 Voir le mécanisme en animation</span><span id="anx-chev">▾</span></button>
+<div class="anx-body" id="anx-body">
+<div class="anx-stage" id="anx-stage"></div>
+<div class="anx-cap" id="anx-cap" aria-live="polite"></div>
+<div class="anx-ctrl"><button type="button" id="anx-next">▶ Étape suivante</button><button type="button" id="anx-auto">⏵⏵ Tout lire</button><button type="button" id="anx-reset">↺ Rejouer</button><span id="anx-count"></span></div>
+</div>
+</div>
         <div class="correction-box">
             <button type="button" class="correction-toggle" id="btn-toggle-correction">
                 <span>🔧 Comment se protéger et réagir, pour de vrai ?</span>
@@ -282,5 +333,60 @@
     });
 </script>
 
+<script id="anx-js">
+(function(){
+'use strict';
+var RM=false;try{RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function K(){return (RM||window.ANX_FAST)?0:1}
+var gen=0;
+function sleep(ms,g){return new Promise(function(res,rej){setTimeout(function(){if(g!==gen)rej('anx-cancel');else res()},ms*K())})}
+function fmt(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}
+var ANX=window.ANX={};
+ANX.N=function(id,e,l){return '<div class="anx-node" id="'+id+'"><b>'+e+'</b>'+l+'<div class="anx-st" id="'+id+'s"></div></div>'};
+ANX.row=function(){return '<div class="anx-row">'+Array.prototype.join.call(arguments,'')+'</div>'};
+ANX.grid=function(){return '<div class="anx-grid">'+Array.prototype.join.call(arguments,'')+'</div>'};
+ANX.hash=function(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return ('00000000'+(h2>>>0).toString(16)).slice(-8)+('00000000'+(h1>>>0).toString(16)).slice(-8)};
+ANX.mount=function(sc){
+ var tg=document.getElementById('anx-toggle'),body=document.getElementById('anx-body'),st=document.getElementById('anx-stage'),cap=document.getElementById('anx-cap'),nb=document.getElementById('anx-next'),ab=document.getElementById('anx-auto'),rb=document.getElementById('anx-reset'),ct=document.getElementById('anx-count'),chev=document.getElementById('anx-chev');
+ var i=0,busy=false,auto=false,mem={},mounted=false,open=false;
+ function ctx(g){var c={mem:mem};
+  c.$=function(id){return st.querySelector('#'+id)};
+  c.wait=function(ms){return sleep(ms,g)};
+  c.set=function(id,h){c.$(id).innerHTML=h};
+  c.txt=function(id,t){c.$(id).textContent=t};
+  c.cls=function(id,a,r){var e=c.$(id);(r||'').split(' ').forEach(function(x){if(x)e.classList.remove(x)});(a||'').split(' ').forEach(function(x){if(x)e.classList.add(x)})};
+  c.shake=function(id){var e=c.$(id);e.classList.remove('anx-shake');void e.offsetWidth;e.classList.add('anx-shake')};
+  c.pos=function(id){var r=c.$(id).getBoundingClientRect(),s=st.getBoundingClientRect();return {x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2}};
+  c.pkt=function(from,text,cl,dy){var e=document.createElement('div');e.className='anx-pkt '+(cl||'');e.textContent=text;var p=c.pos(from);e.style.left=p.x+'px';e.style.top=(p.y+(dy||0))+'px';st.appendChild(e);void e.offsetWidth;return e};
+  c.move=function(e,to,dy){var p=c.pos(to);e.style.left=p.x+'px';e.style.top=(p.y+(dy||0))+'px';return c.wait(950)};
+  c.send=function(from,to,text,cl,dy){var e=c.pkt(from,text,cl,dy);return c.wait(120).then(function(){return c.move(e,to,dy)}).then(function(){return e})};
+  c.drop=function(e){if(e&&e.parentNode)e.parentNode.removeChild(e)};
+  c.type=async function(id,t,ms){var e=c.$(id);e.textContent='';for(var k=0;k<t.length;k++){e.textContent+=t.charAt(k);await c.wait(ms||40)}};
+  c.scr=async function(e,t){var A='0123456789abcdef#%@';for(var k=0;k<8;k++){var s='';for(var j=0;j<t.length;j++)s+=A.charAt(Math.floor(Math.random()*A.length));e.textContent=s;await c.wait(70)}e.textContent=t};
+  c.log=function(id,t,cl){var e=c.$(id),d=document.createElement('div');d.textContent=t;if(cl)d.className=cl;e.appendChild(d);e.scrollTop=e.scrollHeight;while(e.children.length>40)e.removeChild(e.firstChild)};
+  c.count=async function(id,a,b,ms){var n=12,e=c.$(id);for(var k=1;k<=n;k++){e.textContent=fmt(Math.round(a+(b-a)*k/n));await c.wait(ms/n)}};
+  return c};
+ function upd(){ct.textContent=i+' / '+sc.steps.length;nb.disabled=busy||i>=sc.steps.length;ab.textContent=auto?'⏸ Pause':'⏵⏵ Tout lire';ab.disabled=(i>=sc.steps.length)&&!auto}
+ function render(){gen++;mem={};st.innerHTML=sc.html;i=0;busy=false;auto=false;cap.textContent='Clique sur « Étape suivante » pour avancer pas à pas, ou sur « Tout lire ».';upd();if(sc.init)sc.init(ctx(gen))}
+ async function next(){if(busy||i>=sc.steps.length)return;var g=gen;busy=true;upd();var s=sc.steps[i];cap.textContent=s.cap;try{await s.run(ctx(g))}catch(e){if(e!=='anx-cancel')console.error(e);return}if(g!==gen)return;i++;busy=false;upd()}
+ async function play(){if(auto){auto=false;upd();return}auto=true;upd();var g=gen;while(auto&&g===gen&&i<sc.steps.length){await next();if(g!==gen)return;try{await sleep(900,g)}catch(e){return}}if(g===gen){auto=false;upd()}}
+ tg.addEventListener('click',function(){open=!open;body.style.display=open?'block':'none';chev.textContent=open?'▴':'▾';tg.setAttribute('aria-expanded',open?'true':'false');if(open&&!mounted){mounted=true;render()}});
+ nb.addEventListener('click',next);ab.addEventListener('click',play);rb.addEventListener('click',render);
+};
+})();
+
+(function(){
+var F=[['📄','devoirs.docx'],['🖼️','photos.jpg'],['📕','cv.pdf'],['📝','notes.txt'],['🎵','musique.mp3'],['📊','budget.xlsx'],['🗜️','projet.zip'],['📽️','diapo.pptx']],h='';
+for(var k=0;k<F.length;k++)h+='<div class="anx-file" id="r-f'+k+'"><b id="r-i'+k+'">'+F[k][0]+'</b><span id="r-n'+k+'">'+F[k][1]+'</span></div>';
+ANX.mount({
+html:'<div class="anx-note" id="r-vir" style="font-size:.9em">Ton ordinateur</div><div class="anx-files">'+h+'</div><div class="anx-note" id="r-note" style="font-size:.9em"></div><div class="anx-node" id="r-bk" style="margin-top:6px"><b>💾</b>Sauvegarde hors ligne (disque débranché)</div>',
+steps:[
+{cap:'Tout commence par un fichier infecté ouvert (pièce jointe, faux logiciel…).',run:async function(c){c.set('r-vir','<span class="anx-r">🦠 fichier infecté ouvert</span>');await c.wait(800)}},
+{cap:'Le logiciel parcourt le disque et repère tes documents.',run:async function(c){for(var k=0;k<F.length;k++){c.cls('r-f'+k,'anx-scan');await c.wait(140)}}},
+{cap:'Il chiffre les fichiers un par un : ils deviennent illisibles.',run:async function(c){for(var k=0;k<F.length;k++){c.cls('r-f'+k,'anx-bad','anx-scan');c.txt('r-i'+k,'🔒');c.txt('r-n'+k,F[k][1]+'.locked');await c.wait(260)}}},
+{cap:'Il affiche la demande de rançon. Payer ne garantit absolument pas de récupérer les fichiers.',run:async function(c){c.set('r-note','<span class="anx-r">💀 Vos fichiers sont chiffrés. Payez 0,05 BTC pour la clé.</span>');c.shake('r-note');await c.wait(800)}},
+{cap:'Avec une sauvegarde hors ligne, tu restaures tes fichiers sans payer.',run:async function(c){c.cls('r-bk','anx-good');for(var k=0;k<F.length;k++){c.cls('r-f'+k,'anx-good','anx-bad');c.txt('r-i'+k,F[k][0]);c.txt('r-n'+k,F[k][1]);await c.wait(260)}c.set('r-note','<span class="anx-g">✅ Fichiers restaurés depuis la sauvegarde</span>');c.set('r-vir','Ton ordinateur (nettoyé)')}}
+]});
+})();</script>
 </body>
 </html>
