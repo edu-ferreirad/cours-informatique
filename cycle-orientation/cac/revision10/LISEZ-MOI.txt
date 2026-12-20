@@ -1,0 +1,20 @@
+RÉVISION EN MODE JEU - Classes d'accueil, niveau 10ème
+
+À déposer dans le site : cac/revision10/   (à côté de lecon.html, cours.html et common.js)
+La page s'ouvre avec cac/revision10/index.html
+
+Quatre langues : français, anglais, portugais, espagnol. Le sélecteur de langue est le même que sur le reste du site
+(le choix est partagé). Les questions, les réponses, les explications et l'interface sont traduites à la main.
+Même mot de passe que le reste du site : sans connexion, la page renvoie vers l'accueil (cac/index.html).
+
+Chaque réponse renvoie vers la leçon du site (lecon.html?id=...) du niveau 10ème.
+La progression de l'élève (XP, rangs, badges) est enregistrée dans son navigateur, séparément pour la 10ème.
+
+Fichiers
+- index.html             la page
+- revision-cac.js        le moteur du jeu (langues, XP, rangs, badges, séries)
+- questions_cac_1.js     questions : Pour démarrer, Sécurité et société
+- questions_cac_2.js     questions : Algorithmique et programmation, Bureautique
+- questions_cac_3.js     questions : Créatif, Préparer son avenir
+
+Pour y accéder depuis le site, ajouter un lien vers revision10/index.html (par exemple dans cours.html).

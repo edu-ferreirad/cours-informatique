@@ -24,9 +24,19 @@
     <a class="btn" href="cours.html" data-i="m_cours">Cours</a>
     <a class="btn" href="examens.html" data-i="m_ex">Examens</a>
     <a class="btn" href="classeur.html" data-i="m_cl">Classeur</a>
+    <a class="btn" href="revision10/index.html" data-i="m_rv10">Révision 10ème</a>
+    <a class="btn" href="revision11/index.html" data-i="m_rv11">Révision 11ème</a>
   </div>
   <p class="note" data-i="lv">x</p>
 </div>
 <script src="common.js"></script>
+<script>
+/* Libellés des deux boutons de révision (4 langues), ajoutés au dictionnaire de common.js */
+(function(){
+  var T={fr:["Révision 10ème","Révision 11ème"],en:["Review 10th","Review 11th"],pt:["Revisão 10.º ano","Revisão 11.º ano"],es:["Repaso 10.º","Repaso 11.º"]};
+  Object.keys(T).forEach(function(k){L[k].m_rv10=T[k][0];L[k].m_rv11=T[k][1];});
+  render();
+})();
+</script>
 </body>
 </html>
