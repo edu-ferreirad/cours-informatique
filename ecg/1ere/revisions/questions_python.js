@@ -17,7 +17,7 @@
     T("g", 4, "Combien de méthodes de dessin Turtle différentes sont demandées ?", ["10", "3", "1"], "Elles doivent être différentes."),
     T("g", 4, "Quelles structures le projet exige-t-il ?", ["Une boucle for et une fonction", "Un while et une classe", "Aucune"], "Le code doit aussi être commenté."),
     T("g", 7, "Comment utilise-t-on une fonction après l'avoir définie ?", ["On l'appelle par son nom, avec ses valeurs", "On l'écrit avec for", "On ne peut pas la réutiliser"], "carre(100) puis carre(50) : le paramètre change la taille."),
-    T("g", 9, "Comment commence un commentaire en Python ?", ["Par #", "Par //", "Par %"], "Python ignore tout ce qui suit le #."),
-    T("g", 11, "Que faut-il prévoir pour l'oral ?", ["Expliquer sa boucle, sa fonction et les méthodes utilisées", "Réciter tout le cours", "Ne rien préparer"], "On peut aussi raconter un bug rencontré et comment on l'a corrigé.")
+    T("g", 10, "Comment commence un commentaire en Python ?", ["Par #", "Par //", "Par %"], "Python ignore tout ce qui suit le #."),
+    T("g", 12, "Que faut-il prévoir pour l'oral ?", ["Expliquer sa boucle, sa fonction et les méthodes utilisées", "Réciter tout le cours", "Ne rien préparer"], "On peut aussi raconter un bug rencontré et comment on l'a corrigé.")
   ]);
 })();
