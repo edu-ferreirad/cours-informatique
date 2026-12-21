@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier - 1ère ECG</title>
+<style>
+body{background-color:#0a0900;color:#fff0a0;font-family:Arial,sans-serif;text-align:center;margin:0;padding-top:30px;overflow-x:hidden}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1}
+h1,h2,p{position:relative;z-index:10;color:#fff;text-shadow:0 0 10px #ffe066,0 0 20px #6b5500}
+h2{margin-top:40px;font-size:1.5em;border-bottom:1px solid #ffe066;display:inline-block;padding-bottom:5px}
+.container{max-width:900px;margin:0 auto;position:relative;z-index:10;padding:0 8px 50px}
+.cours-card{background:rgba(24,20,0,.85);border:1px solid #ffe066;box-shadow:0 0 15px rgba(255,224,102,.2);border-radius:8px;margin:25px auto;padding:20px;width:90%}
+.cours-title{font-size:1.1em;font-weight:bold;color:#fff0a0;margin-bottom:15px;text-shadow:0 0 5px #ffe066}
+.pdf-container{width:100%;height:450px;border-radius:5px;overflow:hidden;border:1px solid #6b5500;background:#000}
+iframe{width:100%;height:100%;border:none}
+.back-btn{display:inline-block;padding:10px 20px;background-color:#6b5500;color:#fff;text-decoration:none;border-radius:5px;position:relative;z-index:10;border:1px solid #ffe066;transition:all .3s;margin:4px}
+.back-btn:hover,.back-btn:focus{background-color:#ffe066;box-shadow:0 0 15px #ffe066;color:#1a1400}
+.chain{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:14px auto 6px;position:relative;z-index:10}
+.chain a,.chain span{padding:7px 12px;border:1px solid #6b5500;border-radius:20px;color:#fff0a0;text-decoration:none;font-size:.9em;background:rgba(24,20,0,.9)}
+.chain a:hover,.chain a:focus{border-color:#ffe066;color:#fff}
+.chain .on{background:#ffe066;color:#1a1400;font-weight:bold;border-color:#ffe066}
+.chain .sat{border-style:dashed}
+.chain i{color:#6b5500;font-style:normal}
+.banner{background:rgba(24,20,0,.9);border:1px solid #ffe066;border-radius:8px;padding:14px 18px;margin:16px auto;width:90%;text-align:left;position:relative;z-index:10;line-height:1.5}
+.banner b{color:#fff}
+.nav2{margin-top:30px;position:relative;z-index:10}
+.step{background:rgba(24,20,0,.9);border:1px solid #ffe066;border-radius:10px;padding:16px 20px;margin:14px auto;width:90%;text-align:left;position:relative;z-index:10;box-shadow:0 0 15px rgba(255,224,102,.15)}
+.step.sat{border-style:dashed}
+.step h3{margin:0 0 6px;color:#fff}
+.step p{text-shadow:none;margin:4px 0;color:#fff0a0}
+.num{display:inline-block;background:#ffe066;color:#1a1400;font-weight:bold;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;margin-right:8px}
+.link{text-align:center;font-size:.9em}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="container">
+<h1>📝 Étape 2 : le dossier</h1>
+<div class="chain" aria-label="Ligne de production du projet"><a href="../../projet-film/0-depart/">0. Départ</a><i>→</i><a href="../../projet-film/1-affiche/">1. Affiche</a><i>→</i><span class="on">2. Dossier</span><i>→</i><a href="../../projet-film/3-budget/">3. Budget</a><i>→</i><a href="../../projet-film/4-presentation/">4. Présentation</a></div><div class="chain"><a class="sat" href="../../satellites/crypto/">🔐 Crypto</a><a class="sat" href="../../satellites/python-turtle/">🐢 Python</a></div>
+<div class="banner"><b>Étape 2 sur 5</b><br>✅ <b>Déjà fait :</b> ton film a une affiche<br>🎯 <b>Maintenant :</b> écrire le plan d'affaires de ton film en 7 sections, bien mis en page<br>➡️ <b>Ça prépare :</b> le satellite cryptographie, le budget (étape 3) et la présentation (étape 4)</div>
+<p><a class="back-btn" href="../index.html">⬅ Retour à la ligne de production</a></p>
+<h2>📚 Cours</h2><div class="cours-card"><div class="cours-title">📄 Introduction au traitement de texte</div><div class="pdf-container"><iframe src="13._Cours_intro_traitement_de_texte.pdf" loading="lazy" title="Introduction au traitement de texte"></iframe></div></div><div class="cours-card"><div class="cours-title">📄 Les dictionnaires</div><div class="pdf-container"><iframe src="Cours_dictionnaires.pdf" loading="lazy" title="Les dictionnaires"></iframe></div></div><div class="cours-card"><div class="cours-title">📄 Insertion d&#x27;images</div><div class="pdf-container"><iframe src="Cours_insertion_images.pdf" loading="lazy" title="Insertion d&#x27;images"></iframe></div></div><h2>📝 Les fiches du dossier</h2><div class="cours-card"><div class="cours-title">📄 Mise en page du dossier</div><div class="pdf-container"><iframe src="2.4_Mise_en_page_du_dossier.pdf" loading="lazy" title="Mise en page du dossier"></iframe></div></div><div class="cours-card"><div class="cours-title">📄 Les 7 sections du dossier</div><div class="pdf-container"><iframe src="2.5_Les_sept_sections_du_dossier.pdf" loading="lazy" title="Les 7 sections du dossier"></iframe></div></div><div class="cours-card"><div class="cours-title">📄 Je lance mon film : plan d&#x27;affaires</div><div class="pdf-container"><iframe src="Je_lance_mon_film_plan_affaires.pdf" loading="lazy" title="Je lance mon film : plan d&#x27;affaires"></iframe></div></div><div class="cours-card"><div class="cours-title">📖 Guide des références bibliographiques (APA)</div><p><a class="back-btn" href="Guide_references_bibliographiques_APA.pdf" target="_blank" rel="noopener">📖 Ouvrir</a></p></div><h2>✏️ Exercices d'entraînement</h2><div class="cours-card"><div class="cours-title">📄 Animaux fantastiques : consignes</div><div class="pdf-container"><iframe src="4.10_Animaux_fantatiques_consignes.pdf" loading="lazy" title="Animaux fantastiques : consignes"></iframe></div></div><div class="cours-card"><div class="cours-title">📄 Animaux fantastiques : modèle à reproduire</div><div class="pdf-container"><iframe src="4.11_Animaux_fantatisques_modele.pdf" loading="lazy" title="Animaux fantastiques : modèle à reproduire"></iframe></div></div><div class="cours-card"><div class="cours-title">🗜️ Animaux fantastiques : fichiers de travail (texte brut + images)</div><p><a class="back-btn" href="Animaux_fantastiques_fichiers.zip" download>⬇ Télécharger</a></p></div><div class="cours-card"><div class="cours-title">📄 Tournoi e-gaming : consignes</div><div class="pdf-container"><iframe src="4.12_Tournoi_e-gaming_consignes.pdf" loading="lazy" title="Tournoi e-gaming : consignes"></iframe></div></div><div class="cours-card"><div class="cours-title">📄 Tournoi e-gaming : modèle à reproduire</div><div class="pdf-container"><iframe src="4.13_e-gmaing_modele.pdf" loading="lazy" title="Tournoi e-gaming : modèle à reproduire"></iframe></div></div><div class="cours-card"><div class="cours-title">🗜️ Tournoi e-gaming : fichiers de travail (texte brut + images)</div><p><a class="back-btn" href="Tournoi_e-gaming_fichiers.zip" download>⬇ Télécharger</a></p></div><div class="cours-card"><div class="cours-title">📄 Max la cigogne (exercice supplémentaire) : énoncé</div><div class="pdf-container"><iframe src="10CT_-_I1._Max_la_cigogne.pdf" loading="lazy" title="Max la cigogne (exercice supplémentaire) : énoncé"></iframe></div></div><div class="cours-card"><div class="cours-title">📄 Max la cigogne : modèle à reproduire</div><div class="pdf-container"><iframe src="10CT_-_I1._Max_la_cigogne_modele.pdf" loading="lazy" title="Max la cigogne : modèle à reproduire"></iframe></div></div><div class="cours-card"><div class="cours-title">🗜️ Max la cigogne : fichiers de travail</div><p><a class="back-btn" href="Max_cigogne_fichiers.zip" download>⬇ Télécharger</a></p></div>
+<div class="nav2"><a class="back-btn" href="../1-affiche/">⬅ Étape 1 : l&#x27;affiche</a><a class="back-btn" href="../3-budget/">Étape 3 : le budget ➡</a><a class="back-btn" href="../index.html">⬆ Retour à la ligne de production</a></div>
+</div>
+<script>
+const canvas=document.getElementById('matrix');const ctx=canvas.getContext('2d');
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeCanvas();window.addEventListener('resize',resizeCanvas);
+const characters='0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ<>/\\{}[]*&';
+const fontSize=16;let drops=[];
+for(let i=0;i<canvas.width/fontSize;i++){drops[i]=1;}
+function drawMatrix(){ctx.fillStyle='rgba(10, 9, 0, 0.08)';ctx.fillRect(0,0,canvas.width,canvas.height);
+const colors=['#fffbe0','#fff0a0','#ffe066'];ctx.font=fontSize+'px monospace';
+for(let i=0;i<drops.length;i++){ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+ctx.fillText(characters.charAt(Math.floor(Math.random()*characters.length)),i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height&&Math.random()>0.975){drops[i]=0;}drops[i]++;}}
+setInterval(drawMatrix,50);
+</script>
+</body>
+</html>
