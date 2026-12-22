@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet ECG Cup - 2ème ECG</title>
+<style>
+body{background-color:#140f00;color:#e0c050;font-family:Arial,sans-serif;text-align:center;margin:0;padding-top:30px;overflow-x:hidden}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1}
+h1,h2,p{position:relative;z-index:10;color:#fff;text-shadow:0 0 10px #c9a400,0 0 20px #7a6200}
+h2{margin-top:40px;font-size:1.5em;border-bottom:1px solid #c9a400;display:inline-block;padding-bottom:5px}
+.container{max-width:900px;margin:0 auto;position:relative;z-index:10;padding:0 8px 50px}
+.cours-card{background:rgba(30,22,0,.85);border:1px solid #c9a400;box-shadow:0 0 15px rgba(201,164,0,.2);border-radius:8px;margin:25px auto;padding:20px;width:90%}
+.cours-title{font-size:1.1em;font-weight:bold;color:#e0c050;margin-bottom:15px;text-shadow:0 0 5px #c9a400}
+.pdf-container{width:100%;height:450px;border-radius:5px;overflow:hidden;border:1px solid #7a6200;background:#000}
+iframe{width:100%;height:100%;border:none}
+.back-btn{display:inline-block;padding:10px 20px;background-color:#7a6200;color:#fff;text-decoration:none;border-radius:5px;position:relative;z-index:10;border:1px solid #c9a400;transition:all .3s;margin:4px}
+.back-btn:hover,.back-btn:focus{background-color:#c9a400;box-shadow:0 0 15px #c9a400;color:#1a1400}
+.chain{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;margin:14px auto 6px;position:relative;z-index:10}
+.chain a,.chain span{padding:7px 12px;border:1px solid #7a6200;border-radius:20px;color:#e0c050;text-decoration:none;font-size:.9em;background:rgba(30,22,0,.9)}
+.chain a:hover,.chain a:focus{border-color:#c9a400;color:#fff}
+.chain .on{background:#c9a400;color:#1a1400;font-weight:bold;border-color:#c9a400}
+.chain .sat{border-style:dashed}
+.chain i{color:#7a6200;font-style:normal}
+.banner{background:rgba(30,22,0,.9);border:1px solid #c9a400;border-radius:8px;padding:14px 18px;margin:16px auto;width:90%;text-align:left;position:relative;z-index:10;line-height:1.5}
+.banner b{color:#fff}
+.nav2{margin-top:30px;position:relative;z-index:10}
+.step{background:rgba(30,22,0,.9);border:1px solid #c9a400;border-radius:10px;padding:16px 20px;margin:14px auto;width:90%;text-align:left;position:relative;z-index:10;box-shadow:0 0 15px rgba(201,164,0,.15)}
+.step.sat{border-style:dashed}
+.step h3{margin:0 0 6px;color:#fff}
+.step p{text-shadow:none;margin:4px 0;color:#e0c050}
+.num{display:inline-block;background:#c9a400;color:#1a1400;font-weight:bold;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;margin-right:8px}
+.link{text-align:center;font-size:.9em}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="container">
+<h1>🏆 L'ECG Cup</h1>
+<p>Un seul projet toute l'année : organiser un tournoi de jeux vidéo. Chaque séquence est un maillon.</p>
+<p><a class="back-btn" href="../index.html">⬅ Retour au menu 2ème ECG</a></p>
+<div class="step"><h3><span class="num" aria-hidden="true">0</span>Organiser</h3><p>Tu ranges, sauvegardes et codes l'information du tournoi.</p><p><b>Domaine :</b> information et données</p><p class="link"><a class="back-btn" href="0-organiser/">Ouvrir l'étape 0</a></p></div><div class="step"><h3><span class="num" aria-hidden="true">1</span>La salle</h3><p>Tu choisis le matériel, le réseau et les protections.</p><p><b>Domaine :</b> systèmes et réseaux</p><p class="link"><a class="back-btn" href="1-salle/">Ouvrir l'étape 1</a></p></div><div class="step"><h3><span class="num" aria-hidden="true">2</span>Les résultats</h3><p>Tu construis le classeur complet : résultats, classement, statistiques.</p><p><b>Domaine :</b> tableur</p><p class="link"><a class="back-btn" href="2-resultats/">Ouvrir l'étape 2</a></p></div><div class="step"><h3><span class="num" aria-hidden="true">3</span>Le dossier</h3><p>Tu rédiges le dossier du tournoi et son flyer.</p><p><b>Domaine :</b> traitement de texte</p><p class="link"><a class="back-btn" href="3-dossier/">Ouvrir l'étape 3</a></p></div><div class="step"><h3><span class="num" aria-hidden="true">4</span>La présentation</h3><p>Tu présentes l'ECG Cup à la direction en 5 minutes.</p><p><b>Domaine :</b> diaporama</p><p class="link"><a class="back-btn" href="4-presentation/">Ouvrir l'étape 4</a></p></div><div class="step"><h3><span class="num" aria-hidden="true">5</span>Le programme</h3><p>Tu programmes l'agenda des joueurs et les algorithmes du tournoi.</p><p><b>Domaine :</b> programmation Python</p><p class="link"><a class="back-btn" href="5-programme/">Ouvrir l'étape 5</a></p></div><div class="step sat"><h3><span class="num" aria-hidden="true">🌍</span>Satellite : la société</h3><p>Toute l'année : vrai ou faux, identité, écologie, droits.</p><p><b>Domaine :</b> informatique et société</p><p class="link"><a class="back-btn" href="../satellites/societe/">Ouvrir le satellite</a></p></div>
+<p><a class="back-btn" href="../index.html">⬅ Retour au menu 2ème ECG</a></p>
+</div>
+<script>
+const canvas=document.getElementById('matrix');const ctx=canvas.getContext('2d');
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeCanvas();window.addEventListener('resize',resizeCanvas);
+const characters='0123456789ABCDEFHIJKLMNOPQRSTUVWXYZ<>/\\\\{}[]*&';
+const fontSize=16;let drops=[];
+for(let i=0;i<canvas.width/fontSize;i++){drops[i]=1;}
+function drawMatrix(){ctx.fillStyle='rgba(8, 6, 0, 0.08)';ctx.fillRect(0,0,canvas.width,canvas.height);
+const colors=['#d4af37','#a88a00','#7a6200'];ctx.font=fontSize+'px monospace';
+for(let i=0;i<drops.length;i++){ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+ctx.fillText(characters.charAt(Math.floor(Math.random()*characters.length)),i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height&&Math.random()>0.975){drops[i]=0;}drops[i]++;}}
+setInterval(drawMatrix,50);
+</script>
+</body>
+</html>
