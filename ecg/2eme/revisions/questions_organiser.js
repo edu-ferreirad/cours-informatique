@@ -1,7 +1,7 @@
 /* Banque de questions : Organiser : fichiers et données. */
 (function () {
   var T = RV.T, VF = RV.VF;
-  RV.add("organiser", "Organiser : fichiers et données", "🗂️", "projet-ecg-cup/0-organiser/", {"a": "Cours_Info.pdf", "b": "Info_I5_fiche.pdf", "c": "0.1_Le_projet_ECG_Cup.pdf"}, [
+  RV.add("organiser", "Organiser : fichiers et données", "🗂️", "projet-ecg-cup/0-organiser/", {"a": "Cours_Info.pdf", "b": "Cours_Projet_ECG_Cup.pdf"}, [
     T("a", 3, "Quelle extension désigne une archive ?", ["zip", "exe", "csv"], "Un fichier .exe est un programme : on ne l'ouvre jamais sans raison."),
     T("a", 3, "Quel type de fichier ne faut-il jamais ouvrir sans raison ?", ["Un programme .exe", "Un texte .txt", "Une image .png"], "Un programme peut contenir un virus."),
     T("a", 5, "Que dit la règle de sauvegarde 3-2-1 ?", ["3 copies, 2 supports différents, 1 copie hors site", "3 supports, 2 copies, 1 copie hors site", "1 copie sur 3 supports"], "Il faut aussi tester la restauration."),
@@ -16,9 +16,9 @@
     T("a", 11, "Comment s'écrit AAAAB compressé par répétitions ?", ["4A1B", "5AB", "A4B1"], "On repère les séries et on les remplace par un code plus court."),
     T("a", 12, "Quelle compression pour un programme ou un texte ?", ["Sans perte", "Avec perte", "Peu importe"], "Jamais avec perte pour un programme ou un texte."),
     T("a", 13, "Que se passe-t-il quand on compresse un fichier déjà compressé ?", ["Il y a peu de gain", "Il devient deux fois plus petit", "Il est corrompu"], "Plus de compression = moins de qualité."),
-    T("c", 3, "Qu'organise-t-on tout au long de l'année ?", ["L'ECG Cup, un tournoi de jeux vidéo", "Un film", "Un voyage scolaire"], "Chaque séquence est un maillon du tournoi."),
-    T("c", 4, "Quel maillon se réalise avec le tableur ?", ["Les résultats", "La salle", "Le programme"], "Chaque maillon a son domaine du plan d'études."),
-    T("b", 3, "Que faut-il pour se connecter à la plateforme ?", ["Son compte personnel", "Le compte d'un camarade", "Aucun compte"], "Un compte n'est jamais partagé."),
-    T("b", 4, "Qu'est-ce qu'une page d'un site Internet ?", ["Un fichier HTML affiché par le navigateur", "Un fichier Python", "Un classeur"], "L'adresse (URL) désigne la page sur un serveur.")
+    T("b", 4, "Combien d'équipes participent à l'ECG Cup ?", ["16 équipes de 2 joueurs", "8 équipes de 4 joueurs", "4 équipes de 16 joueurs"], "Elles sont réparties en 4 poules de 4 équipes."),
+    T("b", 4, "Combien de points rapporte une victoire ?", ["3", "1", "2"], "Égalité : 1 point ; défaite : 0 point."),
+    T("b", 8, "Que prévoit le projet en cas de retard au rendu ?", ["Une pénalité (voir la consigne)", "Rien", "Un bonus"], "Les règles communes valent pour tous les livrables."),
+    T("b", 3, "De quel projet de 1ère l'ECG Cup reprend-il la structure ?", ["Je lance mon film", "Le tournoi de Noël", "Aucun"], "Même structure, autres contenus.")
   ]);
 })();

@@ -1,7 +1,7 @@
 /* Banque de questions : Dossier : traitement de texte. */
 (function () {
   var T = RV.T, VF = RV.VF;
-  RV.add("dossier", "Dossier : traitement de texte", "📝", "projet-ecg-cup/3-dossier/", {"a": "Cours_Texte.pdf"}, [
+  RV.add("dossier", "Dossier : traitement de texte", "📝", "projet-ecg-cup/2-dossier/", {"a": "Cours_Texte.pdf", "b": "Texte_W8_eleve.pdf"}, [
     T("a", 3, "Quel format est figé et lisible partout ?", ["pdf", "odt", "docx"], "Le txt est du texte seul, sans mise en forme."),
     T("a", 3, "Quel format contient du texte seul, sans mise en forme ?", ["txt", "pdf", "docx"], "Le pdf est figé, lisible partout."),
     T("a", 4, "Que faut-il éviter pour décaler du texte ?", ["Les espaces et les lignes vides", "Les retraits", "Les espacements"], "On utilise retraits, espacements et tabulations."),
@@ -14,6 +14,7 @@
     T("a", 10, "Sur quoi repose la table des matières ?", ["Les styles de titres", "La taille de la police", "Les numéros tapés"], "Un titre fait à la main est absent de la table."),
     T("a", 10, "Un titre mis en forme à la main apparaît-il dans la table ?", ["Non", "Oui", "Seulement en gras"], "Mise à jour : clic droit, Mettre à jour."),
     VF("a", 11, "Le correcteur orthographique comprend le sens des phrases.", false, "Il ne comprend pas le sens : toujours relire."),
-    T("a", 12, "Combien de pages pour le dossier du tournoi ?", ["6 à 8", "1 à 2", "20"], "Les sections sont imposées.")
+    T("a", 12, "Combien de pages pour le dossier du tournoi ?", ["6 à 8", "1 à 2", "20"], "Les sections sont imposées."),
+    T("b", 1, "Pour la section Résultats du dossier, quel document utilises-tu ?", ["Le tableau de résultats fourni", "Ton classeur de tableur", "Un tableau inventé"], "Le tableau est fourni : le classeur n'est construit qu'après, dans le chapitre Tableur.")
   ]);
 })();

@@ -17,7 +17,7 @@
     redo: ['🔁', 'Je persévère', 'Rejouer ses erreurs'],
     clap: ['🏆', 'Remise de la coupe', 'Valider les 7 maillons (70 % ou plus)']
   };
-  var THEMES = [["organiser", "🗂️", "Organiser : fichiers et données"], ["salle", "🖥️", "La salle : systèmes et réseaux"], ["resultats", "📊", "Résultats : tableur"], ["dossier", "📝", "Dossier : traitement de texte"], ["presentation", "🎤", "Présentation : diaporama"], ["programme", "🐍", "Programme : Python"], ["societe", "🌍", "Société : vrai, droits, écologie"]];
+  var THEMES = [["organiser", "🗂️", "Organiser : fichiers et données"], ["salle", "🖥️", "La salle : systèmes et réseaux"], ["dossier", "📝", "Dossier : traitement de texte"], ["resultats", "📊", "Résultats : tableur"], ["presentation", "🎤", "Présentation : diaporama"], ["programme", "🐍", "Programme : Python"], ["societe", "🌍", "Société : vrai, droits, écologie"]];
   var ALL = {emoji: '🏆', titre: 'La finale : tout l\'ECG Cup', questions: []};
   /* Racine du dossier 2eme/ : détectée dans l'adresse de la page, donc valable que revision/ soit dans 2eme/ ou à côté */
   var BASE = (function () {
