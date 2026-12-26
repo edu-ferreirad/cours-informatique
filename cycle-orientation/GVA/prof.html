@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GVA Missions, Prof de discipline</title><link rel="stylesheet" href="style.css"></head><body><h2>Prof de discipline</h2><section id="frise"></section><p><a href="index.html">Accueil</a> · <a href="tutoriel.html">Tutoriel</a></p><section id="rap" hidden></section>
+<section><h3>1. Ma classe</h3><label>Classe <select id="fc"></select></label><p id="info"></p><label>Ma discipline <select id="disc"></select></label></section>
+<section><h3>2. Ce cours</h3><label>Périodes <select id="per"><option>1</option><option>2</option><option>3</option></select></label> <label>Date <input type="date" id="date"></label>
+<p><label><input type="checkbox" id="sil"> Silence, on lit pendant ce cours</label></p><p id="trois" hidden><label><input type="checkbox" class="lec"> livre pris</label> <label><input type="checkbox" class="lec"> lecture</label> <label><input type="checkbox" class="lec"> silence</label></p>
+<h3>Cas particuliers (sinon, rien à faire)</h3><select id="qui" aria-label="Élève"></select><select id="quoi" aria-label="Situation"></select><button id="plus">Ajouter</button><ul id="cas"></ul><button id="ok">Enregistrer le cours</button></section>
+<section><h3>3. Envoyer au maître de classe</h3><button onclick="ajouterAgenda(false)">⏰ Rappels de quinzaine dans mon agenda</button><button id="exq">Exporter la quinzaine</button><button id="exc">Exporter le dernier cours</button><p id="etat" role="status"></p><button id="mail">📤 Envoyer la quinzaine au maître de classe</button><p>Sur téléphone, le fichier est joint tout seul. Sur ordinateur, joins-le au mail.</p><label>Restaurer depuis mon export <input type="file" id="rest" accept=".json"></label><ul id="hist"></ul></section><p id="msg" role="status"></p><script src="commun.js"></script><script src="gva.js"></script><script src="classes.js"></script><script src="contact.js"></script><script src="echeances.js"></script><script src="temps.js"></script><script src="acces.js"></script><script src="verrou.js"></script><script>
+let D=lire('gvaprof',{classe:'',eleves:[],cours:{},disc:'Informatique',dernier:''}),cas=[];
+const save=()=>{ecrire('gvaprof',D);voir()};
+function voir(){$('info').textContent=D.classe?'Classe '+D.classe+', '+D.eleves.length+' élèves':'Choisis une classe.';
+ $('qui').replaceChildren(...D.eleves.map(e=>el('option',e)));
+ $('cas').replaceChildren(...cas.map((c,i)=>{const li=el('li',c.e+' : '+c.lib+' ('+(c.pts>0?'+':'')+c.pts+') ');li.append(el('button','Retirer',()=>{cas.splice(i,1);voir()}));return li}));
+ $('hist').replaceChildren(...Object.values(D.cours).filter(c=>c.q===quinzaine()).map(c=>{const li=el('li',c.date+', '+c.classe+', '+c.per+' période(s), '+c.cas.length+' cas ');li.append(el('button','Supprimer',()=>{c.sup=true;c.maj=Date.now();save()}));li.hidden=!!c.sup;return li}))}
+$('disc').append(...DISC.map(d=>el('option',d)));$('disc').value=D.disc;$('disc').onchange=()=>{D.disc=$('disc').value;save()};
+$('quoi').append(...GRILLE.map(([n,p],i)=>{const o=el('option',n+(p?' ('+(p>0?'+':'')+p+')':''));o.value=i;return o}));
+$('date').value=jour();$('sil').onchange=()=>$('trois').hidden=!$('sil').checked;
+$('fc').append(...Object.keys(CLASSES).map(c=>el('option',c)));
+const choisir=()=>{D.classe=$('fc').value;D.eleves=CLASSES[D.classe]||[];cas=[];save()};$('fc').value=CLASSES[D.classe]?D.classe:Object.keys(CLASSES)[0];$('fc').onchange=choisir;
+$('rest').onchange=async e=>{$('msg').textContent=await fichiers(e,n=>{if(n.type!=='prof')return false;Object.assign(D.cours,n.cours)});save()};
+frise($('frise'));choisir();
+$('plus').onclick=()=>{if(!$('qui').value)return;const [lib,pts]=GRILLE[$('quoi').value];cas.push({e:$('qui').value,lib,pts});voir()};
+$('ok').onclick=()=>{if(!D.classe){$('msg').textContent='Choisis une classe.';return}
+ const date=$('date').value||jour(),id=D.disc+'|'+D.classe+'|'+Date.now();
+ D.cours[id]={classe:D.classe,disc:D.disc,date,q:QB.find(d=>d>=date)||QB.at(-1),per:+$('per').value,lecture:$('sil').checked?document.querySelectorAll('.lec:checked').length:0,cas,maj:Date.now()};
+ D.dernier=id;cas=[];$('sil').checked=false;$('trois').hidden=true;document.querySelectorAll('.lec').forEach(x=>x.checked=false);$('msg').textContent='Cours enregistré.';save()};
+const nom=()=>'gva-prof-'+D.disc.replace(/\W+/g,'')+'-'+D.classe+'-'+jour()+'.json';
+$('exq').onclick=()=>telecharger(nom(),{type:'prof',cours:Object.fromEntries(Object.entries(D.cours).filter(([k,c])=>c.q===quinzaine()))});
+$('mail').onclick=()=>envoyer(nom(),{type:'prof',cours:Object.fromEntries(Object.entries(D.cours).filter(([k,c])=>c.q===quinzaine()&&c.classe===D.classe))},D.classe);
+$('exc').onclick=()=>{const l=Object.entries(D.cours).filter(([k,c])=>!c.sup).sort((a,b)=>b[1].maj-a[1].maj)[0];
+ if(!l){$('msg').textContent=$('etat').textContent='Aucun cours enregistré : clique d’abord sur « Enregistrer le cours ».';return}
+ telecharger('gva-prof-dernier-cours-'+l[1].classe+'-'+l[1].date+'-'+Date.now()%100000+'.json',{type:'prof',cours:Object.fromEntries([l])});$('etat').textContent='✅ Dernier cours téléchargé ('+l[1].classe+', '+l[1].date+').'};
+rappel('rap','Pense à envoyer ton fichier au maître de classe.');voir();
+[...document.body.children].forEach(x=>x.dataset.v=1,0);document.body.style.visibility='hidden';
+if(ACCES.prof||ACCES.mc){document.body.style.visibility='';const m=[...document.querySelectorAll('section')];m.forEach(x=>x.hidden=true);demander('Mot de passe enseignant',['prof','mc']).then(ok=>{if(ok)m.forEach(x=>x.hidden=false);else location.href='index.html'})}else document.body.style.visibility='';
+</script></body></html>

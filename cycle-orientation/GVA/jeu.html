@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GVA Missions</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<h1>GVA <em>Missions</em></h1>
+<p class="jp">ネオン地区</p>
+<p id="salut"></p>
+<section id="frise"></section>
+<section id="rap" hidden></section>
+<p><a href="jeu.html">Jeu</a> · <a href="index.html">Accueil</a> · <a href="regles.html">Règles</a> · <a href="aide.html">Aide</a> · <a href="tutoriel.html">Tutoriel</a></p>
+<section><select id="lv" aria-label="Année"><option value="10">10e</option><option value="11">11e</option></select><select id="cl" aria-label="Classe"></select><select id="ps" aria-label="Mes initiales"></select><p id="moi"></p><div id="avatar" hidden><select id="titre" aria-label="Mon titre"></select><input type="color" id="coul" value="#22e4ff" aria-label="Ma couleur"></div><h2 id="xp"></h2><div id="prix"></div></section>
+<p id="lumiere"></p><p>Fais glisser la carte, puis touche une ville.</p><div class="monde"><div id="map"></div></div><button id="libre"></button><button id="retour" hidden>← Retour à la carte</button>
+<section id="zone2" hidden></section>
+<section><h2>Ma jauge</h2><div id="majauge"></div></section>
+<div id="obj"></div>
+<section><h2>🧱 Mon chemin vers le stage</h2><div id="stage"></div></section>
+<section><h2>🧭 Le métier du jour</h2><div id="metier"></div></section>
+<section><h2>📅 Défi du calendrier</h2><p id="dc"></p><input id="preuve" aria-label="Ma preuve" placeholder="Ma preuve (ex. nom de l’entreprise contactée)" maxlength="80" style="width:90%"><button id="pv">Enregistrer ma preuve</button></section>
+<section id="defi"></section>
+
+<section><h2>Mes résultats par quartier</h2><div id="forces"></div></section>
+<section id="zone">Choisis un quartier sur la carte. Un quiz et un jeu par jour.</section>
+<section><h2>📖 Silence, on lit (10h16 à 10h31)</h2><p>Prends ton livre, lis et garde le silence : 3 points de comportement, notés par ton enseignant.</p></section>
+<section><h2>🛂 Mon passeport</h2><p>Coche chaque étape faite pour recevoir ton tampon.</p><div id="passeport"></div></section>
+<section><h2>🕵️ Énigme du vendredi</h2><p id="enigme"></p></section>
+<section><h2>🛠️ Créer une paire de memory (à deux)</h2><select id="pd" aria-label="Discipline"><option value="francais">Français</option><option value="allemand">Allemand</option><option value="anglais">Anglais</option><option value="geo">Géographie</option><option value="physique">Physique</option><option value="arts">Arts visuels</option></select><input id="pa" placeholder="Carte 1" aria-label="Carte 1" maxlength="30"><input id="pb" placeholder="Carte 2" aria-label="Carte 2" maxlength="30"><button id="pc">Copier ma paire</button><p id="pr"></p></section>
+<section><h2>💡 Ma mission pour la classe</h2><input id="idee" aria-label="Mon idée" placeholder="Mon idée de mission" maxlength="120"><button id="prop">Copier ma proposition</button><p id="pm"></p></section>
+<section><h2>⏰ Me rappeler mon défi</h2><p>Ajoute une seule fois ces rappels à l’agenda de ton téléphone : à 17h les jours d’école, et avant l’envoi.</p><button onclick="ajouterAgenda(true)">Télécharger les rappels</button></section>
+<section><h2>📤 Envoyer ma quinzaine</h2><button id="mail">📤 Envoyer à mon maître de classe</button><button id="envoi">Télécharger mon fichier</button><p>Joins-le à un mail pour ton maître de classe et garde-le : c’est aussi ta sauvegarde.</p><label>Restaurer depuis mon fichier <input type="file" id="restf" accept=".json,.txt"></label><p id="msg2"></p></section>
+<section><h2>Mon bilan</h2><button id="bilan">Exporter en PDF</button><p>Le code s’affiche ci-dessous et dans le PDF.</p><textarea id="code" aria-label="Code" rows="3"></textarea><button id="rest">Restaurer avec ce code</button></section>
+<section><button id="zero">Tout recommencer</button></section>
+<div id="pdf"></div>
+<script src="banque.js"></script><script src="ville.js"></script><script src="commun.js"></script><script src="gva.js"></script><script src="classes.js"></script><script src="contact.js"></script><script src="echeances.js"></script><script src="temps.js"></script><script src="metiers.js"></script><script src="stage.js"></script><script src="acces.js"></script><script src="verrou.js"></script><script src="missions.js"></script><script src="saison.js"></script><script src="supp.js"></script><script src="quiz.js"></script><script src="quartiers.js"></script><script src="paires.js"></script><script src="mots.js"></script><script src="jeux2.js"></script><script>
+let S=lire('capmission2',{lv:'10',cl:'',ps:'',xp:0,done:{}});
+const save=()=>ecrire('capmission2',S);
+if(S.cl&&!CLASSES[S.cl]){S.cl='';S.ps=''} // ancienne classe saisie à la main
+if(S.cl)S.lv=S.cl.startsWith('11')?'11':'10';
+$('cl').append(...['',...Object.keys(CLASSES)].map(c=>{const o=el('option',c||'Ma classe…');o.value=c;return o}));
+if(CLASSES[S.cl]&&CLASSES[S.cl].length)$('ps').append(...['',...CLASSES[S.cl]].map(c=>{const o=el('option',c||'Mes initiales…');o.value=c;return o}));
+else{const i=el('input','');i.id='ps';i.placeholder='Initiales + numéro';$('ps').replaceWith(i)}
+$('lv').hidden=true;
+let J=jour(),num=Math.floor(Date.parse(J)/864e5);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const VAC=[['10-19','10-23'],['12-24','12-31'],['01-01','01-08'],['02-15','02-19'],['03-26','04-09']];
+function semaine(fin=new Date(jour()+'T12:00')){let n=0;for(let d=new Date('2026-08-17T12:00');d<=fin;d.setDate(d.getDate()+7)){const x=d.toLocaleDateString('sv').slice(5);if(!VAC.some(v=>x>=v[0]&&x<=v[1]))n++}return Math.max(1,Math.min(n,38))}
+// niveau de difficulté : 1 jusqu’en novembre, 2 jusqu’en mars, 3 ensuite
+const niveau=()=>semaine()<13?1:semaine()<27?2:3;
+const Q=[...QUART.filter(q=>q[3].includes(S.lv)).map(q=>[q[0],q[2]+' · '+q[1],q[1]]),['biblio','⛩️ Grande bibliothèque','Bibliothèque']];
+const NOM=id=>Q.find(q=>q[0]===id)[2];
+
+let libre=false;
+function fini(id,pts){if(libre)return 'Entraînement : sans points.';const k=J+id;if(!S.done[k]){S.done[k]=1;const g=pts;S.xp+=g;save();carte();return '+'+g+' points'}return 'Déjà compté aujourd’hui : entraîne-toi librement.'}
+function fin(z,id,pts,t){if(malus){pts=Math.max(1,pts-malus);t+=' Indices : −'+malus+'.';malus=0}S.records=S.records||{};const avant=S.records[id]||0;if(pts>avant)S.records[id]=pts;S.visites=S.visites||{};S.visites[id]=(S.visites[id]||0)+1;save();
+ z.append(el('p',t+' '+fini(id,pts)),el('p',pts>avant?'⭐ Nouveau record : '+pts:'Ton meilleur essai : '+avant));carte();if(libre)z.append(el('button','Rejouer',()=>jouer(id)),el('button','Autres jeux',terrain))}
+// jeu rapide : 8 manches, un combo à battre
+function arcade(z,id,titre,manche){const key=J+id+(libre?'L':'');S.encours=S.encours||{};let {i=0,ok=0,combo=0}=S.encours[key]||{};const b=el('div','');z.append(el('h2',titre),el('button','⏸ Pause',()=>{z.replaceChildren(el('p','En pause. Rouvre ce quartier pour reprendre.'))}),b);
+ const garde=()=>{S.encours[key]={i,ok,combo};save()};
+ (function next(){if(i++>=8){delete S.encours[key];b.remove();if(titre.startsWith('🔎'))stat(NOM(id),ok,8);return fin(z,id,ok*2,ok+' sur 8.')}
+  const m=manche();b.replaceChildren(el('p','Manche '+i+'/8 · combo '+combo),el('h2',m.q));
+  mix(m.c).forEach(c=>b.append(el('button',c,()=>{if(c===m.r){ok++;combo++;garde();next()}else{combo=0;garde();b.replaceChildren(el('p','Réponse : '+m.r+'. '+(m.x||'')),el('button','Suite',next))}})))})()}
+function maths(z){const n=niveau(),r=m=>2+Math.floor(Math.random()*m);
+ arcade(z,'maths','Casse le code',()=>{const a=r(9*n),b=r(9),c=r(10*n),v=a*b+(n>1?c:0);return{q:a+' × '+b+(n>1?' + '+c:''),r:String(v),c:[v,v+b,v-1].map(String)}})}
+function memory(z,id){const paires=mix(PAIRES[id].split('|')).slice(0,6).map(p=>p.split('='));let un=null,trouve=0,essais=0,bloque=false;
+ const g=el('div','');g.className='memo';
+ mix(paires.flatMap((p,i)=>[[p[0],i],[p[1],i]])).forEach(([t,i])=>{const c=el('button','❔',()=>{if(bloque||c.textContent!=='❔')return;c.textContent=t;
+  if(!un){un={c,i};return}const a=un;un=null;essais++;
+  if(a.i===i){a.c.className=c.className='paire';if(++trouve===6){stat(NOM(id),6,essais);fin(z,id,Math.max(6,20-essais),'Trouvé en '+essais+' essais.')}}
+  else{bloque=true;setTimeout(()=>{a.c.textContent=c.textContent='❔';bloque=false},900)}});g.append(c)});
+ z.append(el('h2','🃏 Memory : '+NOM(id)),g)}
+function stat(d,ok,total){if(libre)return;S.stats=S.stats||{};const x=S.stats[d]=S.stats[d]||[0,0];x[0]+=ok;x[1]+=total;save()}
+// rythme : écoute puis tape le même motif
+function musique(z){const n=3+niveau(),gaps=Array.from({length:n-1},()=>Math.random()<.5?300:600);let ac,taps=[];
+ const bip=()=>{const o=ac.createOscillator();o.connect(ac.destination);o.start();o.stop(ac.currentTime+.08)};
+ const msg=el('p','Écoute, puis tape '+n+' fois avec le même rythme.');
+ z.append(el('h2','Studio rythme'),msg,el('button','▶ Écouter',()=>{ac=ac||new AudioContext();taps=[];let t=0;[0,...gaps].forEach(g=>setTimeout(bip,t+=g))}),
+ el('button','🥁 Taper',()=>{if(!ac)return;bip();taps.push(Date.now());if(taps.length<n)return;
+  const bons=gaps.filter((g,i)=>Math.abs(taps[i+1]-taps[i]-g)<140).length;taps=[];
+  if(bons===gaps.length)fin(z,'musique',16,'En rythme !');else msg.textContent=bons+' intervalles justes sur '+gaps.length+'. Réécoute et réessaie.'}))}
+function biblio(z){const b=BANQUE[S.lv],d=Object.keys(b)[(num*7)%Object.keys(b).length],t=b[d].slice(0,Math.max(3,Math.ceil(semaine()*b[d].length/38)));let l=mix(t);
+ arcade(z,'biblio',d,()=>{if(!l.length)l=mix(t);const [titre,texte]=l.pop();let s=texte.split('. ')[0];titre.split(/[^\p{L}]+/u).filter(m=>m.length>3).forEach(m=>s=s.replace(new RegExp(m,'gi'),'…'));
+  return{q:s,r:titre,x:(t.find(x=>x[0]===titre)||[])[2],c:[titre,...mix(b[d].map(x=>x[0]).filter(x=>x!==titre)).slice(0,2)]}})}
+function cyber(z){const f=el('iframe','');f.title='Mes jeux';f.src='jeux/mes-jeux.html#'+((num*11)%97+1);z.append(f,el('button','J’ai terminé',()=>fin(z,'cyber',5,'Bien joué.')))}
+const JEUX={};Q.forEach(([id])=>{if(id!=='biblio')JEUX[id]=id==='maths'?maths:id==='musique'?musique:id==='info'?cyber:PAIRES[id]?z=>memory(z,id):TRI[id]?z=>trier(z,id,NOM(id)):z=>ordonner(z,id,NOM(id))});
+// le type de jeu change d’un passage à l’autre ; au terrain libre, il est tiré au hasard
+Object.keys(JEUX).forEach(id=>{const propre=JEUX[id];JEUX[id]=z=>{z=$('zone');const d=NOM(id),t=BANQUE[S.lv][d],v=[propre];
+ if(t)v.push(z=>enquete(z,id,t));if(motsDe(d).length>5)v.push(z=>croises(z,id,d),z=>biffer(z,id,d),z=>gratte(z,id,d),z=>tram(z,id,d),z=>coffre(z,id,d));
+ v[libre?Math.floor(Math.random()*v.length):Math.floor(num/(Q.length-1))%v.length](z,id)}});
+function enquete(z,id,t){z=$('zone');let l=mix(indices(t));arcade(z,id,'🔎 Enquête : '+NOM(id),()=>{const [titre,s]=l.pop();return{q:s,r:titre,c:[titre,...mix(t.map(x=>x[0]).filter(x=>x!==titre)).slice(0,2)]}})}
+function jouer(id){malus=0;const z=$('zone');z.replaceChildren();JEUX[id](z);z.scrollIntoView({behavior:'smooth'})}
+const debloque=()=>S.done[jour()+'biblio']&&S.done[jour()+duJour()];
+function terrain(){const z=$('zone');libre=true;z.className='plein entre';$('retour').hidden=false;
+ if(!debloque()){z.replaceChildren(el('p','Le terrain s’ouvre après le quiz et le jeu du jour.'));return}
+ z.replaceChildren(el('h2','Terrain d’entraînement'),el('p','Joue autant que tu veux, sans points.'),...Object.keys(JEUX).map(id=>el('button',Q.find(q=>q[0]===id)[1],()=>jouer(id))))}
+function ouvrir(id){malus=0;const z=$('zone');z.replaceChildren();libre=false;z.className='';void z.offsetWidth;z.className='plein entre q-'+id;$('retour').hidden=false;
+ z.append(el('p',Q.find(q=>q[0]===id)[1]));
+ if(id==='biblio')return quizJour(z,false);
+ if(id!==duJour()){z.append(el('p','Ce quartier est fermé aujourd’hui.'));return}
+ if(S.done[jour()+id]){z.append(el('p','Jeu du jour terminé. Reviens demain.'));return}JEUX[id](z);z.scrollIntoView({behavior:'smooth'})}
+const PER={maths:'MSN 33, nombres et opérations',francais:'L1 36, fonctionnement de la langue',allemand:'L2 36, fonctionnement de la langue',anglais:'L3 36, fonctionnement de la langue',musique:'A 32 Mu, perception musicale'};
+const duJour=(x)=>{const j=Q.map(q=>q[0]).filter(i=>i!=='biblio');return j[(x?Math.floor(Date.parse(x)/864e5):num)%j.length]};
+function defi(){const j=duJour(),nom=Q.find(q=>q[0]===j)[1],fait=k=>S.done[jour()+k]?'✅ ':'';
+ $('defi').replaceChildren(el('h2','Défi du jour'),el('button',fait('biblio')+'Quiz du jour',()=>ouvrir('biblio')),el('button',fait(j)+'Jeu : '+nom,()=>ouvrir(j)),el('button',fait('hier')+'Quiz d’hier',()=>{$('zone').className='plein entre';$('retour').hidden=false;quizJour($('zone'),true)}),el('p',PER[j]?'PER '+PER[j]:''))}
+const TAMPONS={10:['Découvrir un 1er métier','Découvrir un 2e métier','Découvrir un 3e métier','Rédiger mon CV','Écrire ma lettre','Postuler pour un stage','Faire mon stage','Village des métiers'],
+11:['Préparer mon stage','Faire mon stage de novembre','Raconter mon stage','Remercier l’entreprise','Mettre à jour mon CV','Explorer une formation','Envoyer une candidature','Préparer un entretien']};
+function perso(){S.tampons=S.tampons||{};
+ $('passeport').replaceChildren(...TAMPONS[S.lv].map((t,i)=>{const k=S.lv+'-'+i,b=el('button',(S.tampons[k]?'🟢 ':'⚪ ')+t,()=>{S.tampons[k]=!S.tampons[k];save();perso()});return b}));
+ const lundi=new Date(jour()+'T12:00');lundi.setDate(lundi.getDate()-(lundi.getDay()+6)%7);
+ const n=[0,1,2,3,4].filter(i=>{const d=new Date(lundi);d.setDate(d.getDate()+i);const x=d.toLocaleDateString('sv');return S.done[x+'biblio']&&S.done[x+duJour(x)]}).length;
+ const j=el('progress','');j.max=5;j.value=n;j.style.width='100%';
+ $('majauge').replaceChildren(j,el('p',n+' jour(s) complet(s) sur 5 cette semaine'+(n===5?'. Bravo, semaine pleine ! 🎉':n?'. Continue !':'. Commence par le quiz du jour.')))}
+function forces(){const st=S.stats||{};
+ $('forces').replaceChildren(...Q.filter(q=>q[0]!=='biblio').map(([id,lieu,d])=>{const x=st[d],p=x?Math.round(100*x[0]/Math.max(x[0],x[1])):null;
+  const l=el('div',lieu+' : '+(p===null?'pas encore joué':p+' % '+(p<50?'🔴 à travailler':p<75?'🟠 en progrès':'🟢 point fort')));if(p!==null){const j=el('progress','');j.max=100;j.value=p;l.append(j)}return l}))}
+function profil(){const ok=S.cl&&S.ps;for(const k of ['lv','cl','ps'])$(k).hidden=!!ok;$('moi').textContent=ok?S.ps+' · classe '+S.cl+' · '+S.lv+'e':'Première fois : choisis ton année, ta classe et ton pseudo.'}
+function decor(){const v=S.visites||{};
+ document.documentElement.style.setProperty('--c',S.coul||'#22e4ff');$('coul').value=S.coul||'#22e4ff';
+ const titres=['Nouveau dans la ville',...Q.filter(q=>(v[q[0]]||0)>=3).map(q=>'Maître : '+q[2])];
+ $('titre').replaceChildren(...titres.map(t=>el('option',t)));$('titre').value=titres.includes(S.titre)?S.titre:titres[0];
+ $('avatar').hidden=!(S.cl&&S.ps);
+ const ids=Q.filter(q=>q[0]!=='biblio').map(q=>q[0]),n=ids.filter(i=>v[i]).length;
+ $('lumiere').textContent='🏙️ '+n+' quartier(s) illuminé(s) sur '+ids.length+(n===ids.length?'. Toute la ville brille ! 🎆':'')}
+function carte(){decor();forces();profil();perso();defi();if(!S.base||S.base.q!==quinzaine()){S.base={q:quinzaine(),xp:S.xp};save()}
+ const qx=S.xp-S.base.xp,max=PAR_JOUR*joursQ(quinzaine()),pc=Math.min(100,Math.round(100*qx/max));
+ $('prix').replaceChildren(el('p','Mes défis de la quinzaine : '+qx+' points sur '+max+' ('+pc+' %)'),el('p','Prix de classe, comportement et défis réunis : '+PRIX_CLASSE.map(([p,n])=>n+' à '+p+' %').join(', ')+'.'));$('xp').textContent=S.xp+' points';
+ $('map').replaceChildren(...Q.map(([id,n])=>{const b=el('button',(S.done[jour()+id]?'✅ ':'')+n.split(' · ')[0],()=>ouvrir(id));b.title=n;b.style.left=LIEUX[id][0]+'%';b.style.top=LIEUX[id][1]+'%';b.className='pin'+(S.done[jour()+id]?' ok':id===duJour()||id==='biblio'?' hot':' non');if((S.visites||{})[id])b.className+=' allume';return b}));const tl=$('libre');tl.textContent=debloque()?'🌀 Ouvrir le terrain libre':'🔒 Terrain libre : fais le quiz et le jeu du jour';}
+function objectifs(){const d=jour().slice(5),a=AGENDA.filter(x=>d>=x[0]&&d<=x[1]&&(!x[2]||x[2]===S.lv));
+ const vac=VAC.some(v=>d>=v[0]&&d<=v[1]);
+ $('obj').replaceChildren(el('h2','Mission de la semaine '+semaine()),...(vac?[el('p','Vacances : joue si tu en as envie, rien n’est obligatoire.'),el('p','À la reprise : '+(AGENDA.filter(x=>x[0]>(d>='12-24'?'01-01':d)&&(!x[2]||x[2]===S.lv)).sort((a,b)=>a[0].localeCompare(b[0]))[0]||AGENDA[0])[4])]:a.length?a.map(x=>el('p',x[3]+' : '+x[4])):[el('p','Tenir les règles de la classe toute la semaine.')]))}
+const INTERDIT=/(merd|put|sex|bite|couill|encul|conn|nazi|hitler|porn|fuck|shit|pute|chatte|zizi)/i;
+for(const k of ['lv','cl','ps']){$(k).value=S[k];$(k).onchange=e=>{setTimeout(()=>location.reload(),50);if(k==='ps'&&INTERDIT.test(e.target.value)){e.target.value='';alert('Ce pseudo n’est pas accepté. Choisis-en un autre.');return}if(k==='cl')S.lv=e.target.value.startsWith('11')?'11':'10';S[k]=e.target.value.trim();save();objectifs();location.reload();$('zone').replaceChildren()}}
+const code=()=>{const t=btoa(encodeURIComponent(JSON.stringify(S)));return t+'.'+somme(t)};
+$('bilan').onclick=()=>{if(!S.cl||!S.ps)return alert('Indique ta classe et ton pseudo.');$('code').value=code();
+ $('pdf').replaceChildren(el('h1','GVA Missions : bilan'),el('p',S.ps+', classe '+S.cl+', '+S.lv+'e'),el('p',S.xp+' points au '+jour()+', quinzaine au '+quinzaine()),el('p','Code : '+code()));print()};
+$('rest').onclick=()=>{try{const [t,c]=$('code').value.trim().split('.');if(somme(t)!==+c)throw 0;S=JSON.parse(decodeURIComponent(atob(t)));save();location.reload()}catch(e){alert('Code incomplet ou modifié.')}};
+MISSIONS.filter(x=>jour()>=x.du&&jour()<=x.au&&(!x.niv||x.niv===S.lv)).forEach(x=>setTimeout(()=>$('obj').append(el('p','⭐ '+x.texte))));
+// [début de période, mot mystère, indice] : une lettre de plus chaque vendredi
+const ENIGMES=[['2026-08-21','COURAGE','Il en faut pour lever la main.'],['2026-11-06','RESPECT','On le donne et on le reçoit.'],['2027-01-15','EQUIPE','Seul on va vite, ensemble plus loin.'],['2027-02-26','EFFORT','Il compte même quand on rate.'],['2027-04-16','REUSSITE','Le terminus de la ligne.']];
+const en=[...ENIGMES].reverse().find(e=>jour()>=e[0]);
+if(en){const k=Math.min(en[1].length,Math.floor((Date.parse(jour())-Date.parse(en[0]))/6048e5)+1);
+ $('enigme').textContent='Indice : '+en[2]+' '+[...en[1]].map((c,i)=>i<k?c:'_').join(' ')}
+$('prop').onclick=()=>{const t=$('idee').value.trim();if(!t)return;const msg='Proposition de mission de '+(S.ps||'?')+' ('+(S.cl||'?')+') : '+t;
+ $('pm').textContent=msg+' Envoie ce message à ton enseignant.';navigator.clipboard&&navigator.clipboard.writeText(msg)};
+$('zero').onclick=async()=>{if(await demander('Demande à ton enseignant de saisir son mot de passe.',['prof','mc'])&&confirm('Effacer tes points, tes jeux et ton passeport sur cet appareil ? Sauvegarde d’abord ton code.')){localStorage.removeItem('capmission2');location.reload()}};
+for(const k in PAIRES_ELEVES)if(PAIRES[k])PAIRES[k]+='|'+PAIRES_ELEVES[k];
+$('pc').onclick=()=>{const net=i=>$(i).value.replace(/[|=]/g,' ').trim(),a=net('pa'),b=net('pb');if(!a||!b)return;const msg='PAIRE;'+$('pd').value+';'+a+';'+b;$('pr').textContent=msg+'  → envoie ce texte à ton enseignant.';navigator.clipboard&&navigator.clipboard.writeText(msg)};
+$('titre').onchange=e=>{S.titre=e.target.value;save()};
+$('coul').onchange=e=>{S.coul=e.target.value;save();decor()};
+const defiCal=()=>{const d=jour().slice(5),a=AGENDA.filter(x=>d>=x[0]&&d<=x[1]&&(!x[2]||x[2]===S.lv)).at(-1);return a?a[4]:'Aider quelqu’un et noter comment'};
+$('dc').textContent=defiCal();$('preuve').value=(S.preuves||{})[quinzaine()]||'';
+$('pv').onclick=()=>{const t=$('preuve').value.trim();if(!t)return;S.preuves=S.preuves||{};S.preuves[quinzaine()]=t;save();alert('Preuve enregistrée. Elle partira avec ton fichier.')};
+$('mail').onclick=()=>{if(!S.cl||!S.ps)return alert('Choisis ta classe et tes initiales.');const q=quinzaine();envoyer('gva-eleve-'+S.cl+'-'+S.ps+'-'+q+'.json',{type:'eleve',etat:S,qx:S.xp-(S.base?S.base.xp:S.xp),e:S.ps,cl:S.cl,q,xp:S.xp,stats:S.stats||{},preuves:{}},S.cl)};
+$('envoi').onclick=()=>{if(!S.cl||!S.ps)return alert('Indique ta classe et tes initiales.');const q=quinzaine();telecharger('gva-eleve-'+S.cl+'-'+S.ps.toUpperCase()+'-'+q+'.json',{type:'eleve',etat:S,qx:S.xp-(S.base?S.base.xp:S.xp),e:S.ps.toUpperCase(),cl:S.cl,q,xp:S.xp,stats:S.stats||{},preuves:S.preuves&&S.preuves[q]?{[q]:S.preuves[q]}:{}})};
+rappel('rap','Envoie ton fichier à ton maître de classe.');
+$('libre').onclick=terrain;
+frise($('frise'),S.cl||S.lv);parcours();metier();
+$('retour').onclick=()=>{const z=$('zone');z.className='';z.replaceChildren(el('p','Choisis une ville sur la carte.'));$('retour').hidden=true;$('map').scrollIntoView({behavior:'smooth'})};
+$('restf').onchange=async e=>{$('msg2').textContent=await fichiers(e,n=>{if(n.type!=='eleve'||!n.etat)return false;S=n.etat;save();setTimeout(()=>location.reload(),300)})};
+const m=decodeURIComponent(location.hash.slice(1));
+ajusterAgenda();carte();objectifs();if(m)$('obj').append(el('p','Mission spéciale : '+m));
+</script></body></html>

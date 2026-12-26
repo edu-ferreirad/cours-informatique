@@ -1,0 +1,21 @@
+// [id, discipline, lieu, années] : grille horaire CO 10e et 11e CT
+const QUART=[['francais','Français','🥐 Montréal','10 11'],['maths','Mathématiques','🧮 Bangalore','10 11'],['allemand','Allemand','🐻 Berlin','10 11'],['anglais','Anglais','💂 London','10 11'],['info','Informatique','🕹️ Tokyo','10 11'],['histoire','Histoire','🏛️ Rome','10 11'],['geo','Géographie','🦒 Nairobi','10 11'],['bio','Biologie','🌿 Manaus','10'],['physique','Physique','🚀 CERN','11'],['citoyen','Citoyenneté','🗳️ Athènes','11'],['medias','Médias et images','🎬 Los Angeles','11'],['arts','Arts visuels','🎨 Mexico','10'],['musique','Musique','🎧 La Havane','10'],['eps','Éducation physique','🏟️ Sydney','10 11'],['iosp','Orientation (IOSP)','💼 Singapour','10 11'],['oral','Expression orale','🎤 New York','10 11']];
+Object.assign(PAIRES,{geo:'Vaud=Lausanne|Valais=Sion|Neuchâtel=Neuchâtel|Fribourg=Fribourg|Jura=Delémont|Berne=Berne|Tessin=Bellinzone|Grisons=Coire|Lucerne=Lucerne|Thurgovie=Frauenfeld',physique:'force=newton|énergie=joule|puissance=watt|tension=volt|courant=ampère|résistance=ohm|masse=kilogramme|fréquence=hertz|pression=pascal',arts:'bleu + jaune=vert|rouge + jaune=orange|bleu + rouge=violet|portrait=visage|paysage=nature|nature morte=objets|perspective=profondeur|contraste=opposition'});
+// trier : catégorie:élément,élément
+const TRI={bio:'vertébré:truite,grenouille,lézard,aigle,chauve-souris|invertébré:araignée,escargot,méduse,abeille,ver de terre',
+citoyen:'législatif:voter une loi,Conseil national,Grand Conseil,Conseil des États|exécutif:Conseil fédéral,Conseil d’État,appliquer les lois|judiciaire:tribunal,juger un conflit,juge',
+medias:'fait:Il a plu hier,Le Léman borde Genève,La séance dure 45 minutes,Ce film est sorti en salle|opinion:Ce film est nul,Le foot est le meilleur sport,L’été est trop long,Cette photo est magnifique',
+eps:'endurance:courir 20 minutes,nager longtemps,randonnée,vélo|force:pompes,grimper à la corde,squats|souplesse:grand écart,toucher ses pieds,étirements'};
+// ordre : les étapes sont données dans le bon ordre
+const ORDRE={histoire:['Fondation de Rome|Chute de l’Empire romain d’Occident|Pacte fédéral de 1291|Arrivée de Colomb en Amérique|Escalade de Genève|Révolution française|Genève rejoint la Suisse|Première Guerre mondiale|Seconde Guerre mondiale|Chute du mur de Berlin'],
+iosp:['Découvrir ses intérêts|Se renseigner sur les métiers|Faire un stage|Rédiger son CV|Écrire sa lettre|Envoyer sa candidature|Préparer l’entretien|Signer le contrat'],
+oral:['Saluer le public|Annoncer le sujet|Présenter le plan|Développer la première idée|Développer la seconde idée|Conclure|Remercier|Répondre aux questions']};
+function trier(z,id,nom){const g=TRI[id].split('|').map(x=>x.split(':')),noms=g.map(x=>x[0]);
+ let l=mix(g.flatMap(([c,e])=>e.split(',').map(x=>[x,c]))).slice(0,8),i=0,ok=0;const fin_t=Date.now()+40000,b=el('div','');z.append(el('h2','⚡ Tri express : 40 secondes'),b);
+ (function suite(){if(i===l.length||Date.now()>fin_t){b.remove();stat(nom,ok,l.length);return fin(z,id,ok*2,ok+' bien classés sur '+l.length+'.')}
+  b.replaceChildren(el('h2',l[i][0]),...noms.map(n=>el('button',n,()=>{if(n===l[i][1])ok++;i++;suite()})))})()}
+function ordonner(z,id,nom){const tout=ORDRE[id][0].split('|'),choix=mix(tout.map((t,i)=>i)).slice(0,5),juste=[...choix].sort((a,b)=>a-b);let i=0,fautes=0;
+ const g=el('div','');z.append(el('h2','🧩 Remets dans l’ordre'),el('p','Touche les étapes de la première à la dernière.'),g);
+ choix.forEach(n=>{const c=el('button',tout[n],()=>{if(n!==juste[i]){fautes++;c.classList&&c.classList.add('faux');setTimeout(()=>c.classList&&c.classList.remove('faux'),500);return}
+  c.disabled=true;c.textContent=(++i)+'. '+tout[n];if(i===5){stat(nom,5,5+fautes);fin(z,id,Math.max(4,15-fautes*2),fautes+' erreur(s).')}});g.append(c)})}
+const LIEUX={"francais": [29.7, 26.9], "maths": [71.4, 49.7], "allemand": [53.6, 22.1], "anglais": [48.9, 21.4], "info": [88.6, 33.8], "histoire": [53.3, 32.4], "geo": [60.3, 59.3], "bio": [33.3, 60.7], "physique": [51.7, 28.3], "citoyen": [57.8, 33.8], "medias": [17.2, 35.2], "arts": [22.5, 45.5], "musique": [29.2, 44.1], "eps": [91.9, 81.4], "iosp": [78.9, 57.9], "oral": [27.8, 33.1], "biblio": [58.3, 40.7]};

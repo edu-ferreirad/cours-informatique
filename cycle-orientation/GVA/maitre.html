@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GVA Missions, Maître de classe</title><link rel="stylesheet" href="style.css"></head><body><h2>Maître de classe</h2><section id="frise"></section><p><a href="index.html">Accueil</a> · <a href="tutoriel.html">Tutoriel</a></p><section id="rap" hidden></section>
+<section><h3>1. Réglages, une fois en début d’année</h3><select id="cl" aria-label="Classe"></select><label>Profs participants <input type="number" id="np" min="1" value="1" style="width:5em"></label><textarea id="el" aria-label="Élèves" placeholder="Initiales + numéro, un par ligne : AB1"></textarea><button id="cfg">Enregistrer et télécharger classes.js</button></section>
+<section><h3>2. Importer les fichiers reçus</h3><input type="file" id="imp" accept=".json,.txt" multiple aria-label="Fichiers reçus"><p id="res2" role="status"></p></section>
+<section><h3>3. Bilan</h3><label>Quinzaine <select id="q"></select></label><p id="jauge"></p><progress id="bar" max="100" aria-label="Comportement de la classe"></progress><button id="proj">📽️ Montrer le résultat à la classe</button><table id="tab"></table></section>
+<section><h3>4. Évolution de l’année</h3><table id="evo"></table><button id="arch">Exporter la sauvegarde</button></section><section><h3>5. Outils</h3><p><b>Mon adresse pour les envois de cette classe</b></p><input type="email" id="adr" aria-label="Adresse mail" placeholder="adresse professionnelle"><button id="aok">Télécharger contact.js</button>
+<p><b>Mission</b></p><label>Du <input type="date" id="du"></label> <label>au <input type="date" id="au"></label><input id="mi" aria-label="Mission" placeholder="Texte de la mission"><button id="pub">Ajouter et télécharger missions.js</button>
+<p><b>Ajouter une échéance à la frise</b></p><input type="date" id="ed" aria-label="Date de l’échéance"><input id="en" aria-label="Nom" placeholder="ex. La parole est une voie"><button id="eok">Ajouter et télécharger echeances.js</button>
+<p><b>Paires des élèves (après relecture)</b></p><textarea id="props" aria-label="Paires" placeholder="Lignes PAIRE;…"></textarea><button id="pok">Télécharger paires.js</button>
+<p><b>Nouveaux mots de passe</b> (10 caractères minimum)</p><input type="password" id="mp" aria-label="Enseignants" placeholder="Enseignants"><input type="password" id="mm" aria-label="Maître de classe" placeholder="Maître de classe"><button id="gen">Télécharger acces.js</button>
+<p><b>Voir le jeu à une autre date</b></p><input type="date" id="sim" aria-label="Date"><button id="voirj">Simuler</button></section><p id="msg" role="status"></p><script src="commun.js"></script><script src="gva.js"></script><script src="classes.js"></script><script src="contact.js"></script><script src="echeances.js"></script><script src="temps.js"></script><script src="acces.js"></script><script src="verrou.js"></script><script>
+let D=lire('gvamc',{classe:'',eleves:[],profs:1,cours:{},bilans:{}});
+D.listes=Object.assign({},CLASSES,D.listes);$('cl').append(...Object.keys(CLASSES).map(c=>el('option',c)));D.classe=CLASSES[D.classe]?D.classe:Object.keys(CLASSES)[0];D.eleves=D.listes[D.classe];
+const save=()=>{ecrire('gvamc',D);voir()};
+const lignes=(t,l)=>$(t).replaceChildren(...l.map(r=>{const tr=el('tr','');r.forEach(v=>tr.append(el('td',v)));return tr}));
+// chaque modification de la liste vaut à partir de la quinzaine en cours : le passé ne bouge pas
+function listeQ(q){const v=(D.versions||{})[D.classe]||[];return (v.filter(x=>x.q<=q).pop()||{l:D.eleves}).l}
+function calc(q){const C=Object.values(D.cours).filter(c=>c.q===q&&c.classe===D.classe&&!c.sup);
+ return listeQ(q).map(e=>{let pts=0,max=0;const notes=[];C.forEach(c=>{const x=c.cas.filter(k=>k.e===e);if(x.some(k=>k.lib==='Absent'))return;
+   max+=10*c.per;pts+=Math.min(10*c.per,Math.max(0,10*c.per+x.reduce((s,k)=>s+k.pts,0))+c.lecture);x.forEach(k=>notes.push(k.lib))});
+  const j=(D.bilans[q]||{})[D.classe+'|'+e];return{e,pts,max,notes,jeux:j?j.xp:'—',preuve:j&&j.preuves?Object.values(j.preuves).join(' ; '):''}})}
+const taux=l=>{const m=l.reduce((s,x)=>s+x.max,0);return m?Math.min(100,Math.round(100*l.reduce((s,x)=>s+x.pts,0)/m)):0};
+function voir(){$('cl').value=D.classe;$('np').value=D.profs;$('el').value=D.eleves.join('\n');
+ const q=$('q').value,l=calc(q),profs=new Set(Object.values(D.cours).filter(c=>c.q===q&&!c.sup).map(c=>c.disc)).size;
+ $('jauge').textContent='Comportement de la classe : '+taux(l)+' %. Disciplines reçues : '+profs+' sur '+D.profs+'. Fichiers élèves : '+Object.keys(D.bilans[q]||{}).filter(k=>k.startsWith(D.classe+'|')).length+' sur '+listeQ(q).length+'.';$('bar').value=taux(l);
+ const n=listeQ(q).length,max=PAR_JOUR*joursQ(q),defis=n?Math.round(100*listeQ(q).reduce((s,e)=>s+Math.min(max,((D.bilans[q]||{})[D.classe+'|'+e]||{}).qx||0),0)/(n*max)):0,score=Math.round((taux(l)+defis)/2),prix=PRIX_CLASSE.filter(x=>score>=x[0]&&defis>=x[2]).pop();
+ $('jauge').textContent+=' Défis : '+defis+' %. Score de classe : '+score+' % → '+(prix?prix[1]:'pas encore de prix')+'.';
+ lignes('tab',[['Élève','Comportement','Remarques','Jeux (total)','Défi prouvé'],...l.map(x=>[x.e,x.pts+' / '+x.max,x.notes.join(', '),x.jeux,x.preuve])]);
+ lignes('evo',[['Quinzaine','Comportement'],...QB.filter(d=>Object.values(D.cours).some(c=>c.q===d&&!c.sup)).map(d=>[d,taux(calc(d))+' %'])])}
+$('q').append(...QB.map(d=>el('option',d)));$('q').value=quinzaine();$('q').onchange=voir;
+$('cl').onchange=()=>{D.classe=$('cl').value;D.eleves=D.listes[D.classe]||[];save()};
+$('cfg').onclick=()=>{D.profs=+$('np').value||1;const avant=D.listes[D.classe]||[],nouv=[...new Set($('el').value.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
+ D.versions=D.versions||{};const v=D.versions[D.classe]=D.versions[D.classe]||(avant.length?[{q:'',l:avant}]:[]),depuis=v.length?quinzaine():'';
+ D.versions[D.classe]=v.filter(x=>x.q!==depuis).concat({q:depuis,l:nouv});D.eleves=D.listes[D.classe]=nouv;save();
+ const x=document.createElement('a');x.href=URL.createObjectURL(new Blob(['const CLASSES='+JSON.stringify(D.listes)+';'],{type:'text/javascript'}));x.download='classes.js';x.click()};
+frise($('frise'));
+$('imp').onchange=async e=>{const inconnus=[];const r=await fichiers(e,n=>{
+  if(n.type==='prof'){for(const [k,c] of Object.entries(n.cours))if(!D.cours[k]||c.maj>D.cours[k].maj)D.cours[k]=c}
+  else if(n.type==='eleve'){const i=String(n.e).toUpperCase();if(!(D.listes[n.cl]||[]).includes(i)){inconnus.push(i+' ('+n.cl+')');return false}(D.bilans[n.q]=D.bilans[n.q]||{})[n.cl+'|'+i]=n}
+  else if(n.type==='sauvegarde')D=n.D;else return false});
+ const t=r+(inconnus.length?' Refusé car initiales ou classe absentes de tes listes : '+inconnus.join(', ')+'.':'');
+ const c=Object.values(D.cours).sort((a,b)=>b.maj-a.maj)[0];if(c&&D.listes[c.classe]){D.classe=c.classe;D.eleves=D.listes[c.classe];$('cl').value=c.classe;$('q').value=c.q}
+ save();$('res2').textContent='✅ '+t+' Classe affichée : '+D.classe+'.'};
+$('arch').onclick=()=>telecharger('gva-sauvegarde-'+D.classe+'-'+jour()+'.json',{type:'sauvegarde',D});
+const fichierJs=(nom,txt)=>{const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));x.download=nom;x.click()};
+$('pub').onclick=()=>{const texte=$('mi').value.trim(),du=$('du').value,au=$('au').value;if(!texte||!du||!au)return;D.missions=(D.missions||[]).concat({texte,du,au,niv:''});$('mi').value='';save();fichierJs('missions.js','const MISSIONS='+JSON.stringify(D.missions)+';')};
+$('eok').onclick=()=>{const d=$('ed').value,n=$('en').value.trim();if(!d||!n)return;const l=[...ECHEANCES,...(D.ech||[])].filter((e,i,a)=>a.findIndex(x=>x.join()===e.join())===i);D.ech=l.concat([[d,n]]);$('en').value='';save();fichierJs('echeances.js','const ECHEANCES='+JSON.stringify(D.ech)+';')};
+$('aok').onclick=()=>{const a=$('adr').value.trim();if(!/^[^\s@?&]+@[^\s@?&]+\.[a-z]{2,}$/i.test(a)){$('msg').textContent='Adresse non valide.';return}
+ D.contacts=Object.assign({},CONTACTS,D.contacts,{[D.classe]:a});save();fichierJs('contact.js','const CONTACTS='+JSON.stringify(D.contacts)+';')};
+$('pok').onclick=()=>{D.paires=D.paires||{};$('props').value.split('\n').map(l=>l.trim()).filter(l=>/^PAIRE;(francais|allemand|anglais|geo|physique|arts);[^;|=]+;[^;|=]+$/.test(l)).forEach(l=>D.paires[l]=1);$('props').value='';save();
+ const o={};Object.keys(D.paires).forEach(k=>{const [,d,a,b]=k.split(';');o[d]=(o[d]?o[d]+'|':'')+a+'='+b});fichierJs('paires.js','const PAIRES_ELEVES='+JSON.stringify(o)+';')};
+$('gen').onclick=async()=>{const a=$('mp').value,b=$('mm').value;if(a.length<10||b.length<10||a===b){$('msg').textContent='Deux mots de passe différents, d’au moins 10 caractères.';return}
+ fichierJs('acces.js','const ACCES='+JSON.stringify({prof:await empreinte(a),mc:await empreinte(b)})+';');$('mp').value=$('mm').value=''};
+$('voirj').onclick=()=>{if($('sim').value)location.href='jeu.html?date='+$('sim').value};
+$('proj').onclick=()=>{const q=$('q').value,L=listeQ(q),max=PAR_JOUR*joursQ(q),defis=L.length?Math.round(100*L.reduce((a,e)=>a+Math.min(max,((D.bilans[q]||{})[D.classe+'|'+e]||{}).qx||0),0)/(L.length*max)):0,comp=taux(calc(q)),score=Math.round((comp+defis)/2);
+ const d=el('dialog','');d.style.cssText='width:92vw;max-width:900px;text-align:center;font-size:22px';
+ d.append(el('h1',score>=PRIX_CLASSE[0][0]&&defis>=PRIX_CLASSE[0][2]?'🏆 GAGNÉ !':'💪 Pas encore'),el('h2','Classe '+D.classe+' : '+score+' %'),el('p','Comportement '+comp+' % · Défis '+defis+' %'));
+ PRIX_CLASSE.forEach(([p,n,m])=>d.append(el('p',score>=p&&defis>=m?'✅ '+n+' : gagné':'🔒 '+n+' : il faut '+p+' % au total et '+m+' % de défis')));
+ const b=el('progress','');b.max=100;b.value=score;d.append(b,el('button','Fermer',()=>{d.close();d.remove()}));document.body.append(d);d.showModal()};
+rappel('rap','Demande les fichiers aux élèves et aux collègues.');voir();
+[...document.body.children].forEach(x=>x.dataset.v=1,0);document.body.style.visibility='hidden';
+if(ACCES.prof||ACCES.mc){document.body.style.visibility='';const m=[...document.querySelectorAll('section')];m.forEach(x=>x.hidden=true);demander('Mot de passe maître de classe',['mc']).then(ok=>{if(ok)m.forEach(x=>x.hidden=false);else location.href='index.html'})}else document.body.style.visibility='';
+</script></body></html>

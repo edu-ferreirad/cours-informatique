@@ -1,0 +1,1 @@
+const PAIRES_ELEVES={};
