@@ -1,4 +1,5 @@
-const $=i=>document.getElementById(i);
+const CACHE_ID={};
+const $=i=>document.getElementById(i)||CACHE_ID[i]; // retrouve aussi un bloc rangé hors de la page
 const el=(t,x,f)=>{const e=document.createElement(t);e.textContent=x;if(f)e.onclick=f;return e};
 const SIMU=new URLSearchParams(location.search||'').get('date');
 const jour=()=>SIMU||new Date().toLocaleDateString('sv');

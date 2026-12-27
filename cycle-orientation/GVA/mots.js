@@ -12,7 +12,7 @@ const DICO={
 'Médias et images':'source|origine d’une information;titre|annonce un article;rumeur|information non vérifiée;légende|texte sous une image;publicité|cherche à faire acheter;journaliste|vérifie et informe;cadrage|choix de ce qu’on montre;montage|assemblage de plans;reportage|enquête sur le terrain;une|première page d’un journal',
 'Musique':'note|son écrit;rythme|organisation des durées;tempo|vitesse du morceau;portée|cinq lignes;mélodie|suite de notes;accord|notes jouées ensemble;silence|pause écrite;refrain|partie qui revient;orchestre|grand groupe de musiciens;gamme|notes dans l’ordre'};
 const motsDe=d=>{const s=SUPP[S.lv][d]||SUPP[11][d]||SUPP[10][d];
- return (s||(DICO[d]||'').split(';').map(x=>x.split('|'))).map(([m,i])=>[m.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(),i]).filter(x=>/^[A-Z]{3,10}$/.test(x[0]))};
+ return [...(s||(DICO[d]||'').split(';').map(x=>x.split('|'))),...(typeof LEXIQUE!=='undefined'&&(LEXIQUE[S.lv]||{})[d]||[])].map(([m,i])=>[m.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(),i]).filter(x=>/^[A-Z]{3,10}$/.test(x[0]))};
 function biffer(z,id,d){const N=10,g=Array(N*N).fill(''),places=[];
  for(const [m,indice] of mix(motsDe(d))){for(let e=0;e<60&&places.length<6;e++){const h=Math.random()<.5,x=Math.floor(Math.random()*(h?N-m.length+1:N)),y=Math.floor(Math.random()*(h?N:N-m.length+1));
   const c=[...m].map((_,i)=>(y+(h?0:i))*N+x+(h?i:0));if(c.every((p,i)=>!g[p]||g[p]===m[i])){c.forEach((p,i)=>g[p]=m[i]);places.push({m,indice,c});break}}}

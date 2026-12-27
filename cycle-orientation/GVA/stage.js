@@ -22,13 +22,15 @@ function phase(){const d=jour(),[a,b]=debutStage(),dans=x=>Math.ceil((Date.parse
 function parcours(){const z=$('stage'),auj=jour(),[cle,titre,n,tourne]=phase(),k=S.lv+cle,i=(S.etape||{})[k]||0,fait=S.done[auj+'stage'];
  const champ=el('input','');champ.placeholder='Ce que j’ai fait, en quelques mots';champ.setAttribute('aria-label','Ma preuve');champ.style.width='90%';
  const texte=n[i%n.length];
- z.replaceChildren(el('h3',titre),...(!tourne&&i>=n.length?[el('p','🎉 Parcours terminé, tu es prêt·e !')]:fait?[el('p','✅ Défi du jour fait. La suite demain.')]:[el('p',texte),champ,el('button','Valider (+3)',()=>{const t=champ.value.trim();if(t.length<5)return;S.carnet=S.carnet||[];S.carnet.push([auj,texte,t]);S.etape=S.etape||{};S.etape[k]=i+1;S.done[auj+'stage']=1;S.xp+=3;save();carte();parcours()})]),
+ z.replaceChildren(el('h3',titre),...(!tourne&&i>=n.length?[el('p','🎉 Parcours terminé, tu es prêt·e !')]:fait?[el('p','✅ Défi du jour fait. La suite demain.')]:[el('p',texte),champ,el('button','Valider (+3)',()=>{const t=champ.value.trim();if(t.length<5||!confirm('Je certifie que c’est vrai. Une fausse déclaration coûte 5 points.'))return;S.carnet=S.carnet||[];S.carnet.push([auj,texte,t]);S.etape=S.etape||{};S.etape[k]=i+1;S.done[auj+'stage']=1;S.xp+=3;save();carte();parcours()})]),
  ...(Array.isArray(S.carnet)?S.carnet:[]).slice(-3).map(([d,q,t])=>el('p','• '+q+' : '+t)))}
 // ajoute au calendrier les semaines propres à la classe
 function ajusterAgenda(){const [a,b]=debutStage();if(S.lv==='10')AGENDA.push([a.slice(5),b.slice(5),'10','Stage '+(S.cl||''),'Arriver à l’heure et poser des questions'])}
-function metier(){const z=$('metier'),auj=jour(),m=METIERS[(Math.floor(Date.parse(auj)/864e5)*7)%METIERS.length],nom=m[0]+' ('+m[1]+')';S.gouts=S.gouts||{};
- const vote=v=>{S.gouts[nom]=v;if(!S.done[auj+'metier']){S.done[auj+'metier']=1;S.xp+=2}save();carte();metier()};
+const boiteMetier=el('div','');
+function metier(){const auj=jour(),m=METIERS[(Math.floor(Date.parse(auj)/864e5)*7)%METIERS.length];S.gouts=S.gouts||{};
+ const nomDe=x=>x[0]+' ('+x[1]+')';
+ const votes=nom=>{const d=el('div','');[['👍 J’aime',true],['👎 Pas pour moi',false]].forEach(([t,v])=>d.append(el('button',(S.gouts[nom]===v?'✅ ':'')+t,()=>{S.gouts[nom]=v;if(!S.done[auj+'metier']){S.done[auj+'metier']=1;S.xp+=2}save();carte();metier()})));return d};
  const aimes=Object.keys(S.gouts).filter(k=>S.gouts[k]),choix=el('select',''),autre=el('div','');choix.setAttribute('aria-label','Explorer un métier');
- choix.append(el('option','🔍 Explorer tous les métiers…'),...METIERS.map((x,i)=>{const o=el('option',x[0]+' ('+x[1]+')');o.value=i;return o}));
- choix.onchange=()=>autre.replaceChildren(METIERS[choix.value]?ficheMetier(METIERS[choix.value]):el('p',''));
- z.replaceChildren(ficheMetier(m),...(S.done[auj+'metier']?[el('p','✅ Vu aujourd’hui.')]:[el('button','👍 J’aime',()=>vote(true)),el('button','👎 Pas pour moi',()=>vote(false))]),el('p',aimes.length?'Mes métiers aimés : '+aimes.join(', '):''),choix,autre,prequalifiant())}
+ choix.append(el('option','🔍 Explorer tous les métiers…'),...METIERS.map((x,i)=>{const o=el('option',nomDe(x));o.value=i;return o}));
+ choix.onchange=()=>autre.replaceChildren(...(METIERS[choix.value]?[ficheMetier(METIERS[choix.value]),votes(nomDe(METIERS[choix.value]))]:[]));
+ boiteMetier.replaceChildren(el('h2','🧭 Le métier du jour'),ficheMetier(m),votes(nomDe(m)),el('h3','⭐ Mon album : '+aimes.length+' métier(s) aimé(s)'),...aimes.map(a=>el('p','• '+a)),choix,autre,prequalifiant())}

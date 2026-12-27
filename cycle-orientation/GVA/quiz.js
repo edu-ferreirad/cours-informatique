@@ -29,32 +29,30 @@ const EXL={'Français':['Présent : radical + e, es, e, ons, ez, ent.','Imparfai
 'Allemand':['Präsens : radical + e, st, t, en, t.','Perfekt : haben au présent + ge…t à la fin.','Präteritum : radical + te, test, te, ten, tet.','Futur : werden + infinitif.','würde + infinitif exprime le conditionnel.','Plusquamperfekt : hatte + ge…t.'],
 'Anglais':['Présent simple : ajoute s avec he, she, it.','Prétérit régulier : verbe + ed, à toutes les personnes.','Futur : will + verbe.','Present perfect : have ou has + participe passé.','Conditionnel : would + verbe.','Past perfect : had + participe passé.']};
 function questions(date){
- const d=new Date(date+'T12:00');while(d.getDay()%6===0)d.setDate(d.getDate()-1);
- const cible=d.toLocaleDateString('sv');
+ const cible=date;
  if(cible<'2026-08-17')return tirer(cible,new Set());
  const c=CACHE[S.lv]=CACHE[S.lv]||{vu:new Set(),jours:{},x:new Date('2026-08-17T12:00')};
- while(c.x.toLocaleDateString('sv')<=cible){const j=c.x.toLocaleDateString('sv');if(c.x.getDay()%6)c.jours[j]=tirer(j,c.vu);c.x.setDate(c.x.getDate()+1)}
+ while(c.x.toLocaleDateString('sv')<=cible){const j=c.x.toLocaleDateString('sv');c.jours[j]=tirer(j,c.vu);c.x.setDate(c.x.getDate()+1)}
  return c.jours[cible];
 }
 function tirer(date,vu){
  const n=Math.floor(Date.parse(date)/864e5);R=graine(n*31+ +S.lv);
- const j=new Date(date+'T12:00').getDay(),disc=['','Mathématiques','Français','Allemand','Anglais'][j],sem=semaine(new Date(date+'T12:00'));
+ const disc=['Mathématiques','Français','Allemand','Anglais'].includes(disciplineQuiz(date))?disciplineQuiz(date):'',sem=semaine(new Date(date+'T12:00'));
  const palier=(sem<13?0:sem<27?1:2)+(S.lv==='11'?3:0);
  const cinq=(un)=>{const l=[];for(let e=0;l.length<5&&e<3000;e++){const q=un();if(q&&!vu.has(q[0])){vu.add(q[0]);l.push(q)}}return l};
  if(disc==='Mathématiques')return{disc,l:cinq(()=>{const [q,r,a,b]=MATHS[palier]();return[q,[...new Set([r,a,b,r+2,r-3])].slice(0,3).map(String),EXM[palier]]})};
- if(disc){const g=LANG[disc];return{disc,l:cinq(()=>{const v=de(g.v),i=ent(0,4),r=g.f(v,i,palier);
+ if(disc){const g=LANG[disc],voc=(LEXIQUE[S.lv]||{})[disc]||[];let deux=0;return{disc,l:cinq(()=>{
+  // français : deux questions de vocabulaire des ateliers, puis de la conjugaison
+  if(deux<2&&voc.length){const x=brasser(voc,R).find(y=>!vu.has('Quel mot correspond ? '+y[1]));if(x){deux++;return['Quel mot correspond ? '+x[1],[x[0],...brasser(voc.map(y=>y[0]).filter(y=>y!==x[0]),R).slice(0,2)],x[0]+' : '+x[1]]}deux=2}const v=de(g.v),i=ent(0,4),r=g.f(v,i,palier);
   return[`${g.p[i]} + ${v}, ${g.t[palier]}`,[r,...melange([...new Set([0,1,2,3,4,5].map(t=>g.f(v,i,t)).filter(x=>x!==r))]).slice(0,2)],EXL[disc][palier]]})}}
- const b=BANQUE[S.lv],noms=[...Object.keys(b),...Object.keys(SUPP[S.lv])],d=noms[Math.floor((n+3)/7)%noms.length];
- const sup=SUPP[S.lv][d];if(sup){let k=0;return{disc:d,l:cinq(()=>{const x=sup[k++];return x?[x[1],[x[0],...melange(sup.map(y=>y[0]).filter(y=>y!==x[0])).slice(0,2)],x[0]+' : '+x[1]+'.']:null})}}
- const ouverts=b[d].slice(0,Math.max(6,Math.ceil(sem*b[d].length/38))),liste=[...melange(indices(ouverts)),...melange(indices(b[d]))];let k=0;
- return{disc:d,l:cinq(()=>{const x=liste[k++];if(!x)return null;const [titre,p]=x;return[p,[titre,...melange(b[d].map(y=>y[0]).filter(y=>y!==titre)).slice(0,2)],(b[d].find(y=>y[0]===titre)||[])[2]||'']})};
+ const d=disciplineQuiz(date),pool=brasser(reserve(d,sem),R),neuves=pool.filter(x=>!vu.has(x[0]));
+ const l=neuves.slice(0,5);l.push(...pool.filter(x=>!l.includes(x)).slice(0,5-l.length));l.forEach(x=>vu.add(x[0]));return{disc:d,l};
 }
 // une énigme par phrase, le titre étant masqué
 function indices(t){return t.flatMap(([titre,texte,info])=>(texte+' '+info).split(/(?<=[.!?])\s+/).filter(s=>s.length>30&&!s.startsWith('PER')).map(s=>{titre.split(/[^\p{L}]+/u).filter(m=>m.length>3).forEach(m=>s=s.replace(new RegExp(m,'gi'),'…'));return[titre,s]}))}
-const veille=()=>{const d=new Date(jour()+'T12:00');do d.setDate(d.getDate()-1);while(d.getDay()%6===0);return d.toLocaleDateString('sv')};
+const veille=()=>{const d=new Date(jour()+'T12:00');d.setDate(d.getDate()-1);return d.toLocaleDateString('sv')};
 function quizJour(z,revision){
  const {disc,l}=questions(revision?veille():jour()),key=jour()+(revision?'hier':'biblio');
- const w=new Date(jour()+'T12:00');if(!revision&&w.getDay()%6===0){w.setDate(w.getDate()-(w.getDay()===6?1:2));if(S.done[w.toLocaleDateString('sv')+'biblio']){S.done[key]=1;save();carte()}}
  z.replaceChildren(el('h2',(revision?'Tu t’en souviens ? ':'Quiz du jour : ')+disc));
  if(S.done[key]){z.append(el('p','Terminé. Reviens demain.'));return}
  S.encours=S.encours||{};let {i=0,ok=0}=S.encours[key]||{};const b=el('div','');z.append(b);
