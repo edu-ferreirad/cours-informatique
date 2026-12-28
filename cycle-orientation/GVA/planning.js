@@ -1,9 +1,9 @@
 // Planning de la semaine : 7 jeux différents, 7 pays différents, 7 disciplines de quiz différentes
-const NOMS_JEUX={memory:'Memory',tram:'Pendu du tram',biffer:'Mots à biffer',gratte:'Gratte et dévoile',croises:'Mots croisés',coffre:'Coffre-fort',enquete:'Enquête',tri:'Tri express',ordre:'Remets dans l’ordre',casse:'Casse-code',rythme:'Studio rythme'};
+const NOMS_JEUX={memory:'Memory',tram:'Pendu du tram',biffer:'Mots à biffer',gratte:'Gratte et dévoile',croises:'Mots croisés',coffre:'Coffre-fort',enquete:'Enquête',tri:'Tri express',ordre:'Remets dans l’ordre',casse:'Casse-code',rythme:'Studio rythme',golf:'Mini-golf des angles',taxi:'Course en taxi',meteores:'Pluie de météores',roulette:'Roue des lettres',relier:'Relie les paires'};
 const hasardDe=g=>{let a=g*2654435761>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}};
 const brasser=(l,r)=>l.map(x=>[r(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const numSemaine=d=>Math.floor((Math.floor(Date.parse(d)/864e5)+3)/7), rangJour=d=>(Math.floor(Date.parse(d)/864e5)+3)%7;
-function permet(type,[id,d]){return type==='memory'?!!PAIRES[id]:type==='tri'?!!TRI[id]:type==='ordre'?!!ORDRE[id]:type==='casse'?id==='maths':type==='rythme'?id==='musique':type==='enquete'?!!BANQUE[S.lv][d]:motsDe(d).length>5}
+function permet(type,[id,d]){return type==='memory'?!!PAIRES[id]:type==='tri'?!!TRI[id]:type==='ordre'?!!ORDRE[id]:type==='casse'||type==='golf'?id==='maths':type==='rythme'?id==='musique':type==='enquete'?!!BANQUE[S.lv][d]:motsDe(d).length>5}
 const PLANS={};
 function semaineJeux(w){const k=S.lv+w;if(PLANS[k])return PLANS[k];
  const r=hasardDe(w*31+ +S.lv),pays=QUART.filter(q=>q[3].includes(S.lv)).map(q=>[q[0],q[1]]),pris=new Set(),plan=[];

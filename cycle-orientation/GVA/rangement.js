@@ -30,6 +30,6 @@ const RANGS=[[0,'Nouveau en ville'],[200,'Habitué du quartier'],[600,'Connu à 
 function reputation(){const i=RANGS.filter(r=>S.xp>=r[0]).length-1,suivant=RANGS[i+1],b=el('progress','');b.max=100;b.value=suivant?Math.round(100*(S.xp-RANGS[i][0])/(suivant[0]-RANGS[i][0])):100;
  rep.replaceChildren(el('div','⭐ Réputation : '+RANGS[i][1]+(suivant?' · encore '+(suivant[0]-S.xp)+' points':'')),b)}
 let avant=S.xp;reputation();
-setInterval(()=>{if(S.xp>avant){const m=el('div','');m.className='accompli';m.append(el('h2','MISSION ACCOMPLIE'),el('p','+'+(S.xp-avant)+' points'));document.body.append(m);setTimeout(()=>m.remove(),2200)}if(S.xp!==avant){avant=S.xp;reputation()}},400);
+setInterval(()=>{if(S.xp>avant){const m=el('div','');m.className='accompli';m.append(el('h2','MISSION ACCOMPLIE'),el('h2','★'.repeat(S.xp-avant>=15?3:S.xp-avant>=8?2:1)),el('p','+'+(S.xp-avant)+' points'));document.body.append(m);setTimeout(()=>m.remove(),2200)}if(S.xp!==avant){avant=S.xp;reputation()}},400);
 carte_();function carte_(){window.dispatchEvent(new Event('rangement'))}
 })();

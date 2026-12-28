@@ -40,7 +40,8 @@ function tirer(date,vu){
  const disc=['Mathématiques','Français','Allemand','Anglais'].includes(disciplineQuiz(date))?disciplineQuiz(date):'',sem=semaine(new Date(date+'T12:00'));
  const palier=(sem<13?0:sem<27?1:2)+(S.lv==='11'?3:0);
  const cinq=(un)=>{const l=[];for(let e=0;l.length<5&&e<3000;e++){const q=un();if(q&&!vu.has(q[0])){vu.add(q[0]);l.push(q)}}return l};
- if(disc==='Mathématiques')return{disc,l:cinq(()=>{const [q,r,a,b]=MATHS[palier]();return[q,[...new Set([r,a,b,r+2,r-3])].slice(0,3).map(String),EXM[palier]]})};
+ if(disc==='Mathématiques'){const voc=(LEXIQUE[S.lv]||{})[disc]||[];let un=0;return{disc,l:cinq(()=>{
+  if(!un&&voc.length){un=1;const x=brasser(voc,R).find(y=>!vu.has('Quel mot correspond ? '+y[1]));if(x)return['Quel mot correspond ? '+x[1],[x[0],...brasser(voc.map(y=>y[0]).filter(y=>y!==x[0]),R).slice(0,2)],x[0]+' : '+x[1]]}const [q,r,a,b]=MATHS[palier]();return[q,[...new Set([r,a,b,r+2,r-3])].slice(0,3).map(String),EXM[palier]]})};}
  if(disc){const g=LANG[disc],voc=(LEXIQUE[S.lv]||{})[disc]||[];let deux=0;return{disc,l:cinq(()=>{
   // français : deux questions de vocabulaire des ateliers, puis de la conjugaison
   if(deux<2&&voc.length){const x=brasser(voc,R).find(y=>!vu.has('Quel mot correspond ? '+y[1]));if(x){deux++;return['Quel mot correspond ? '+x[1],[x[0],...brasser(voc.map(y=>y[0]).filter(y=>y!==x[0]),R).slice(0,2)],x[0]+' : '+x[1]]}deux=2}const v=de(g.v),i=ent(0,4),r=g.f(v,i,palier);
@@ -49,7 +50,7 @@ function tirer(date,vu){
  const l=neuves.slice(0,5);l.push(...pool.filter(x=>!l.includes(x)).slice(0,5-l.length));l.forEach(x=>vu.add(x[0]));return{disc:d,l};
 }
 // une énigme par phrase, le titre étant masqué
-function indices(t){return t.flatMap(([titre,texte,info])=>(texte+' '+info).split(/(?<=[.!?])\s+/).filter(s=>s.length>30&&!s.startsWith('PER')).map(s=>{titre.split(/[^\p{L}]+/u).filter(m=>m.length>3).forEach(m=>s=s.replace(new RegExp(m,'gi'),'…'));return[titre,s]}))}
+function indices(t){return t.flatMap(([titre,texte,info])=>(texte+' '+info).split(/(?<=[.!?])\s+/).filter(s=>s.length>30&&!s.startsWith('PER')).map(s=>{titre.split(/[^\p{L}]+/u).filter(m=>m.length>3).forEach(m=>s=s.replace(new RegExp(m,'gi'),'[mot caché]'));return[titre,s]}))}
 const veille=()=>{const d=new Date(jour()+'T12:00');d.setDate(d.getDate()-1);return d.toLocaleDateString('sv')};
 function quizJour(z,revision){
  const {disc,l}=questions(revision?veille():jour()),key=jour()+(revision?'hier':'biblio');
