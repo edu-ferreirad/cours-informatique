@@ -84,4 +84,4 @@ $('expert').onclick=()=>{const tot={};Object.values(D.bilans[$('q').value]||{}).
 rappel('rap','Demande les fichiers aux élèves et aux collègues.');voir();
 [...document.body.children].forEach(x=>x.dataset.v=1,0);document.body.style.visibility='hidden';
 if(ACCES.prof||ACCES.mc){document.body.style.visibility='';const m=[...document.querySelectorAll('section')];m.forEach(x=>x.hidden=true);demander('Mot de passe maître de classe',['mc']).then(ok=>{if(ok)m.forEach(x=>x.hidden=false);else location.href='index.html'})}else document.body.style.visibility='';
-</script></body></html>
+</script><footer class="credits">Inspiré de <a href="https://sendgtamissions.com/fr/" target="_blank" rel="noopener">sendgtamissions.com</a>, adapté par David Ferreira et optimisé par l’IA Claude.</footer></body></html>

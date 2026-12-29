@@ -80,7 +80,7 @@ function biblio(z){const b=BANQUE[S.lv],d=Object.keys(b)[(num*7)%Object.keys(b).
 function cyber(z){const f=el('iframe','');f.title='Mes jeux';f.src='jeux/mes-jeux.html#'+((num*11)%97+1);z.append(f,el('button','J’ai terminé',()=>fin(z,'cyber',5,'Bien joué.')))}
 const JEUX={};Q.forEach(([id])=>{if(id!=='biblio')JEUX[id]=id==='maths'?maths:id==='musique'?musique:id==='info'?cyber:PAIRES[id]?z=>memory(z,id):TRI[id]?z=>trier(z,id,NOM(id)):z=>ordonner(z,id,NOM(id))});
 // aujourd’hui : le jeu prévu au planning ; au terrain libre : un jeu au hasard
-const LANCEURS={memory:(z,id)=>memory(z,id),tram:(z,id,d)=>tram(z,id,d),biffer:(z,id,d)=>biffer(z,id,d),gratte:(z,id,d)=>gratte(z,id,d),croises:(z,id,d)=>croises(z,id,d),coffre:(z,id,d)=>coffre(z,id,d),enquete:(z,id,d)=>enquete(z,id,BANQUE[S.lv][d]),tri:(z,id,d)=>trier(z,id,d),ordre:(z,id,d)=>ordonner(z,id,d),casse:z=>maths(z),golf:(z,id)=>golf(z,id),taxi:(z,id,d)=>taxi(z,id,d),meteores:(z,id,d)=>meteores(z,id,d),roulette:(z,id,d)=>roulette(z,id,d),relier:(z,id,d)=>relier(z,id,d),rythme:z=>musique(z)};
+const LANCEURS={memory:(z,id)=>memory(z,id),tram:(z,id,d)=>tram(z,id,d),biffer:(z,id,d)=>biffer(z,id,d),gratte:(z,id,d)=>gratte(z,id,d),croises:(z,id,d)=>croises(z,id,d),coffre:(z,id,d)=>coffre(z,id,d),enquete:(z,id,d)=>enquete(z,id,BANQUE[S.lv][d]),tri:(z,id,d)=>trier(z,id,d),ordre:(z,id,d)=>ordonner(z,id,d),casse:z=>maths(z),golf:(z,id)=>golf(z,id),pizza:(z,id)=>pizza(z,id),taxi:(z,id,d)=>taxi(z,id,d),meteores:(z,id,d)=>meteores(z,id,d),roulette:(z,id,d)=>roulette(z,id,d),relier:(z,id,d)=>relier(z,id,d),rythme:z=>musique(z)};
 Object.keys(JEUX).forEach(id=>{const propre=JEUX[id];JEUX[id]=()=>{const z=$('zone'),d=NOM(id),p=planJour(J);
  if(!libre&&p.id===id)return LANCEURS[p.type](z,id,d);
  const v=Object.keys(LANCEURS).filter(t=>permet(t,[id,d]));v.length?LANCEURS[v[Math.floor(Math.random()*v.length)]](z,id,d):propre(z)}});
@@ -163,4 +163,4 @@ $('restf').onchange=async e=>{$('msg2').textContent=await fichiers(e,n=>{if(n.ty
 window.addEventListener('rangement',()=>carte());
 const m=decodeURIComponent(location.hash.slice(1));
 ajusterAgenda();carte();objectifs();if(m)$('obj').append(el('p','Mission spéciale : '+m));
-</script><script src="rangement.js"></script><script src="gta.js"></script><script src="gta2.js"></script></body></html>
+</script><script src="rangement.js"></script><script src="gta.js"></script><script src="gta2.js"></script><script src="tel.js"></script><footer class="credits">Inspiré de <a href="https://sendgtamissions.com/fr/" target="_blank" rel="noopener">sendgtamissions.com</a>, adapté par David Ferreira et optimisé par l’IA Claude.</footer></body></html>
