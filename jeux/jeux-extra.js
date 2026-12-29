@@ -44,8 +44,8 @@ el.append(inp,H.$("br"),ok,hint,pass,msg);inp.focus()})()});
 reg("❌⭕ Morpion quiz (2 joueurs)",function(el){var Q=H.sh(EXT.concat(RAC,APP)).map(parse),qi=0,b=[],pl=0,S=["❌","⭕"],L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],fin="";
 for(var k=0;k<9;k++)b.push("");
 function win(){for(var k=0;k<8;k++){var l=L[k];if(b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[1]]==b[l[2]])return b[l[0]]}return b.indexOf("")<0?"=":""}
-function draw(){el.innerHTML="";el.append(H.$("div","m",fin?(fin=="="?"Égalité !":"Victoire de "+fin+" !"):"Joueur "+(pl+1)+" ("+S[pl]+") : choisis une case, réponds juste pour la gagner"));var g=H.$("div","");g.style.cssText="max-width:370px;margin:0 auto";
-b.forEach(function(v,c){var x=H.$("button","mc",v||"?");x.style.fontSize="2em";x.disabled=!!(v||fin);x.onclick=function(){ask(c)};g.append(x)});el.append(g);
+function draw(){el.innerHTML="";el.append(H.$("div","m",fin?(fin=="="?"Égalité !":"Victoire de "+fin+" !"):"Joueur "+(pl+1)+" ("+S[pl]+") : choisis une case, réponds juste pour la gagner"));var g=H.$("div","");g.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:370px;margin:0 auto";
+b.forEach(function(v,c){var x=H.$("button","mc",v||"?");x.style.fontSize="2em";x.style.setProperty("width","100%","important");x.style.margin="0";x.disabled=!!(v||fin);x.onclick=function(){ask(c)};g.append(x)});el.append(g);
 if(fin){var r=H.$("button","","Rejouer");r.onclick=function(){b=b.map(function(){return""});pl=0;fin="";draw()};el.append(r)}}
 function ask(c){var q=Q[qi++%Q.length];el.innerHTML="";el.append(H.$("div","m","Joueur "+(pl+1)+" ("+S[pl]+")"));el.append(H.$("h3","",H.big(q.q)));
 H.sh(q.a.map(function(t,k){return[t,k]})).forEach(function(p){var x=H.$("button","o",p[0]);x.onclick=function(){var ok=p[1]==0;el.querySelectorAll(".o").forEach(function(y){y.disabled=true});x.classList.add(ok?"g":"r");
@@ -114,9 +114,9 @@ var r=H.$("button","","Rejouer");r.onclick=init;var sp=H.$("div","");[["🐢 Len
 
 /* ---- Chasse aux virus ---- */
 reg("🦠 Chasse aux virus",function(el){var sc=0,vie=3,tps=30,T1,T2,cur=-1,v=0,over=0,LVL=1;el.innerHTML="";
-var hud=H.$("div","m",""),g=H.$("div","");g.style.cssText="display:inline-grid;grid-template-columns:repeat(3,130px);gap:10px;margin:10px";var hs=[];
+var hud=H.$("div","m",""),g=H.$("div","");g.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:410px;margin:10px auto";var hs=[];
 function upd(){hud.textContent="Score : "+sc+"   ❤️ "+vie+"   ⏱ "+tps+" s"}
-for(var k=0;k<9;k++)(function(k){var b=H.$("button","mc","");b.style.cssText="width:130px;height:112px;font-size:3.9em;line-height:1;padding:0;background:#0a2a6a;border-radius:50% 50% 14px 14px";
+for(var k=0;k<9;k++)(function(k){var b=H.$("button","mc","");b.style.cssText="width:100%!important;height:112px!important;margin:0;font-size:3.9em;line-height:1;padding:0;background:#0a2a6a;border-radius:50% 50% 14px 14px";
 b.onclick=function(){if(over||cur!=k||!b.textContent)return;if(v){sc++;b.textContent="💥"}else{vie--;b.textContent="😱"}cur=-1;upd();if(vie<=0)end()};hs.push(b);g.append(b)})(k);
 function clr(){hs.forEach(function(b){b.textContent=""})}
 function end(){over=1;clearInterval(T1);clearInterval(T2);clr();hud.textContent="Terminé ! Score : "+sc+" virus détruits";var r=H.$("button","","Rejouer");r.onclick=function(){choisir()};el.append(r)}
@@ -182,8 +182,8 @@ O.forEach(function(o,i){var b=H.$("button","o",done[o[0]]?"✔ "+o[1]+" ("+o[2]+
 if(Object.keys(done).length==O.length)el.append(H.$("h3","","🏆 Musée complet : bravo !"))}
 function board(o,i,src,real){var n=N,T=n*n,S=300,ord=[],sel=-1,mv=0;for(var k=0;k<T;k++)ord.push(k);
 do{ord=H.sh(ord)}while(ord.every(function(v,k){return v==k}));
-function draw(){el.innerHTML="";el.append(H.$("div","m","Objet mystère n°"+(i+1)+" — échanges : "+mv));var g=H.$("div","");g.style.cssText="display:grid;gap:2px;margin:10px auto;width:"+S+"px;grid-template-columns:repeat("+n+",1fr)";
-ord.forEach(function(v,p){var t=H.$("div","");t.dataset.k=v;t.style.cssText="height:"+S/n+"px;cursor:pointer;background:url('"+src+"') "+(-(v%n)*S/n)+"px "+(-Math.floor(v/n)*S/n)+"px/"+S+"px "+S+"px;border:2px solid "+(p==sel?"#fc0":v==p?"#4f9":"#0a2a6a");
+function draw(){el.innerHTML="";el.append(H.$("div","m","Objet mystère n°"+(i+1)+" — échanges : "+mv));var g=H.$("div","");g.style.cssText="display:grid;gap:0;margin:10px auto;width:"+S+"px;grid-template-columns:repeat("+n+",1fr)";
+ord.forEach(function(v,p){var t=H.$("div","");t.dataset.k=v;t.style.cssText="height:"+S/n+"px;cursor:pointer;background:url('"+src+"') "+(-(v%n)*S/n)+"px "+(-Math.floor(v/n)*S/n)+"px/"+S+"px "+S+"px;outline:2px solid "+(p==sel?"#fc0":v==p?"#4f9":"#0a2a6a")+";outline-offset:-2px";
 t.onclick=function(){if(sel<0){sel=p;draw();return}var a=ord[sel];ord[sel]=ord[p];ord[p]=a;sel=-1;mv++;if(ord.every(function(x,q){return x==q}))win();else draw()};g.append(t)});el.append(g);var b=H.$("button","","⬅ Retour aux objets");b.onclick=menu;el.append(b)}
 function win(){done[o[0]]=1;el.innerHTML="";var im=H.$("img");im.src=src;im.style.cssText="width:"+S+"px;max-width:100%;border-radius:8px;border:2px solid #4f9";
 el.append(H.$("h3","","🎉 "+o[1]+" — "+o[2]),im,H.$("p","m",o[6]),H.$("p","s",real?"Photo : Wikimedia Commons, fichier <a target='_blank' href='https://commons.wikimedia.org/wiki/File:"+o[5]+"'>"+o[5].replace(/_/g," ")+"</a> (auteur et licence sur la page du fichier).":"Image provisoire : ajoute la photo images/histoire/"+o[0]+".jpg pour la remplacer."));

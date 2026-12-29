@@ -22,8 +22,8 @@ button:hover,.b:hover{background:#0a8fff}
 .L{display:inline-block;width:28px;height:40px;line-height:40px;margin:3px;border-bottom:3px solid #0ff;color:#fff;font:bold 1.5em Arial}
 .mc{display:inline-block;width:110px;height:70px;margin:5px;border:1px solid #0ff;background:#0a2a6a;color:#fff;font-size:.95em}
 .mc.v{background:#050914;color:#0ff}.mc.f{background:#138a55}
-#gr{display:inline-grid;gap:2px}
-#gr button{width:32px;height:32px;padding:0;margin:0;font:bold 14px Arial;background:#0a2a6a;color:#fff;border-radius:3px}
+#gr{display:grid;gap:2px;margin:0 auto}
+#gr button{width:100%;min-width:0;aspect-ratio:1;padding:0;margin:0;font:bold 14px Arial;background:#0a2a6a;color:#fff;border-radius:3px}
 #gr button.a{background:#c80}#gr button.f{background:#138a55}
 .t{text-decoration:line-through;color:#4f9}
 .tl{position:relative;height:50px;margin:25px 10px;border-bottom:4px solid #0ff;cursor:crosshair;background:rgba(0,255,255,.07)}
@@ -160,7 +160,7 @@ sh(W).sort(function(a,b){return nm(b).replace(/[^A-Z]/g,"").length-nm(a).replace
 for(var tr=0;tr<300;tr++){var d=D[Math.floor(Math.random()*4)],x=Math.floor(Math.random()*N),y=Math.floor(Math.random()*N),ex=x+d[0]*(s.length-1),ey=y+d[1]*(s.length-1);if(ex<0||ex>=N||ey<0||ey>=N)continue;var ok=1;
 for(var k=0;k<s.length;k++){var c=g[y+d[1]*k][x+d[0]*k];if(c&&c!=s[k])ok=0}if(!ok)continue;for(k=0;k<s.length;k++)g[y+d[1]*k][x+d[0]*k]=s[k];pl.push({w:w,x:x,y:y,ex:ex,ey:ey});break}});
 var A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";el.innerHTML="";el.append($("div","m","Trouve les mots dans la grille : clique sur la première, puis sur la dernière lettre."));
-var gr=$("div","");gr.id="gr";gr.style.gridTemplateColumns="repeat("+N+",32px)";var cells=[],sel=null;
+var gr=$("div","");gr.id="gr";gr.style.gridTemplateColumns="repeat("+N+",minmax(0,1fr))";gr.style.maxWidth=(N*34-2)+"px";var cells=[],sel=null;
 var lst=$("p","s","");var tags={};pl.forEach(function(p){});W.forEach(function(w){tags[w]=$("span","",w);lst.append(tags[w],document.createTextNode("  "))});
 for(y=0;y<N;y++)for(x=0;x<N;x++)(function(x,y){var b=$("button","",g[y][x]||A[Math.floor(Math.random()*26)]);cells.push(b);
 b.onclick=function(){if(!sel){sel=[x,y];b.classList.add("a");return}
