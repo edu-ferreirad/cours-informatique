@@ -20,6 +20,7 @@ const APPS={
 '📻 Radio':()=>{const {nom}=metierDuJour();return[el('h2','📻 Radio GVA'),el('p','Flash info ! Quiz du jour : '+disciplineQuiz(jour())+'. Jeu : '+NOMS_JEUX[planJour(jour()).type]+'.'),el('p','Métier à la une : '+nom+'.'),el('p','À venir : '+($('frise').querySelector('p')||{textContent:''}).textContent)]},
 '🛵 Garage':()=>[el('h2','Mon garage'),...V.map(([p,i,n])=>S.xp>=p?el('button',(S.vehicule===i?'✓ ':'')+i+' '+n,()=>{S.vehicule=i;save();rouler();ouvrir2(...APPS['🛵 Garage']())}):el('p','🔒 '+n+' à '+p+' points'))],
 '🏙️ Ma ville':()=>{const n=Math.min(40,Math.floor(S.xp/60)),v=el('div',Array.from({length:n},(_,i)=>['🏠','🌳','🏢','🏫','⛲','🏥','🎡','🗼'][i%8]).join(' ')||'🚧');v.className='ville';return[el('h2','Ma ville à reconstruire'),v,el('p',n+' construction(s). Une nouvelle tous les 60 points.')]},
+'👥 Contacts':()=>[el('h2','Contacts'),...[[0,'Kira, ta guide'],[200,'Coach Sam'],[600,'Mamie Rose'],[1200,'M. Dubois, patron'],[2500,'Irène, la meunière']].map(([p,n])=>el('p',S.xp>=p?'✅ '+n:'🔒 Contact à '+p+' points'))],
 '📝 Notes':()=>[el('h2','Mes idées'),...notes],
 '⏰ Rappels':()=>[rappels]};
 function accueil(){const g=el('div','');g.className='apps';Object.keys(APPS).forEach(n=>g.append(el('button',n,()=>{if(!APPS[n]){fermer();$('map').scrollIntoView({behavior:'smooth'})}else ouvrir2(...APPS[n]())})));ouvrir2(el('h2','📱 Mon téléphone'),g)}

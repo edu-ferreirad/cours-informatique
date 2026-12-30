@@ -31,8 +31,8 @@
 <script src="banque.js"></script><script src="ville.js"></script><script src="commun.js"></script><script src="gva.js"></script><script src="classes.js"></script><script src="contact.js"></script><script src="echeances.js"></script><script src="temps.js"></script><script src="metiers.js"></script><script src="stage.js"></script><script src="extras.js"></script><script src="planning.js"></script><script src="lexique.js"></script><script src="acces.js"></script><script src="verrou.js"></script><script src="missions.js"></script><script src="saison.js"></script><script src="supp.js"></script><script src="quiz.js"></script><script src="quartiers.js"></script><script src="paires.js"></script><script src="mots.js"></script><script src="jeux2.js"></script><script>
 let S=lire('capmission2',{lv:'10',cl:'',ps:'',xp:0,done:{}});
 const save=()=>ecrire('capmission2',S);
-if(S.cl&&!CLASSES[S.cl]){S.cl='';S.ps=''} // ancienne classe saisie à la main
-if(S.cl)S.lv=S.cl.startsWith('11')?'11':'10';
+if(S.cl&&!S.invite&&!CLASSES[S.cl]){S.cl='';S.ps=''} // ancienne classe saisie à la main
+if(S.cl&&!S.invite)S.lv=S.cl.startsWith('11')?'11':'10';
 $('cl').append(...['',...Object.keys(CLASSES)].map(c=>{const o=el('option',c||'Ma classe…');o.value=c;return o}));
 if(CLASSES[S.cl]&&CLASSES[S.cl].length)$('ps').append(...['',...CLASSES[S.cl]].map(c=>{const o=el('option',c||'Mes initiales…');o.value=c;return o}));
 else{const i=el('input','');i.id='ps';i.placeholder='Initiales + numéro';$('ps').replaceWith(i)}
@@ -125,6 +125,7 @@ function carte(){decor();forces();profil();perso();defi();if(!S.base||S.base.q!=
  $('map').replaceChildren(...Q.map(([id,n])=>{const b=el('button',(S.done[jour()+id]?'✅ ':'')+n.split(' · ')[0],()=>ouvrir(id));b.title=n;b.style.left=LIEUX[id][0]+'%';b.style.top=LIEUX[id][1]+'%';b.className='pin'+(S.done[jour()+id]?' ok':id===duJour()||id==='biblio'?' hot':' non');if((S.visites||{})[id])b.className+=' allume';return b}));const pays=(t,x,y,f,actif)=>{const b=el('button',t,f);b.className='pin'+(actif?'':' non');b.style.left=x+'%';b.style.top=y+'%';$('map').append(b)};
  const ouvre=(f,b)=>()=>{const z=$('zone');z.className='plein entre';$('retour').hidden=false;f();z.replaceChildren(b)};
  pays('🕵️ Enquête',30.6,82.8,ouvre(enquetes,window.ENQ||boiteEnquete),true);
+ pays('📖 Le livre',36,80,()=>window.livre(),true);pays('🔐 Grand coffre',63,62,()=>window.coffre_(),true);
  pays('🏠 Mon QG',48,88,()=>{const z=$('zone');z.className='plein entre';$('retour').hidden=false;z.replaceChildren(window.QG)},true);pays('🎁 Défis',76.4,15.9,ouvre(defisReels,boiteDefi),true);
  pays('🧭 Métiers',56.7,79.3,()=>{const z=$('zone');z.className='plein entre';$('retour').hidden=false;metier();z.replaceChildren(boiteMetier)},true);
  pays((debloque()?'':'🔒 ')+'🌀 Libre',38.3,10.3,terrain,debloque());}
@@ -163,4 +164,4 @@ $('restf').onchange=async e=>{$('msg2').textContent=await fichiers(e,n=>{if(n.ty
 window.addEventListener('rangement',()=>carte());
 const m=decodeURIComponent(location.hash.slice(1));
 ajusterAgenda();carte();objectifs();if(m)$('obj').append(el('p','Mission spéciale : '+m));
-</script><script src="rangement.js"></script><script src="gta.js"></script><script src="gta2.js"></script><script src="tel.js"></script><footer class="credits">Inspiré de <a href="https://sendgtamissions.com/fr/" target="_blank" rel="noopener">sendgtamissions.com</a>, adapté par David Ferreira et optimisé par l’IA Claude.</footer></body></html>
+</script><script src="rangement.js"></script><script src="gta.js"></script><script src="gta2.js"></script><script src="tel.js"></script><script src="histoire.js"></script><script src="invite.js"></script><footer class="credits">Inspiré de <a href="https://sendgtamissions.com/fr/" target="_blank" rel="noopener">sendgtamissions.com</a>, adapté par David Ferreira et optimisé par l’IA Claude.</footer></body></html>

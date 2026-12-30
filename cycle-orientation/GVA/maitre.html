@@ -4,13 +4,13 @@
 <section><h3>3. Bilan</h3><label>Quinzaine <select id="q"></select></label><p id="jauge"></p><progress id="bar" max="100" aria-label="Comportement de la classe"></progress><button id="proj">📽️ Montrer le résultat à la classe</button><table id="tab"></table></section>
 <section><h3>Vérifier les déclarations des élèves</h3><div id="decl"></div></section>
 <section><h3>Corriger les cours reçus</h3><select id="ce" aria-label="Élève"></select><select id="cg" aria-label="Situation"></select><div id="corr"></div></section>
-<section><h3>Animations à projeter</h3><button id="duel">⚔️ Duel contre le prof</button><button id="expert">🎓 Élève expert</button></section>
+<section><h3>Animations à projeter</h3><button id="gcf">🔐 Grand coffre</button><button id="duel">⚔️ Duel contre le prof</button><button id="expert">🎓 Élève expert</button></section>
 <section><h3>4. Évolution de l’année</h3><table id="evo"></table><button id="arch">Exporter la sauvegarde</button></section><section><h3>5. Outils</h3><p><b>Mon adresse pour les envois de cette classe</b></p><input type="email" id="adr" aria-label="Adresse mail" placeholder="adresse professionnelle"><button id="aok">Télécharger contact.js</button>
 <p><b>Mission</b></p><label>Du <input type="date" id="du"></label> <label>au <input type="date" id="au"></label><input id="mi" aria-label="Mission" placeholder="Texte de la mission"><button id="pub">Ajouter et télécharger missions.js</button>
 <p><b>Ajouter une échéance à la frise</b></p><input type="date" id="ed" aria-label="Date de l’échéance"><input id="en" aria-label="Nom" placeholder="ex. La parole est une voie"><button id="eok">Ajouter et télécharger echeances.js</button>
 <p><b>Paires des élèves (après relecture)</b></p><textarea id="props" aria-label="Paires" placeholder="Lignes PAIRE;…"></textarea><button id="pok">Télécharger paires.js</button>
 <p><b>Nouveaux mots de passe</b> (10 caractères minimum)</p><input type="password" id="mp" aria-label="Enseignants" placeholder="Enseignants"><input type="password" id="mm" aria-label="Maître de classe" placeholder="Maître de classe"><button id="gen">Télécharger acces.js</button>
-<p><b>Voir le jeu à une autre date</b></p><input type="date" id="sim" aria-label="Date"><button id="voirj">Simuler</button></section><p id="msg" role="status"></p><script src="commun.js"></script><script src="gva.js"></script><script src="supp.js"></script><script src="mots.js"></script><script src="lexique.js"></script><script src="classes.js"></script><script src="contact.js"></script><script src="echeances.js"></script><script src="temps.js"></script><script src="acces.js"></script><script src="verrou.js"></script><script>
+<p><b>Voir le jeu à une autre date</b></p><input type="date" id="sim" aria-label="Date"><button id="voirj">Simuler</button></section><p id="msg" role="status"></p><script src="commun.js"></script><script src="gva.js"></script><script src="supp.js"></script><script src="mots.js"></script><script src="banque.js"></script><script src="planning.js"></script><script src="quiz.js"></script><script src="lexique.js"></script><script src="classes.js"></script><script src="contact.js"></script><script src="echeances.js"></script><script src="temps.js"></script><script src="acces.js"></script><script src="verrou.js"></script><script>
 let D=lire('gvamc',{classe:'',eleves:[],profs:1,cours:{},bilans:{}});
 D.listes=Object.assign({},CLASSES,D.listes);$('cl').append(...Object.keys(CLASSES).map(c=>el('option',c)));D.classe=CLASSES[D.classe]?D.classe:Object.keys(CLASSES)[0];D.eleves=D.listes[D.classe];
 const save=()=>{ecrire('gvamc',D);voir()};
@@ -81,6 +81,14 @@ $('duel').onclick=()=>{const c=ecran('⚔️ La classe contre le prof');let n=0,
 $('expert').onclick=()=>{const tot={};Object.values(D.bilans[$('q').value]||{}).filter(x=>x.cl===D.classe).forEach(x=>Object.entries(x.stats||{}).forEach(([d,[o,t]])=>{const a=tot[d]=tot[d]||[0,0];a[0]+=o;a[1]+=Math.max(o,t)}));
  const B=banque(),faible=Object.keys(tot).filter(d=>B[d]).sort((a,b)=>tot[a][0]/tot[a][1]-tot[b][0]/tot[b][1])[0],d=faible||hasard(Object.keys(B)),[rep,indice_]=hasard(B[d]),c=ecran('🎓 Élève expert'),r=el('h1','');
  c.replaceChildren(el('p',(faible?'Discipline la plus fragile : ':'Au hasard : ')+d),el('p',indice_),el('p','Un volontaire a une minute pour trouver et expliquer.'),r,el('button','Voir la réponse',()=>{r.textContent=rep}))};
+var S={lv:'10'};
+var semaine=(fin=new Date())=>Math.max(1,Math.min(38,Math.floor((fin-new Date('2026-08-17T12:00'))/6048e5)+1));
+$('gcf').onclick=()=>{S={lv:D.classe.startsWith('11')?'11':'10'};const lun=new Date(jour()+'T12:00');lun.setDate(lun.getDate()-(lun.getDay()+6)%7);
+ const toutes=[0,1,2,3,4,5,6].flatMap(k=>{const d=new Date(jour()+'T12:00');d.setDate(d.getDate()-k-1);return questions(d.toLocaleDateString('sv')).l});
+ const eleves=D.eleves.length?D.eleves:['Élève'],code=String(1000+somme('coffre'+D.classe+lun.toLocaleDateString('sv'))%9000),besoin=Math.ceil(eleves.length*.6),c=ecran('🔐 Le grand coffre');let i=0,ok=0;
+ (function suite(){if(i===eleves.length){c.replaceChildren(el('h1',ok>=besoin?'🔓 Code : '+code:'🔒 Le coffre résiste'),el('p',ok+' bonnes réponses, il en fallait '+besoin+'.'));return}
+  const [q,r]=toutes[Math.floor(Math.random()*toutes.length)],juste=el('h2',''),vus=ok>=besoin?4:Math.floor(4*ok/besoin);
+  c.replaceChildren(el('h1','●'.repeat(vus)+'○'.repeat(4-vus)),el('p','À '+eleves[i]+' : '+q),...r.slice().sort().map(x=>el('p','▫️ '+x)),juste,el('button','Voir la réponse',()=>{juste.textContent=r[0]}),el('button','✅ Juste',()=>{ok++;i++;suite()}),el('button','❌ Faux',()=>{i++;suite()}))})()};
 rappel('rap','Demande les fichiers aux élèves et aux collègues.');voir();
 [...document.body.children].forEach(x=>x.dataset.v=1,0);document.body.style.visibility='hidden';
 if(ACCES.prof||ACCES.mc){document.body.style.visibility='';const m=[...document.querySelectorAll('section')];m.forEach(x=>x.hidden=true);demander('Mot de passe maître de classe',['mc']).then(ok=>{if(ok)m.forEach(x=>x.hidden=false);else location.href='index.html'})}else document.body.style.visibility='';
