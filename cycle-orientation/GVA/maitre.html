@@ -7,6 +7,7 @@
 <section><h3>Animations à projeter</h3><button id="gcf">🔐 Grand coffre</button><button id="duel">⚔️ Duel contre le prof</button><button id="expert">🎓 Élève expert</button></section>
 <section><h3>4. Évolution de l’année</h3><table id="evo"></table><button id="arch">Exporter la sauvegarde</button></section><section><h3>5. Outils</h3><p><b>Mon adresse pour les envois de cette classe</b></p><input type="email" id="adr" aria-label="Adresse mail" placeholder="adresse professionnelle"><button id="aok">Télécharger contact.js</button>
 <p><b>Mission</b></p><label>Du <input type="date" id="du"></label> <label>au <input type="date" id="au"></label><input id="mi" aria-label="Mission" placeholder="Texte de la mission"><button id="pub">Ajouter et télécharger missions.js</button>
+<p><b>Code de la mission du jour</b> (à donner après avoir vu la mission faite) : <b id="cj"></b></p>
 <p><b>Ajouter une échéance à la frise</b></p><input type="date" id="ed" aria-label="Date de l’échéance"><input id="en" aria-label="Nom" placeholder="ex. La parole est une voie"><button id="eok">Ajouter et télécharger echeances.js</button>
 <p><b>Paires des élèves (après relecture)</b></p><textarea id="props" aria-label="Paires" placeholder="Lignes PAIRE;…"></textarea><button id="pok">Télécharger paires.js</button>
 <p><b>Nouveaux mots de passe</b> (10 caractères minimum)</p><input type="password" id="mp" aria-label="Enseignants" placeholder="Enseignants"><input type="password" id="mm" aria-label="Maître de classe" placeholder="Maître de classe"><button id="gen">Télécharger acces.js</button>
@@ -92,4 +93,5 @@ $('gcf').onclick=()=>{S={lv:D.classe.startsWith('11')?'11':'10'};const lun=new D
 rappel('rap','Demande les fichiers aux élèves et aux collègues.');voir();
 [...document.body.children].forEach(x=>x.dataset.v=1,0);document.body.style.visibility='hidden';
 if(ACCES.prof||ACCES.mc){document.body.style.visibility='';const m=[...document.querySelectorAll('section')];m.forEach(x=>x.hidden=true);demander('Mot de passe maître de classe',['mc']).then(ok=>{if(ok)m.forEach(x=>x.hidden=false);else location.href='index.html'})}else document.body.style.visibility='';
-</script><footer class="credits">Inspiré de <a href="https://sendgtamissions.com/fr/" target="_blank" rel="noopener">sendgtamissions.com</a>, adapté par David Ferreira et optimisé par l’IA Claude.</footer></body></html>
+</script><footer class="credits">Inspiré de <a href="https://sendgtamissions.com/fr/" target="_blank" rel="noopener">sendgtamissions.com</a>, adapté par David Ferreira et optimisé par l’IA Claude.</footer><script>setInterval(()=>{$('cj').textContent=D.classe+' : '+codeJour(D.classe,jour())},500)</script>
+</body></html>

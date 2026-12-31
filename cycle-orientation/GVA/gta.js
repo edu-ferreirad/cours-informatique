@@ -10,7 +10,7 @@ function appel(){const j=jour();S.messages=S.messages||[];if(!S.cl||!S.ps||S.mes
  const texte='Quiz : '+disciplineQuiz(j)+'. Jeu : '+NOMS_JEUX[p.type]+' à '+ville[1]+'. '+mission;
  const d=plein(),tel=el('div','📞');tel.className='sonne';
  const stage_=['prepa','cv','journal','choix'].includes(phase()[0]),jj=new Date(j+'T12:00').getDay();
- const qui=stage_&&jj%2?'M. Dubois, patron':['Coach Sam','Kira','Mamie Rose','Kira','Coach Sam','Kira','Mamie Rose'][jj];d.append(tel,el('h1',qui),el('p','Appel entrant…'),el('button','✅ Décrocher',()=>{vibre();d.replaceChildren(el('h2','Nouvelle mission'),el('p',texte),el('button','🚀 C’est parti',()=>{S.messages.push({j,t:texte,lu:true});S.messages=S.messages.slice(-30);save();maj();d.remove();$('map').scrollIntoView({behavior:'smooth'})}))}),
+ const qui=stage_&&jj%2?'M. Dubois, patron':['Coach Sam','Kira','Mamie Rose','Kira','Coach Sam','Kira','Mamie Rose'][jj];d.append(tel,el('h1',qui),el('p','Appel entrant…'),el('button','✅ Décrocher',()=>{vibre();d.replaceChildren(el('h2','Nouvelle mission'),el('p',texte),el('button','🚀 C’est parti',()=>{S.messages.push({j,t:texte,lu:true});S.messages=S.messages.slice(-30);save();maj();d.remove();proposerHistoire()}))}),
   el('button','Plus tard',()=>{S.messages.push({j,t:texte,lu:false});save();maj();d.remove()}));vibre()}
 maj();setInterval(maj,800);setTimeout(appel,500);
 })();
