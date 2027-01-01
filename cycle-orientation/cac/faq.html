@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="faq">
+<canvas id="matrix"></canvas>
+<div class="box" id="app" hidden>
+  <div class="top"><a href="index.html" data-i="back"></a>
+    <label><span data-i="lang">Langue</span> :
+      <select id="langSel" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></div>
+  <h1 data-i="faqt"></h1>
+  <h2 data-i="s0"></h2>
+  <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+  <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+  <h2 data-i="s3"></h2>
+  <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+  <details><summary data-i="q5"></summary><p data-i="a5"></p></details>
+  <details><summary data-i="q6"></summary><p data-i="a6"></p></details>
+  <h2 data-i="s7"></h2>
+  <details><summary data-i="q8"></summary><p data-i="a8"></p></details>
+  <details><summary data-i="q9"></summary><p data-i="a9"></p></details>
+  <h2 data-i="nf"></h2>
+  <p data-i="nfp"></p>
+  <p><a class="btn" id="mail" href="#" data-i="wr"></a></p>
+</div>
+<script src="common.js"></script>
+<script>
+const F={"fr": {"faqt": "Foire aux questions", "nf": "Tu n’as pas trouvé ta réponse ?", "nfp": "Écris-moi. Indique ta classe, sans information personnelle sensible.", "wr": "✉ M’écrire", "sub": "Question - classe d’accueil", "s0": "Projets d’examen", "q1": "Où trouver les consignes de mon projet ?", "a1": "Sur la page Examens, avec le mot de passe donné par ton enseignant.", "q2": "Comment rendre mes projets ?", "a2": "Sur le site, dans la page de chaque projet, ou dans « rendu » à l’école. Suis ce qu’indique ton enseignant.", "s3": "Ordinateur et sécurité", "q4": "Comment ne pas perdre mon travail ?", "a4": "Enregistre souvent et donne un nom clair à ton fichier.", "q5": "Quelles sont les 3 règles de base ?", "a5": "Sauvegarder ses données, avoir un antivirus et un pare-feu, mettre à jour ses logiciels.", "q6": "Comment choisir un pseudo ?", "a6": "Sans ton nom ni ton âge.", "s7": "Logiciels et programmation", "q8": "Comment écrire une formule dans un tableur ?", "a8": "Elle commence par le signe =, par exemple =A1+B1.", "q9": "Qu’est-ce qu’un algorithme ?", "a9": "Des étapes à suivre dans un ordre pour résoudre un problème."}, "en": {"faqt": "Frequently asked questions", "nf": "Didn’t find your answer?", "nfp": "Write to me. Give your class, with no sensitive personal information.", "wr": "✉ Write to me", "sub": "Question - welcome class", "s0": "Exam projects", "q1": "Where are the instructions for my project?", "a1": "On the Exams page, with the password your teacher gives you.", "q2": "How do I hand in my projects?", "a2": "On the website, on each project’s page, or in the “rendu” folder at school. Follow your teacher’s instructions.", "s3": "Computer and safety", "q4": "How do I avoid losing my work?", "a4": "Save often and give your file a clear name.", "q5": "What are the 3 basic rules?", "a5": "Back up your data, have an antivirus and a firewall, update your software.", "q6": "How do I choose a username?", "a6": "Without your name or your age.", "s7": "Software and programming", "q8": "How do I write a spreadsheet formula?", "a8": "It starts with the = sign, for example =A1+B1.", "q9": "What is an algorithm?", "a9": "Steps to follow in order to solve a problem."}, "pt": {"faqt": "Perguntas frequentes", "nf": "Não encontraste a resposta?", "nfp": "Escreve-me. Indica a tua turma, sem informações pessoais sensíveis.", "wr": "✉ Escrever-me", "sub": "Pergunta - turma de acolhimento", "s0": "Projetos de exame", "q1": "Onde encontro as instruções do meu projeto?", "a1": "Na página Exames, com a palavra-passe dada pelo teu professor.", "q2": "Como entrego os meus projetos?", "a2": "No site, na página de cada projeto, ou na pasta «rendu» na escola. Segue as indicações do teu professor.", "s3": "Computador e segurança", "q4": "Como não perder o meu trabalho?", "a4": "Guarda muitas vezes e dá um nome claro ao ficheiro.", "q5": "Quais são as 3 regras básicas?", "a5": "Fazer cópias dos dados, ter antivírus e firewall, atualizar os programas.", "q6": "Como escolher um nome de utilizador?", "a6": "Sem o teu nome nem a tua idade.", "s7": "Programas e programação", "q8": "Como escrevo uma fórmula numa folha de cálculo?", "a8": "Começa com o sinal =, por exemplo =A1+B1.", "q9": "O que é um algoritmo?", "a9": "Passos a seguir por ordem para resolver um problema."}, "es": {"faqt": "Preguntas frecuentes", "nf": "¿No has encontrado tu respuesta?", "nfp": "Escríbeme. Indica tu clase, sin datos personales sensibles.", "wr": "✉ Escribirme", "sub": "Pregunta - clase de acogida", "s0": "Proyectos de examen", "q1": "¿Dónde están las instrucciones de mi proyecto?", "a1": "En la página Exámenes, con la contraseña que te da tu profesor.", "q2": "¿Cómo entrego mis proyectos?", "a2": "En el sitio, en la página de cada proyecto, o en la carpeta «rendu» de la escuela. Sigue las indicaciones de tu profesor.", "s3": "Ordenador y seguridad", "q4": "¿Cómo no perder mi trabajo?", "a4": "Guarda a menudo y pon un nombre claro a tu archivo.", "q5": "¿Cuáles son las 3 reglas básicas?", "a5": "Hacer copias de los datos, tener antivirus y cortafuegos, actualizar los programas.", "q6": "¿Cómo elegir un apodo?", "a6": "Sin tu nombre ni tu edad.", "s7": "Programas y programación", "q8": "¿Cómo escribo una fórmula en una hoja de cálculo?", "a8": "Empieza con el signo =, por ejemplo =A1+B1.", "q9": "¿Qué es un algoritmo?", "a9": "Pasos que se siguen en orden para resolver un problema."}};
+Object.keys(F).forEach(k=>Object.assign(L[k],F[k]));
+// Remplacer par votre adresse, en deux parties
+const utilisateur="VOTRE.ADRESSE", domaine="exemple.ch";
+window.onLang=l=>{document.getElementById("mail").href="mailto:"+utilisateur+"@"+domaine+"?subject="+encodeURIComponent(L[l].sub)};
+render();
+</script>
+</body>
+</html>
