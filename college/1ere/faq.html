@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - 1ère matu</title>
+<style>
+body{background:#090000;color:#fff;font-family:Arial,sans-serif;margin:0;padding:30px 0 50px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;width:90%;max-width:900px;margin:0 auto;text-align:center}
+h1{text-shadow:0 0 10px #ff6666,0 0 20px #880022}
+.cours-card{background:rgba(20,0,5,.92);border:1px solid #ff6666;box-shadow:0 0 15px rgba(255,102,102,.2);border-radius:8px;margin:25px 0;padding:20px}
+h2{color:#ff6666;font-size:1.15em;margin-top:0;text-shadow:0 0 5px #ff6666}
+details{text-align:left;border-top:1px solid #880022;padding:10px 0}
+summary{cursor:pointer;font-weight:bold}
+summary:focus-visible,a:focus-visible{outline:2px solid #fff}
+details p{color:#ffe0e0;line-height:1.5}
+.btn{display:inline-block;padding:10px 20px;background:#880022;color:#fff;text-decoration:none;border-radius:5px}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main>
+<h1>Foire aux questions - 1ère matu</h1>
+<a class="btn" href="index.html">⬅ Retour au menu 1ère matu</a>
+<section class="cours-card"><h2>Projets et examens</h2>
+  <details><summary>Où trouver les consignes d’un examen ou d’un projet ?</summary><p>Dans « Examens-Projets », avec les indications de ton enseignant.</p></details>
+  <details><summary>Comment rendre mes projets ?</summary><p>Sur le site, dans la page de chaque projet, ou dans « rendu » à l’école. Suis ce qu’indique ton enseignant.</p></details>
+</section>
+<section class="cours-card"><h2>Bases : matériel et classification</h2>
+  <details><summary>Quelle est la différence entre la mémoire vive et le disque dur ?</summary><p>La mémoire vive (RAM) stocke temporairement les données pendant l’exécution des programmes. Le disque dur permet de stocker de très grandes quantités d’informations.</p></details>
+  <details><summary>Que fait le processeur ?</summary><p>C’est le « cerveau » de l’ordinateur : il calcule, transforme et interprète les informations. Sa vitesse se mesure en GHz.</p></details>
+  <details><summary>À quoi sert la classification ?</summary><p>À organiser son travail, par exemple avec une arborescence de dossiers sur plusieurs niveaux.</p></details>
+</section>
+<section class="cours-card"><h2>Algorithmique, variables et encodage</h2>
+  <details><summary>Qu’est-ce qu’un algorithme ?</summary><p>Une méthode pour résoudre un problème en un nombre fini d’étapes non ambiguës, comme une recette de cuisine.</p></details>
+  <details><summary>Que veut dire « débranchée » ?</summary><p>On apprend une notion sans outil numérique.</p></details>
+  <details><summary>À quoi sert une variable ?</summary><p>À stocker une donnée en mémoire. On la déclare, on lui donne un nom significatif et un type (nombre, texte, liste, booléen).</p></details>
+  <details><summary>Comment passer du binaire à l’hexadécimal ?</summary><p>Fais des groupes de 4 bits en partant de la droite et convertis chaque groupe. Exemple : 1001101 donne 4D.</p></details>
+</section>
+<section class="cours-card"><h2>Programmation : Scratch et Python</h2>
+  <details><summary>Qu’est-ce qu’une structure conditionnelle ?</summary><p>Elle exécute une partie du code différente selon qu’une condition est vraie ou fausse.</p></details>
+  <details><summary>De quoi a besoin une boucle ?</summary><p>D’une variable de pilotage initialisée, d’une condition d’arrêt, de son actualisation et des instructions à répéter.</p></details>
+  <details><summary>Comment créer une fonction en Python ?</summary><p>Avec le mot-clé def suivi du nom, des paramètres et des instructions. Il faut ensuite l’appeler.</p></details>
+  <details><summary>Comment trouver une erreur dans mon code ?</summary><p>Lis le message d’erreur, teste après chaque petit changement, utilise print et mets des parties du code en commentaire.</p></details>
+</section>
+<section class="cours-card"><h2>Réseau</h2>
+  <details><summary>À quoi sert une table de routage ?</summary><p>Elle indique à un nœud par quelle ligne passer pour atteindre les autres, et en combien de sauts.</p></details>
+  <details><summary>À quoi sert la commande tracert ?</summary><p>À afficher les étapes (routeurs) par lesquelles passent les données jusqu’à une destination.</p></details>
+</section>
+<section class="cours-card"><h2>Société, droit et sécurité</h2>
+  <details><summary>Qu’est-ce que la protection des données ?</summary><p>Elle encadre la collecte et le traitement des informations qui te concernent et touchent ta personnalité. Tu peux consulter tes données et les faire corriger ou supprimer.</p></details>
+  <details><summary>Puis-je utiliser une image trouvée sur Internet ?</summary><p>Vérifie que tu en as le droit et cite la source : « Google » ne suffit pas. Pour une photo de personnes, demande leur consentement.</p></details>
+  <details><summary>Qu’est-ce qu’un bon mot de passe ?</summary><p>Long et unique pour chaque compte, par exemple une phrase de passe, avec la double authentification.</p></details>
+  <details><summary>J’ai cliqué sur un lien de hameçonnage, que faire ?</summary><p>Couper la connexion si un programme s’est installé, changer tes mots de passe depuis un appareil sûr, activer la double authentification et prévenir un adulte et le service concerné.</p></details>
+  <details><summary>Quel est le premier geste écologique ?</summary><p>Garder ses appareils longtemps : leur fabrication pèse le plus.</p></details>
+</section>
+<section class="cours-card">
+<h2>Tu n’as pas trouvé ta réponse ?</h2>
+<p>Écris-moi depuis ta messagerie. Indique ta classe et ne donne pas d’informations personnelles sensibles.</p>
+<a class="btn" id="mail" href="#">✉ M’écrire</a>
+</section>
+</main>
+<script>
+// Remplacer par votre adresse, en deux parties (limite le spam)
+const utilisateur = "VOTRE.ADRESSE";
+const domaine = "exemple.ch";
+document.getElementById("mail").href = "mailto:" + utilisateur + "@" + domaine +
+  "?subject=" + encodeURIComponent("Question 1ère matu") +
+  "&body=" + encodeURIComponent("Classe : \nMa question : ");
+
+const c = document.getElementById("matrix"), x = c.getContext("2d");
+let gouttes = [];
+function taille() {
+  c.width = innerWidth; c.height = innerHeight;
+  gouttes = Array(Math.ceil(c.width / 16)).fill(1);
+}
+addEventListener("resize", taille); taille();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    x.fillStyle = "rgba(9,0,5,0.08)"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#ff6666"; x.font = "16px monospace";
+    gouttes.forEach((y, i) => {
+      x.fillText(Math.random() > 0.5 ? "1" : "0", i * 16, y * 16);
+      gouttes[i] = y * 16 > c.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  }, 50);
+}
+</script>
+</body>
+</html>
