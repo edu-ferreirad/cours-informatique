@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - 9ème</title>
+<style>
+body{background:#050914;color:#fff;font-family:Arial,sans-serif;margin:0;padding:30px 0 50px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;width:90%;max-width:900px;margin:0 auto;text-align:center}
+h1{text-shadow:0 0 10px #00bfff,0 0 20px #04f}
+.cours-card{background:rgba(5,15,35,.92);border:1px solid #0ff;box-shadow:0 0 15px rgba(0,255,255,.2);border-radius:8px;margin:25px 0;padding:20px}
+h2{color:#0ff;font-size:1.15em;margin-top:0;text-shadow:0 0 5px #00bfff}
+details{text-align:left;border-top:1px solid #04f;padding:10px 0}
+summary{cursor:pointer;font-weight:bold}
+summary:focus-visible,a:focus-visible{outline:2px solid #fff}
+details p{color:#cfefff;line-height:1.5}
+.btn{display:inline-block;padding:10px 20px;background:#007bff;color:#fff;text-decoration:none;border-radius:5px}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main>
+<h1>Foire aux questions - 9ème</h1>
+<a class="btn" href="index.html">⬅ Retour au menu 9ème</a>
+<section class="cours-card"><h2>Projets d’examen</h2>
+  <details><summary>Où trouver les consignes de mon projet ?</summary><p>Sur la <a href="examens.html" style="color:#fff">page Examens</a>, avec le mot de passe donné par ton enseignant. Lis tout avant de commencer.</p></details>
+  <details><summary>Comment travailler sur plusieurs semaines ?</summary><p>Sauvegarde régulièrement à l’endroit indiqué dans les consignes, nomme bien tes fichiers et vérifie le temps à disposition.</p></details>
+  <details><summary>Comment rendre mes projets ?</summary><p>Sur le site (<a href="examens.html" style="color:#fff">page Examens</a>, dans la page de chaque projet) ou dans « rendu » à l’école. Suis ce qu’indique ton enseignant.</p></details>
+</section>
+<section class="cours-card"><h2>Ordinateur et fichiers</h2>
+  <details><summary>Quelles sont les étapes du travail d’un PC ?</summary><p>Il prend des données en entrée (clavier, souris), les traite, les restitue en sortie (écran, imprimante) et les sauvegarde.</p></details>
+  <details><summary>Qu’est-ce qu’une extension de fichier ?</summary><p>La partie après le point. Dans monfichier.odt, « monfichier » est le nom principal et « odt » l’extension.</p></details>
+  <details><summary>Quels caractères sont interdits dans un nom de fichier ?</summary><p>\ / : * ? " &lt; &gt; |. Évite aussi le point, qui sert à séparer l’extension. Choisis un nom court et utile.</p></details>
+  <details><summary>Comment retirer ma clé USB ?</summary><p>Éjecte-la d’abord avec le symbole USB, puis retire-la. Sinon tu risques de perdre des fichiers.</p></details>
+</section>
+<section class="cours-card"><h2>Sécurité et données personnelles</h2>
+  <details><summary>Quelles sont les 3 règles de base ?</summary><p>Sauvegarder ses données, protéger son ordinateur (antivirus et pare-feu) et mettre à jour ses logiciels.</p></details>
+  <details><summary>Comment choisir un pseudo ?</summary><p>Sans référence à ton nom ou à ton âge. L’anonymat sert à te protéger, jamais à attaquer.</p></details>
+  <details><summary>Qu’est-ce que la protection des données ?</summary><p>Elle encadre la collecte et le traitement des informations qui te concernent et touchent à ta personnalité.</p></details>
+</section>
+<section class="cours-card"><h2>Clavier et dactylographie</h2>
+  <details><summary>Quelles sont les zones du clavier ?</summary><p>Le clavier alphanumérique, les touches de fonction, les flèches de déplacement et le pavé numérique.</p></details>
+  <details><summary>Comment copier et coller ?</summary><p>Ctrl + C pour copier, Ctrl + V pour coller (Cmd sur Mac).</p></details>
+  <details><summary>Comment faire un @ sur un clavier suisse romand ?</summary><p>Sous Windows : AltGr + 2.</p></details>
+</section>
+<section class="cours-card"><h2>Recherche sur Internet</h2>
+  <details><summary>Quel moteur de recherche utiliser ?</summary><p>N’hésite pas à varier : Google, Qwant, DuckDuckGo, Bing…</p></details>
+  <details><summary>Comment vérifier qu’un site est sûr ?</summary><p>Lis bien l’adresse : présence de https et orthographe exacte (« Facebok » n’est pas « Facebook »). https ne suffit pas à prouver que l’information est vraie : compare plusieurs sources.</p></details>
+  <details><summary>Puis-je réutiliser une image trouvée en ligne ?</summary><p>Pas automatiquement. Vérifie la licence et cite l’auteur et la source.</p></details>
+</section>
+<section class="cours-card"><h2>Traitement de texte et présentation</h2>
+  <details><summary>Qu’est-ce que LibreOffice ?</summary><p>Une suite bureautique libre et gratuite (texte, tableur, dessin, présentation, base de données), compatible avec Microsoft Office.</p></details>
+  <details><summary>Où voir le nombre de pages de mon document ?</summary><p>Dans la barre d’état, en bas de la fenêtre.</p></details>
+  <details><summary>Comment ajouter une diapositive ?</summary><p>Clic droit dans le volet des diapositives, puis « Nouvelle diapositive ».</p></details>
+</section>
+<section class="cours-card"><h2>Tableur</h2>
+  <details><summary>À quoi sert un tableur ?</summary><p>À faire des séries de calculs et à automatiser des opérations répétitives.</p></details>
+  <details><summary>Comment écrire une formule ?</summary><p>Elle commence par =, par exemple =A1+B1.</p></details>
+  <details><summary>Comment additionner une colonne ?</summary><p>Avec la fonction SOMME, par exemple =SOMME(A1:A10).</p></details>
+</section>
+<section class="cours-card"><h2>Programmation</h2>
+  <details><summary>Qu’est-ce que programmer ?</summary><p>C’est comme écrire une recette de cuisine dans une langue que l’ordinateur comprend.</p></details>
+  <details><summary>Que veut dire « débranchée » ?</summary><p>On apprend une notion sans outil numérique.</p></details>
+  <details><summary>Qu’est-ce que Scratch ?</summary><p>Une plateforme en ligne pour débuter la programmation en assemblant des blocs.</p></details>
+</section>
+<section class="cours-card">
+<h2>Tu n’as pas trouvé ta réponse ?</h2>
+<p>Écris-moi depuis ta messagerie. Indique ta classe et ne donne pas d’informations personnelles sensibles.</p>
+<a class="btn" id="mail" href="#">✉ M’écrire</a>
+</section>
+</main>
+<script>
+// Remplacer par votre adresse, en deux parties (limite le spam)
+const utilisateur = "VOTRE.ADRESSE";
+const domaine = "exemple.ch";
+document.getElementById("mail").href = "mailto:" + utilisateur + "@" + domaine +
+  "?subject=" + encodeURIComponent("Question 9ème") +
+  "&body=" + encodeURIComponent("Classe : \nMa question : ");
+
+const c = document.getElementById("matrix"), x = c.getContext("2d");
+let gouttes = [];
+function taille() {
+  c.width = innerWidth; c.height = innerHeight;
+  gouttes = Array(Math.ceil(c.width / 16)).fill(1);
+}
+addEventListener("resize", taille); taille();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    x.fillStyle = "rgba(5,9,20,0.08)"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#00bfff"; x.font = "16px monospace";
+    gouttes.forEach((y, i) => {
+      x.fillText(Math.random() > 0.5 ? "1" : "0", i * 16, y * 16);
+      gouttes[i] = y * 16 > c.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  }, 50);
+}
+</script>
+</body>
+</html>
