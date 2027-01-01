@@ -115,7 +115,8 @@
             <button type="button" class="back-btn fs-btn" onclick="plein(this)">⛶ Plein écran</button>
             <div class="iframe-container">
                 <button type="button" class="fs-exit" onclick="plein(this)">🗗 Réduire</button>
-                <iframe src="https://www.dactylocours.com/test.php"></iframe>
+                <button type="button" class="back-btn lancer" onclick="lancer(this.parentNode)">▶ Lancer le test de dactylo</button>
+                <iframe data-src="https://www.dactylocours.com/test.php" title="Test de dactylographie"></iframe>
             </div>
         </div>
         
@@ -171,7 +172,14 @@
     </div>
 
     <script>
+        // Dactylo : charger le cadre seulement au clic (evite le defilement a l'ouverture)
+        function lancer(zone) {
+            var f = zone.querySelector('iframe[data-src]'), b = zone.querySelector('.lancer');
+            if (f && !f.getAttribute('src')) f.src = f.dataset.src;
+            if (b) b.remove();
+        }
         function plein(b) {
+            lancer(b.closest('.game-card'));
             var c = b.closest('.game-card').querySelector('.iframe-container');
             var fs = document.fullscreenElement || document.webkitFullscreenElement;
             if (fs === c || c.classList.contains('pfs')) {
