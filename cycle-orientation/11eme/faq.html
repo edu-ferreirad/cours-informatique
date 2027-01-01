@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - 11ème</title>
+<style>
+body{background:#050914;color:#fff;font-family:Arial,sans-serif;margin:0;padding:30px 0 50px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;width:90%;max-width:900px;margin:0 auto;text-align:center}
+h1{text-shadow:0 0 10px #0047ab,0 0 20px #002a6e}
+.cours-card{background:rgba(5,15,35,.92);border:1px solid #0047ab;box-shadow:0 0 15px rgba(0,71,171,.25);border-radius:8px;margin:25px 0;padding:20px}
+h2{color:#5c8fe6;font-size:1.15em;margin-top:0;text-shadow:0 0 5px #0047ab}
+details{text-align:left;border-top:1px solid #002a6e;padding:10px 0}
+summary{cursor:pointer;font-weight:bold}
+summary:focus-visible,a:focus-visible{outline:2px solid #fff}
+details p{color:#d6e8ff;line-height:1.5}
+.btn{display:inline-block;padding:10px 20px;background:#003a8c;color:#fff;text-decoration:none;border-radius:5px}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main>
+<h1>Foire aux questions - 11ème</h1>
+<a class="btn" href="index.html">⬅ Retour au menu 11ème</a>
+<section class="cours-card"><h2>Projets d’examen</h2>
+  <details><summary>Où trouver les consignes de mon projet ?</summary><p>Sur la <a href="examens.html" style="color:#fff">page Examens</a>, avec le mot de passe donné par ton enseignant. Lis tout avant de commencer.</p></details>
+  <details><summary>Comment travailler sur plusieurs semaines ?</summary><p>Sauvegarde régulièrement à l’endroit indiqué dans les consignes, nomme bien tes fichiers et vérifie le temps à disposition.</p></details>
+  <details><summary>Comment rendre mes projets ?</summary><p>Sur le site (<a href="examens.html" style="color:#fff">page Examens</a>, dans la page de chaque projet) ou dans « rendu » à l’école. Suis ce qu’indique ton enseignant.</p></details>
+</section>
+<section class="cours-card"><h2>CV et lettre de motivation</h2>
+  <details><summary>Qu’est-ce qu’un CV ?</summary><p>Un document qui présente ta formation, tes expériences et ton parcours. Mets-le à jour au fur et à mesure.</p></details>
+  <details><summary>Que doit contenir une lettre de motivation ?</summary><p>Tes coordonnées, celles du destinataire, la date, le « concerne », le texte, une formule de politesse, ton nom et ta signature.</p></details>
+  <details><summary>Comment vérifier ma lettre avant de la rendre ?</summary><p>Relis l’orthographe, le nom du destinataire et la mise en page.</p></details>
+</section>
+<section class="cours-card"><h2>Sécurité et protection des données</h2>
+  <details><summary>Quelles sont les 3 règles de base ?</summary><p>Sauvegarder ses données, protéger son ordinateur (antivirus et pare-feu) et mettre à jour ses logiciels.</p></details>
+  <details><summary>Qu’est-ce que la protection des données ?</summary><p>Elle encadre la collecte et le traitement des informations qui te concernent.</p></details>
+  <details><summary>Que faire si on me demande ou m’envoie une photo intime ?</summary><p>Ne la transmets à personne et parles-en vite à un adulte de confiance. Tu n’es pas seul.</p></details>
+</section>
+<section class="cours-card"><h2>Recherche sur Internet</h2>
+  <details><summary>Comment vérifier une information ?</summary><p>Lis bien l’adresse du site et compare plusieurs sources fiables.</p></details>
+  <details><summary>Puis-je réutiliser une image trouvée en ligne ?</summary><p>Pas automatiquement. Vérifie la licence et cite l’auteur et la source.</p></details>
+</section>
+<section class="cours-card"><h2>Algorithmique et programmation</h2>
+  <details><summary>Qu’est-ce qu’un algorithme ?</summary><p>Un ensemble d’étapes à appliquer dans un certain ordre pour résoudre un problème.</p></details>
+  <details><summary>Qu’est-ce que programmer ?</summary><p>C’est comme écrire une recette de cuisine dans la langue de l’ordinateur.</p></details>
+</section>
+<section class="cours-card"><h2>Gimp et LEGO</h2>
+  <details><summary>Quelle est la différence entre enregistrer et exporter dans Gimp ?</summary><p>Enregistrer garde le projet au format .xcf. Exporter crée une image (.png, .jpg).</p></details>
+  <details><summary>Comment enregistrer mon projet BrickLink Studio ?</summary><p>Menu « File » puis « Save as ». Le fichier a l’extension .io.</p></details>
+</section>
+<section class="cours-card"><h2>Tableur et présentation</h2>
+  <details><summary>À quoi servent les fonctions MIN et MAX ?</summary><p>À trouver la plus petite et la plus grande valeur, par exemple =MAX(A1:A10).</p></details>
+  <details><summary>Comment reprendre une valeur d’une autre feuille ?</summary><p>Écris =, clique sur la cellule de l’autre feuille, puis valide avec Entrée.</p></details>
+  <details><summary>Comment ajouter une diapositive ?</summary><p>Clic droit dans le volet des diapositives, puis « Nouvelle diapositive ».</p></details>
+</section>
+<section class="cours-card">
+<h2>Tu n’as pas trouvé ta réponse ?</h2>
+<p>Écris-moi depuis ta messagerie. Indique ta classe et ne donne pas d’informations personnelles sensibles.</p>
+<a class="btn" id="mail" href="#">✉ M’écrire</a>
+</section>
+</main>
+<script>
+// Remplacer par votre adresse, en deux parties (limite le spam)
+const utilisateur = "VOTRE.ADRESSE";
+const domaine = "exemple.ch";
+document.getElementById("mail").href = "mailto:" + utilisateur + "@" + domaine +
+  "?subject=" + encodeURIComponent("Question 11ème") +
+  "&body=" + encodeURIComponent("Classe : \nMa question : ");
+
+const c = document.getElementById("matrix"), x = c.getContext("2d");
+let gouttes = [];
+function taille() {
+  c.width = innerWidth; c.height = innerHeight;
+  gouttes = Array(Math.ceil(c.width / 16)).fill(1);
+}
+addEventListener("resize", taille); taille();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    x.fillStyle = "rgba(5,9,20,0.08)"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#0047ab"; x.font = "16px monospace";
+    gouttes.forEach((y, i) => {
+      x.fillText(Math.random() > 0.5 ? "1" : "0", i * 16, y * 16);
+      gouttes[i] = y * 16 > c.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  }, 50);
+}
+</script>
+</body>
+</html>
