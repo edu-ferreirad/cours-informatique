@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - 4ème OC</title>
+<style>
+body{background:#030000;color:#fff;font-family:Arial,sans-serif;margin:0;padding:30px 0 50px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;width:90%;max-width:900px;margin:0 auto;text-align:center}
+h1{text-shadow:0 0 10px #8a001f,0 0 20px #560012}
+.cours-card{background:rgba(20,0,5,.92);border:1px solid #8a001f;box-shadow:0 0 15px rgba(138,0,31,.2);border-radius:8px;margin:25px 0;padding:20px}
+h2{color:#d9667c;font-size:1.15em;margin-top:0;text-shadow:0 0 5px #8a001f}
+details{text-align:left;border-top:1px solid #560012;padding:10px 0}
+summary{cursor:pointer;font-weight:bold}
+summary:focus-visible,a:focus-visible{outline:2px solid #fff}
+details p{color:#ffe0e0;line-height:1.5}
+.btn{display:inline-block;padding:10px 20px;background:#560012;color:#fff;text-decoration:none;border-radius:5px}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main>
+<h1>Foire aux questions - 4ème OC</h1>
+<a class="btn" href="index.html">⬅ Retour au menu 4ème OC</a>
+<section class="cours-card"><h2>Projets et examens</h2>
+  <details><summary>Où trouver les consignes de mon projet ?</summary><p>Sur le site du module ou dans la page du cours concerné. Lis-les en entier avant de commencer : les dates et les exigences y figurent.</p></details>
+  <details><summary>Comment et où rendre mon projet ?</summary><p>Dépose-le dans Rendu\David Ferreira, dans le dossier de ta classe, sauf indication différente dans les consignes.</p></details>
+  <details><summary>Comment nommer et sauvegarder mon fichier ?</summary><p>Avec un nom cohérent et identifiable. Sauvegarde régulièrement pendant tout le projet.</p></details>
+  <details><summary>Y a-t-il une pénalité en cas de retard ?</summary><p>Oui : 0,5 point. Vérifie la date et l’heure de rendu dans tes consignes.</p></details>
+  <details><summary>Puis-je rendre une nouvelle version ?</summary><p>Seul le premier fichier rendu est évalué : vérifie-le avant de le déposer.</p></details>
+  <details><summary>S’il manque une partie des éléments demandés, est-ce que je perds tous les points ?</summary><p>Non : les points sont enlevés en proportion, à condition que ce qui est fait soit juste. Exemple : si 6 « si » imbriqués sont demandés et que 4 sont faits et justes, tu obtiens les deux tiers des points prévus pour cette partie.</p></details>
+  <details><summary>Puis-je me faire aider ?</summary><p>Le projet se fait en autonomie, sauf indication contraire. Tu dois pouvoir expliquer ton code et tes choix.</p></details>
+  <details><summary>Y a-t-il un oral ?</summary><p>Si tes consignes en prévoient un, tu expliques ton projet. Des points peuvent être retirés pour les parties que tu ne sais pas justifier.</p></details>
+</section>
+<section class="cours-card"><h2>Jeux vidéo : le module et le projet</h2>
+  <details><summary>Quelles sont les trois pistes ?</summary><p>Canvas JavaScript (2D, navigateur), Pygame en Python (2D, Thonny) ou Blender puis Godot (3D). Les exigences et la grille sont les mêmes.</p></details>
+  <details><summary>Que doit contenir mon jeu au minimum ?</summary><p>Un menu, un objet qui se déplace, une interaction ou collision, un score ou un objectif et une fin de partie. Mieux vaut un jeu simple qui marche.</p></details>
+  <details><summary>Quels sont les jalons ?</summary><p>Semaine 5 : cahier des charges validé. Semaine 8 : menu et déplacement. Semaines 12–13 : jeu complet. Semaines 14–15 : oral.</p></details>
+  <details><summary>Comment sauvegarder ?</summary><p>Dossier NOM_Prénom_Jeu, enregistrement fréquent, versions jeu_v1, jeu_v2… et copie sur clé USB ou cloud à chaque séance.</p></details>
+  <details><summary>Que noter dans le cahier de suivi ?</summary><p>À chaque séance : ce qui est fait, ce qui bloque et la suite. Note aussi les bugs résolus.</p></details>
+  <details><summary>Que vérifier avant de rendre ?</summary><p>Dossier à ton nom, fichiers clairement nommés, jeu qui se lance sans modification et cahier de suivi exporté.</p></details>
+  <details><summary>Où sont les critères d’évaluation ?</summary><p>Sur le site du module, onglet « Critères ».</p></details>
+</section>
+<section class="cours-card"><h2>Jeux vidéo : l’oral</h2>
+  <details><summary>Comment se déroule l’oral ?</summary><p>Environ 10 minutes : démonstration, explication d’un extrait de code tiré au sort, questions et bilan.</p></details>
+  <details><summary>Que faut-il préparer ?</summary><p>Tu dois comprendre tout ton code : boucle de jeu, déplacement, collision, score, menu et états, fonctions. Prépare ce qui marche, ce qui a été difficile et ce que tu améliorerais.</p></details>
+</section>
+<section class="cours-card"><h2>Programmation du jeu</h2>
+  <details><summary>Qu’est-ce que la boucle de jeu ?</summary><p>Environ 60 fois par seconde : lire les événements, mettre à jour positions et score, puis tout redessiner.</p></details>
+  <details><summary>Comment gérer menu, partie et fin ?</summary><p>Avec une variable d’état testée par if / else. Rejouer revient au menu en réinitialisant les variables.</p></details>
+  <details><summary>Comment détecter une collision ?</summary><p>Pygame : colliderect entre deux Rect. Canvas : les rectangles se chevauchent en x et en y. Godot : Area3D et le signal body_entered.</p></details>
+  <details><summary>Pourquoi mon jeu ne bouge pas au clavier en Canvas ?</summary><p>Clique d’abord sur le jeu pour lui donner le focus.</p></details>
+  <details><summary>Comment déboguer ?</summary><p>Lis le message et la ligne, teste un petit changement à la fois et affiche des valeurs. Canvas : console F12. Pygame : message de Thonny. Godot : panneau Débogueur.</p></details>
+</section>
+<section class="cours-card"><h2>Serious game : droit numérique</h2>
+  <details><summary>Quelles données sont sensibles selon la LPD ?</summary><p>Opinions et activités religieuses, politiques ou syndicales, santé, sphère intime, origine, données génétiques ou biométriques, poursuites et sanctions, aide sociale.</p></details>
+  <details><summary>Quels principes pour traiter des données ?</summary><p>Notamment légitimité, finalité, proportionnalité, transparence et sécurité.</p></details>
+  <details><summary>Que protège la LDA ?</summary><p>Le droit d’auteur : la protection est automatique, avec des droits moraux et patrimoniaux.</p></details>
+  <details><summary>Accéder à un système sans autorisation, est-ce puni ?</summary><p>Oui, l’article 143bis du Code pénal vise l’accès indu à un système protégé. Teste uniquement ce que tu as le droit de tester.</p></details>
+</section>
+<section class="cours-card"><h2>Serious game : terminal</h2>
+  <details><summary>Quelles commandes correspondent entre Linux et Windows ?</summary><p>ls correspond à dir, et grep à findstr. cd sert à se déplacer dans les dossiers sur les deux.</p></details>
+  <details><summary>À quoi sert sudo ?</summary><p>À élever ses droits sous Linux.</p></details>
+  <details><summary>Comment chercher un mot dans tous les fichiers sous Windows ?</summary><p>findstr /s /i "MOT" suivi du chemin : /s inclut les sous-dossiers, /i ignore la casse.</p></details>
+</section>
+<section class="cours-card">
+<h2>Tu n’as pas trouvé ta réponse ?</h2>
+<p>Écris-moi depuis ta messagerie. Indique ta classe et ne donne pas d’informations personnelles sensibles.</p>
+<a class="btn" id="mail" href="#">✉ M’écrire</a>
+</section>
+</main>
+<script>
+// Remplacer par votre adresse, en deux parties (limite le spam)
+const utilisateur = "VOTRE.ADRESSE";
+const domaine = "exemple.ch";
+document.getElementById("mail").href = "mailto:" + utilisateur + "@" + domaine +
+  "?subject=" + encodeURIComponent("Question 4ème OC") +
+  "&body=" + encodeURIComponent("Classe : \nMa question : ");
+
+const c = document.getElementById("matrix"), x = c.getContext("2d");
+let gouttes = [];
+function taille() {
+  c.width = innerWidth; c.height = innerHeight;
+  gouttes = Array(Math.ceil(c.width / 16)).fill(1);
+}
+addEventListener("resize", taille); taille();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    x.fillStyle = "rgba(3,0,0,0.08)"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#8a001f"; x.font = "16px monospace";
+    gouttes.forEach((y, i) => {
+      x.fillText(Math.random() > 0.5 ? "1" : "0", i * 16, y * 16);
+      gouttes[i] = y * 16 > c.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  }, 50);
+}
+</script>
+</body>
+</html>
