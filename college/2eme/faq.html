@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - 2ème matu</title>
+<style>
+body{background:#050001;color:#fff;font-family:Arial,sans-serif;margin:0;padding:30px 0 50px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;width:90%;max-width:900px;margin:0 auto;text-align:center}
+h1{text-shadow:0 0 10px #ff3344,0 0 20px #990024}
+.cours-card{background:rgba(20,0,5,.92);border:1px solid #ff3344;box-shadow:0 0 15px rgba(255,51,68,.2);border-radius:8px;margin:25px 0;padding:20px}
+h2{color:#ff3344;font-size:1.15em;margin-top:0;text-shadow:0 0 5px #ff3344}
+details{text-align:left;border-top:1px solid #990024;padding:10px 0}
+summary{cursor:pointer;font-weight:bold}
+summary:focus-visible,a:focus-visible{outline:2px solid #fff}
+details p{color:#ffe0e0;line-height:1.5}
+.btn{display:inline-block;padding:10px 20px;background:#990024;color:#fff;text-decoration:none;border-radius:5px}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main>
+<h1>Foire aux questions - 2ème matu</h1>
+<a class="btn" href="index.html">⬅ Retour au menu 2ème matu</a>
+<section class="cours-card"><h2>Projets et examens</h2>
+  <details><summary>Où trouver les consignes de mon projet ?</summary><p>Dans « Examens-Projets » ou dans la page du cours concerné. Lis-les en entier avant de commencer : les dates et les exigences y figurent.</p></details>
+  <details><summary>Comment et où rendre mon projet ?</summary><p>Dépose-le dans Rendu\David Ferreira\2M\ta classe, sauf indication différente dans les consignes.</p></details>
+  <details><summary>Comment nommer et sauvegarder mon fichier ?</summary><p>Avec un nom cohérent et identifiable. Sauvegarde régulièrement pendant tout le projet.</p></details>
+  <details><summary>Y a-t-il une pénalité en cas de retard ?</summary><p>Oui : 0,5 point. Vérifie la date et l’heure de rendu dans tes consignes.</p></details>
+  <details><summary>Puis-je rendre une nouvelle version ?</summary><p>Seul le premier fichier rendu est évalué : vérifie-le avant de le déposer.</p></details>
+  <details><summary>S’il manque une partie des éléments demandés, est-ce que je perds tous les points ?</summary><p>Non : les points sont enlevés en proportion, à condition que ce qui est fait soit juste. Exemple : si 6 « si » imbriqués sont demandés et que 4 sont faits et justes, tu obtiens les deux tiers des points prévus pour cette partie.</p></details>
+  <details><summary>Puis-je me faire aider ?</summary><p>Le projet se fait en autonomie, sauf indication contraire. Tu dois pouvoir expliquer ton code et tes choix.</p></details>
+  <details><summary>Y a-t-il un oral ?</summary><p>Si tes consignes en prévoient un, tu expliques ton projet. Des points peuvent être retirés pour les parties que tu ne sais pas justifier.</p></details>
+</section>
+<section class="cours-card"><h2>Algorithmique : stratégies</h2>
+  <details><summary>Qu’est-ce qu’une stratégie gloutonne ?</summary><p>On choisit à chaque étape le meilleur choix local, sans revenir en arrière. C’est rapide et simple, mais pas toujours optimal.</p></details>
+  <details><summary>Un exemple où le glouton échoue ?</summary><p>Avec des pièces de 1, 3 et 4 pour rendre 6, il donne 4 + 1 + 1 alors que 3 + 3 suffit.</p></details>
+  <details><summary>Que veut dire « diviser pour régner » ?</summary><p>Couper le problème en morceaux, résoudre chacun, puis combiner les solutions, comme dans la dichotomie ou le tri fusion.</p></details>
+  <details><summary>Quand utiliser la recherche dichotomique ?</summary><p>Sur une liste triée : on regarde au milieu et on garde la bonne moitié.</p></details>
+  <details><summary>Comment fonctionne Dijkstra ?</summary><p>On part avec 0 pour la source et l’infini ailleurs, puis on visite le sommet le plus proche et on améliore les distances de ses voisins. Les poids doivent être positifs.</p></details>
+</section>
+<section class="cours-card"><h2>Programmation Python</h2>
+  <details><summary>Variable locale ou globale : quelle différence ?</summary><p>Une variable locale est créée dans une fonction et n’y est visible que là. Une globale est créée en dehors. Pour modifier la globale depuis une fonction : mot-clé global.</p></details>
+  <details><summary>Qu’est-ce qu’une fonction récursive ?</summary><p>Une fonction qui s’appelle elle-même, avec un cas de base pour s’arrêter et un cas plus petit.</p></details>
+  <details><summary>Pourquoi j’ai une RecursionError ?</summary><p>La fonction s’appelle trop de fois : vérifie le cas de base et que chaque appel s’en rapproche.</p></details>
+  <details><summary>Quels sont les trois types d’erreurs ?</summary><p>Syntaxe (Python ne comprend pas), exécution (le programme plante) et sémantique (le résultat est faux).</p></details>
+  <details><summary>Comment déboguer ?</summary><p>Reproduis l’erreur, lis le message et la ligne, isole avec print ou le pas à pas, corrige puis reteste avec d’autres données.</p></details>
+</section>
+<section class="cours-card"><h2>Sécurité et cryptographie</h2>
+  <details><summary>Quelles sont les cinq propriétés de la sécurité ?</summary><p>Disponibilité, intégrité, confidentialité, authentification et non-répudiation.</p></details>
+  <details><summary>Pourquoi César est-il faible ?</summary><p>Il n’y a que 25 clés à essayer et la fréquence des lettres reste visible. Vigenère utilise un mot-clé et résiste mieux, sans être inviolable.</p></details>
+  <details><summary>Symétrique ou asymétrique ?</summary><p>Symétrique : la même clé chiffre et déchiffre. Asymétrique : on chiffre avec la clé publique du destinataire, qui déchiffre avec sa clé privée.</p></details>
+  <details><summary>À quoi sert une signature numérique ?</summary><p>On signe avec sa clé privée et chacun vérifie avec la clé publique : authentification, intégrité et non-répudiation.</p></details>
+  <details><summary>Quelle différence entre HTTP et HTTPS ?</summary><p>En HTTP tout circule en clair. HTTPS ajoute un chiffrement (TLS) et un certificat qui prouve l’identité du site.</p></details>
+</section>
+<section class="cours-card"><h2>Bases de données et SQL</h2>
+  <details><summary>Qu’est-ce qu’une clé primaire et une clé étrangère ?</summary><p>La clé primaire identifie chaque ligne de façon unique. La clé étrangère relie une table à une autre.</p></details>
+  <details><summary>Dans quel ordre écrire une requête ?</summary><p>SELECT, FROM, WHERE, ORDER BY, LIMIT. Avec un regroupement, GROUP BY et HAVING viennent après WHERE et avant ORDER BY.</p></details>
+  <details><summary>Quelle différence entre WHERE et HAVING ?</summary><p>WHERE filtre les lignes avant le regroupement, HAVING filtre les groupes après.</p></details>
+  <details><summary>Comment relier deux tables ?</summary><p>Avec JOIN … ON, par exemple : FROM badges b JOIN personnes p ON p.id = b.personne_id.</p></details>
+  <details><summary>Que se passe-t-il sans WHERE dans UPDATE ou DELETE ?</summary><p>Toutes les lignes sont modifiées ou supprimées. Vérifie d’abord avec un SELECT et travaille sur une copie.</p></details>
+</section>
+<section class="cours-card"><h2>Données, Git et citoyenneté</h2>
+  <details><summary>Quelle est la règle 3-2-1 ?</summary><p>3 copies, sur 2 supports, dont 1 ailleurs.</p></details>
+  <details><summary>Quelles sont les commandes Git de base ?</summary><p>git init, git add, git commit -m "message", git push et git pull.</p></details>
+  <details><summary>Quels sont mes droits sur mes données ?</summary><p>La loi sur la protection des données donne notamment un droit d’accès, de rectification et de suppression.</p></details>
+  <details><summary>Qu’est-ce qu’un bon mot de passe ?</summary><p>Long, par exemple une phrase de passe, différent pour chaque compte, avec la double authentification.</p></details>
+</section>
+<section class="cours-card">
+<h2>Tu n’as pas trouvé ta réponse ?</h2>
+<p>Écris-moi depuis ta messagerie. Indique ta classe et ne donne pas d’informations personnelles sensibles.</p>
+<a class="btn" id="mail" href="#">✉ M’écrire</a>
+</section>
+</main>
+<script>
+// Remplacer par votre adresse, en deux parties (limite le spam)
+const utilisateur = "VOTRE.ADRESSE";
+const domaine = "exemple.ch";
+document.getElementById("mail").href = "mailto:" + utilisateur + "@" + domaine +
+  "?subject=" + encodeURIComponent("Question 2ème matu") +
+  "&body=" + encodeURIComponent("Classe : \nMa question : ");
+
+const c = document.getElementById("matrix"), x = c.getContext("2d");
+let gouttes = [];
+function taille() {
+  c.width = innerWidth; c.height = innerHeight;
+  gouttes = Array(Math.ceil(c.width / 16)).fill(1);
+}
+addEventListener("resize", taille); taille();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    x.fillStyle = "rgba(5,0,1,0.08)"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#ff3344"; x.font = "16px monospace";
+    gouttes.forEach((y, i) => {
+      x.fillText(Math.random() > 0.5 ? "1" : "0", i * 16, y * 16);
+      gouttes[i] = y * 16 > c.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  }, 50);
+}
+</script>
+</body>
+</html>
