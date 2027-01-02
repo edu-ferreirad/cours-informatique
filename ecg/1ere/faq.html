@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - ECG 1ère</title>
+<style>
+body{background:#0a0900;color:#fff;font-family:Arial,sans-serif;margin:0;padding:30px 0 50px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;width:90%;max-width:900px;margin:0 auto;text-align:center}
+h1{text-shadow:0 0 10px #ffe066,0 0 20px #6b5500}
+.cours-card{background:rgba(20,0,5,.92);border:1px solid #ffe066;box-shadow:0 0 15px rgba(255,224,102,.2);border-radius:8px;margin:25px 0;padding:20px}
+h2{color:#ffe066;font-size:1.15em;margin-top:0;text-shadow:0 0 5px #ffe066}
+details{text-align:left;border-top:1px solid #6b5500;padding:10px 0}
+summary{cursor:pointer;font-weight:bold}
+summary:focus-visible,a:focus-visible{outline:2px solid #fff}
+details p{color:#fffbe0;line-height:1.5}
+.btn{display:inline-block;padding:10px 20px;background:#6b5500;color:#fff;text-decoration:none;border-radius:5px}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<main>
+<h1>Foire aux questions - ECG 1ère</h1>
+<a class="btn" href="index.html">⬅ Retour au menu ECG 1ère</a>
+<section class="cours-card"><h2>Rendre mon travail</h2>
+  <details><summary>Comment rendre mon travail ?</summary><p>Par e-mail eduge à ton enseignant, avec les fichiers en pièces jointes dans les formats demandés.</p></details>
+  <details><summary>Que mettre dans l’e-mail ?</summary><p>Un objet clair (projet, étape, prénom, nom, classe), un message poli et ta signature. Vérifie que chaque fichier s’ouvre et que c’est la bonne version.</p></details>
+  <details><summary>Comment nommer mes fichiers ?</summary><p>Un nom clair, sans espaces, accents ni caractères spéciaux, avec des tirets bas, par exemple affiche_monfilm_v2.xcf.</p></details>
+  <details><summary>Que se passe-t-il si je suis en retard ?</summary><p>Un retard entraîne une pénalité : vois la consigne de ton travail.</p></details>
+</section>
+<section class="cours-card"><h2>Le projet « Je lance mon film »</h2>
+  <details><summary>Quelles sont les étapes ?</summary><p>Départ, affiche (Gimp), dossier (traitement de texte), budget (tableur) et présentation (Impress), avec la cryptographie et Python Turtle en plus.</p></details>
+  <details><summary>Puis-je changer de film en cours d’année ?</summary><p>Non : chaque étape réutilise la précédente, ton film reste le même.</p></details>
+  <details><summary>Comment organiser mes dossiers ?</summary><p>Un dossier Mon_film avec 1_Affiche, 2_Dossier, 3_Budget et 4_Presentation.</p></details>
+</section>
+<section class="cours-card"><h2>Affiche</h2>
+  <details><summary>Que doit contenir l’affiche ?</summary><p>Au moins 1080 × 720 px, 4 photos sur un arrière-plan, le nom du film et la date de sortie, deux polices au maximum et la source des images.</p></details>
+  <details><summary>Quels fichiers pour l’affiche ?</summary><p>Un PNG et un XCF (le XCF garde les calques).</p></details>
+  <details><summary>Pourquoi mon image est floue ?</summary><p>Elle a été trop agrandie. Pars d’une grande image.</p></details>
+</section>
+<section class="cours-card"><h2>Dossier</h2>
+  <details><summary>Quelles sont les 7 sections ?</summary><p>Résumé, présentation du film, produits et services, étude de marché, stratégie, opérations et plan financier.</p></details>
+  <details><summary>Quelle mise en page ?</summary><p>Arial 12, marge de 3 cm à droite et 2 cm ailleurs, en-tête, pied de page, numéros de page et table des matières automatique.</p></details>
+  <details><summary>Puis-je copier un texte trouvé en ligne ?</summary><p>Écris avec tes mots. Les citations font 10 % au plus, avec guillemets et source en APA.</p></details>
+</section>
+<section class="cours-card"><h2>Budget</h2>
+  <details><summary>Que doit contenir le classeur ?</summary><p>Trois feuilles (charges, revenus, bilan), au moins 10 charges et 7 revenus, les totaux, la mensualisation, des projections à 2, 5 et 10 ans et un graphique.</p></details>
+  <details><summary>Comment additionner et mensualiser ?</summary><p>Par exemple =SOMME(B2:B11), puis le total annuel divisé par 12 : =B12/12.</p></details>
+</section>
+<section class="cours-card"><h2>Présentation</h2>
+  <details><summary>Combien de diapositives ?</summary><p>11 au minimum : titre, table des matières, les 7 sections, questions et sources.</p></details>
+  <details><summary>Que doit avoir chaque diapositive ?</summary><p>Un titre, un contenu, un arrière-plan, une transition et une animation. Police de taille 22 au minimum, 3 à 5 puces.</p></details>
+</section>
+<section class="cours-card"><h2>Images et droits</h2>
+  <details><summary>Puis-je utiliser une image trouvée sur Internet ?</summary><p>Il faut une autorisation, sauf licence libre ou domaine public. Cite Titre, Auteur, Source et Licence.</p></details>
+  <details><summary>Que veut dire CC BY-NC ?</summary><p>Tu dois citer l’auteur et tu ne peux pas en faire un usage commercial.</p></details>
+</section>
+<section class="cours-card">
+<h2>Tu n’as pas trouvé ta réponse ?</h2>
+<p>Écris-moi depuis ta messagerie eduge. Indique ta classe et ne donne pas d’informations personnelles sensibles.</p>
+<a class="btn" id="mail" href="#">✉ M’écrire</a>
+</section>
+</main>
+<script>
+// Remplacer par votre adresse, en deux parties (limite le spam)
+const utilisateur = "VOTRE.ADRESSE";
+const domaine = "exemple.ch";
+document.getElementById("mail").href = "mailto:" + utilisateur + "@" + domaine +
+  "?subject=" + encodeURIComponent("Question ECG 1ère") +
+  "&body=" + encodeURIComponent("Classe : \nMa question : ");
+
+const c = document.getElementById("matrix"), x = c.getContext("2d");
+let gouttes = [];
+function taille() {
+  c.width = innerWidth; c.height = innerHeight;
+  gouttes = Array(Math.ceil(c.width / 16)).fill(1);
+}
+addEventListener("resize", taille); taille();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    x.fillStyle = "rgba(10,9,0,0.08)"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#ffe066"; x.font = "16px monospace";
+    gouttes.forEach((y, i) => {
+      x.fillText(Math.random() > 0.5 ? "1" : "0", i * 16, y * 16);
+      gouttes[i] = y * 16 > c.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  }, 50);
+}
+</script>
+</body>
+</html>
