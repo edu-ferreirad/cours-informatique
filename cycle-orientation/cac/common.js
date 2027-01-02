@@ -67,7 +67,7 @@ function more(d){
 }
 function setLang(v){
   lang=L[v]?v:"fr";$("langSel").value=lang;
-  try{localStorage.setItem("lang",lang)}catch(e){}
+  try{sessionStorage.setItem("lang",lang)}catch(e){}
   render();
 }
 function enter(){
@@ -79,7 +79,7 @@ function enter(){
 if($("ok"))$("ok").onclick=enter;
 if($("pwd"))$("pwd").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
 $("langSel").onchange=e=>setLang(e.target.value);
-let saved="fr";try{saved=localStorage.getItem("lang")||"fr"}catch(e){}
+let saved="fr";try{saved=sessionStorage.getItem("lang")||"fr"}catch(e){}
 setLang(saved);
 let authed=false;try{authed=sessionStorage.getItem("ok")==="1"||Date.now()-(+localStorage.getItem("okt")||0)<288e5}catch(e){}
 if(authed){if($("gate"))$("gate").hidden=true;$("app").hidden=false}

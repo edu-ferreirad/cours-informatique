@@ -1,6 +1,6 @@
 (function(){
 var code={en:"en",pt:"pt-PT",es:"es"},cur="fr",loaded=false;
-try{cur=localStorage.getItem("lang")||"fr"}catch(e){}
+try{cur=sessionStorage.getItem("lang")||"fr"}catch(e){}
 function ck(v){document.cookie="googtrans="+v+"; path=/"}
 window.gtLoad=function(l){
   if(!code[l]){ck("/fr/fr");if(loaded)location.reload();return}
@@ -16,7 +16,7 @@ if(document.body.dataset.page===undefined){
   w.style.cssText="position:fixed;top:8px;right:8px;z-index:99;background:#001122;color:#fff;border:1px solid #005588;border-radius:6px;padding:4px 8px;font:14px Arial";
   w.innerHTML='\ud83c\udf10 <select style="background:#001122;color:#fff;border:1px solid #005588"><option value="fr">Français</option><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select>';
   document.body.appendChild(w);var sel=w.querySelector("select");sel.value=cur;
-  sel.onchange=function(){try{localStorage.setItem("lang",sel.value)}catch(e){}ck(code[sel.value]?"/fr/"+code[sel.value]:"/fr/fr");location.reload()};
+  sel.onchange=function(){try{sessionStorage.setItem("lang",sel.value)}catch(e){}ck(code[sel.value]?"/fr/"+code[sel.value]:"/fr/fr");location.reload()};
   if(code[cur])gtLoad(cur);else ck("/fr/fr");
 }
 })();
